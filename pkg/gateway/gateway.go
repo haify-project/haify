@@ -173,7 +173,7 @@ type HostOutputReader interface {
 // Every path that acts on "the gateway of a resource" without knowing its type
 // — stop, start, delete, retire — iterates over this list, so a new type is
 // added here once rather than in each of their shell loops.
-var GatewayTypes = []string{"nfs", "iscsi", "nvmeof", "smb"}
+var GatewayTypes = []string{"nfs", "iscsi", "nvmeof", "smb", "sync"}
 
 var storageGatewayTypes = func() map[string]bool {
 	m := map[string]bool{}

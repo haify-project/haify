@@ -134,7 +134,7 @@ const evictTimeout = 3 * time.Minute
 
 // evictPromoterConfigs are the promoter configs Haify writes for a resource, in
 // the order evictScript tries them.
-var evictPromoterConfigs = []string{"haify-ha-%s", "haify-nfs-%s", "haify-iscsi-%s", "haify-nvmeof-%s", "haify-smb-%s"}
+var evictPromoterConfigs = []string{"haify-ha-%s", "haify-nfs-%s", "haify-iscsi-%s", "haify-nvmeof-%s", "haify-smb-%s", "haify-sync-%s"}
 
 // evictScript evicts the resource from the node it runs on through whichever
 // Haify promoter config for it exists there, and fails when none does — or when

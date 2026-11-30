@@ -2,7 +2,7 @@ import { toneOf, type StatusTone } from '@/components/status';
 
 // ==================== Protocol vocabulary ====================
 
-export type GwKind = 'nfs' | 'iscsi' | 'nvme' | 'smb';
+export type GwKind = 'nfs' | 'iscsi' | 'nvme' | 'smb' | 'sync';
 
 // The ports are the backend's own constants (pkg/gateway/gateway.go), not a
 // guess: a gateway is reachable on exactly one of them.
@@ -11,6 +11,7 @@ export const PROTOCOL: Record<GwKind, { label: string; port: number }> = {
   iscsi: { label: 'iSCSI', port: 3260 },
   nvme: { label: 'NVMe-oF', port: 4420 },
   smb: { label: 'SMB', port: 445 },
+  sync: { label: 'Sync', port: 3378 },
 };
 
 // The backend reports the NVMe type as "nvmeof" (reactor config naming).
@@ -18,6 +19,7 @@ export function gwKind(type: string | undefined): GwKind {
   if (type === 'nvmeof' || type === 'nvme') return 'nvme';
   if (type === 'iscsi') return 'iscsi';
   if (type === 'smb') return 'smb';
+  if (type === 'sync') return 'sync';
   return 'nfs';
 }
 

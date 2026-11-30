@@ -106,6 +106,8 @@ func gatewayRole(t database.GatewayType) string {
 		return "NVMe-oF gateway"
 	case database.GatewayTypeSMB:
 		return "SMB gateway"
+	case database.GatewayTypeSync:
+		return "sync gateway"
 	}
 	return fmt.Sprintf("%s gateway", t)
 }

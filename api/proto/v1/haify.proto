@@ -479,6 +479,20 @@ service HaifyController {
   rpc ListSMBUsers(ListSMBUsersRequest) returns (ListSMBUsersResponse) {
     option (google.api.http) = { post: "/v1/gateways/smb/users:list"; body: "*"; };
   }
+  // Sync gateway: a directory that Mac, Windows and Linux machines keep as a
+  // full local replica with haify-sync, served over HTTPS from the service IP.
+  rpc CreateSyncGateway(CreateSyncGatewayRequest) returns (CreateSyncGatewayResponse) {
+    option (google.api.http) = { post: "/v1/gateways/sync"; body: "*"; };
+  }
+  rpc AddSyncClient(AddSyncClientRequest) returns (AddSyncClientResponse) {
+    option (google.api.http) = { post: "/v1/gateways/sync/clients:add"; body: "*"; };
+  }
+  rpc RemoveSyncClient(RemoveSyncClientRequest) returns (RemoveSyncClientResponse) {
+    option (google.api.http) = { post: "/v1/gateways/sync/clients:remove"; body: "*"; };
+  }
+  rpc ListSyncClients(ListSyncClientsRequest) returns (ListSyncClientsResponse) {
+    option (google.api.http) = { post: "/v1/gateways/sync/clients:list"; body: "*"; };
+  }
   rpc AddISCSILUN(AddISCSILUNRequest) returns (AddISCSILUNResponse) {
     option (google.api.http) = { post: "/v1/gateways/iscsi/luns:add"; body: "*"; };
   }
@@ -3474,6 +3488,62 @@ message ListSMBUsersResponse {
   bool success = 1;
   string message = 2;
   repeated string users = 3;
+}
+
+// Sync gateway messages.
+message CreateSyncGatewayRequest {
+  string resource = 1;
+  // CIDR, e.g. 192.168.1.220/24.
+  string service_ip = 2;
+  // Defaults to 3378.
+  int32 port = 3;
+}
+
+message CreateSyncGatewayResponse {
+  bool success = 1;
+  string message = 2;
+  string config_path = 3;
+  // What clients join: https://<service-ip>:<port>.
+  string url = 4;
+  // The gateway certificate's fingerprint, sha256:<hex>, for clients to pin.
+  string fingerprint = 5;
+}
+
+message AddSyncClientRequest {
+  string resource = 1;
+  // Names the machine: letters, digits, '-', '_' and '.'.
+  string name = 2;
+}
+
+message AddSyncClientResponse {
+  bool success = 1;
+  string message = 2;
+  // Shown once; the gateway keeps only its hash.
+  string token = 3;
+  string url = 4;
+  string fingerprint = 5;
+}
+
+message RemoveSyncClientRequest {
+  string resource = 1;
+  string name = 2;
+}
+
+message RemoveSyncClientResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message ListSyncClientsRequest {
+  string resource = 1;
+}
+
+message ListSyncClientsResponse {
+  bool success = 1;
+  string message = 2;
+  repeated string clients = 3;
+  string url = 4;
+  string fingerprint = 5;
 }
 
 message ISCSILUNInfo {

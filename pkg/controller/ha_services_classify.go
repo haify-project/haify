@@ -28,6 +28,7 @@ const (
 	haKindISCSI     = "iscsi"
 	haKindNVMeoF    = "nvmeof"
 	haKindSMB       = "smb"
+	haKindSync      = "sync"
 	haKindDatabase  = "database"
 	haKindVM        = "vm"
 	haKindHaify     = "haify"
@@ -139,6 +140,8 @@ func classifyHaUnit(unit string, facts *haUnitFacts) (kind, label string) {
 		return haKindServiceIP, inst
 	case prefix == "haify-smbd":
 		return haKindSMB, "Samba for " + inst
+	case prefix == "haify-syncd":
+		return haKindSync, "directory sync for " + inst
 	case prefix == "ocf.rs":
 		// An ocf.rs@ unit whose Environment the node did not report.
 		return haKindService, "OCF " + inst

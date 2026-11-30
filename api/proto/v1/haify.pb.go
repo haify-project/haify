@@ -20749,6 +20749,501 @@ func (x *ListSMBUsersResponse) GetUsers() []string {
 	return nil
 }
 
+// Sync gateway messages.
+type CreateSyncGatewayRequest struct {
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	Resource string                 `protobuf:"bytes,1,opt,name=resource,proto3" json:"resource,omitempty"`
+	// CIDR, e.g. 192.168.1.220/24.
+	ServiceIp string `protobuf:"bytes,2,opt,name=service_ip,json=serviceIp,proto3" json:"service_ip,omitempty"`
+	// Defaults to 3378.
+	Port          int32 `protobuf:"varint,3,opt,name=port,proto3" json:"port,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateSyncGatewayRequest) Reset() {
+	*x = CreateSyncGatewayRequest{}
+	mi := &file_api_proto_v1_haify_proto_msgTypes[310]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateSyncGatewayRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateSyncGatewayRequest) ProtoMessage() {}
+
+func (x *CreateSyncGatewayRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_api_proto_v1_haify_proto_msgTypes[310]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateSyncGatewayRequest.ProtoReflect.Descriptor instead.
+func (*CreateSyncGatewayRequest) Descriptor() ([]byte, []int) {
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{310}
+}
+
+func (x *CreateSyncGatewayRequest) GetResource() string {
+	if x != nil {
+		return x.Resource
+	}
+	return ""
+}
+
+func (x *CreateSyncGatewayRequest) GetServiceIp() string {
+	if x != nil {
+		return x.ServiceIp
+	}
+	return ""
+}
+
+func (x *CreateSyncGatewayRequest) GetPort() int32 {
+	if x != nil {
+		return x.Port
+	}
+	return 0
+}
+
+type CreateSyncGatewayResponse struct {
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	Success    bool                   `protobuf:"varint,1,opt,name=success,proto3" json:"success,omitempty"`
+	Message    string                 `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	ConfigPath string                 `protobuf:"bytes,3,opt,name=config_path,json=configPath,proto3" json:"config_path,omitempty"`
+	// What clients join: https://<service-ip>:<port>.
+	Url string `protobuf:"bytes,4,opt,name=url,proto3" json:"url,omitempty"`
+	// The gateway certificate's fingerprint, sha256:<hex>, for clients to pin.
+	Fingerprint   string `protobuf:"bytes,5,opt,name=fingerprint,proto3" json:"fingerprint,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateSyncGatewayResponse) Reset() {
+	*x = CreateSyncGatewayResponse{}
+	mi := &file_api_proto_v1_haify_proto_msgTypes[311]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateSyncGatewayResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateSyncGatewayResponse) ProtoMessage() {}
+
+func (x *CreateSyncGatewayResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_api_proto_v1_haify_proto_msgTypes[311]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateSyncGatewayResponse.ProtoReflect.Descriptor instead.
+func (*CreateSyncGatewayResponse) Descriptor() ([]byte, []int) {
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{311}
+}
+
+func (x *CreateSyncGatewayResponse) GetSuccess() bool {
+	if x != nil {
+		return x.Success
+	}
+	return false
+}
+
+func (x *CreateSyncGatewayResponse) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *CreateSyncGatewayResponse) GetConfigPath() string {
+	if x != nil {
+		return x.ConfigPath
+	}
+	return ""
+}
+
+func (x *CreateSyncGatewayResponse) GetUrl() string {
+	if x != nil {
+		return x.Url
+	}
+	return ""
+}
+
+func (x *CreateSyncGatewayResponse) GetFingerprint() string {
+	if x != nil {
+		return x.Fingerprint
+	}
+	return ""
+}
+
+type AddSyncClientRequest struct {
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	Resource string                 `protobuf:"bytes,1,opt,name=resource,proto3" json:"resource,omitempty"`
+	// Names the machine: letters, digits, '-', '_' and '.'.
+	Name          string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AddSyncClientRequest) Reset() {
+	*x = AddSyncClientRequest{}
+	mi := &file_api_proto_v1_haify_proto_msgTypes[312]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AddSyncClientRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AddSyncClientRequest) ProtoMessage() {}
+
+func (x *AddSyncClientRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_api_proto_v1_haify_proto_msgTypes[312]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AddSyncClientRequest.ProtoReflect.Descriptor instead.
+func (*AddSyncClientRequest) Descriptor() ([]byte, []int) {
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{312}
+}
+
+func (x *AddSyncClientRequest) GetResource() string {
+	if x != nil {
+		return x.Resource
+	}
+	return ""
+}
+
+func (x *AddSyncClientRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+type AddSyncClientResponse struct {
+	state   protoimpl.MessageState `protogen:"open.v1"`
+	Success bool                   `protobuf:"varint,1,opt,name=success,proto3" json:"success,omitempty"`
+	Message string                 `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	// Shown once; the gateway keeps only its hash.
+	Token         string `protobuf:"bytes,3,opt,name=token,proto3" json:"token,omitempty"`
+	Url           string `protobuf:"bytes,4,opt,name=url,proto3" json:"url,omitempty"`
+	Fingerprint   string `protobuf:"bytes,5,opt,name=fingerprint,proto3" json:"fingerprint,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AddSyncClientResponse) Reset() {
+	*x = AddSyncClientResponse{}
+	mi := &file_api_proto_v1_haify_proto_msgTypes[313]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AddSyncClientResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AddSyncClientResponse) ProtoMessage() {}
+
+func (x *AddSyncClientResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_api_proto_v1_haify_proto_msgTypes[313]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AddSyncClientResponse.ProtoReflect.Descriptor instead.
+func (*AddSyncClientResponse) Descriptor() ([]byte, []int) {
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{313}
+}
+
+func (x *AddSyncClientResponse) GetSuccess() bool {
+	if x != nil {
+		return x.Success
+	}
+	return false
+}
+
+func (x *AddSyncClientResponse) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *AddSyncClientResponse) GetToken() string {
+	if x != nil {
+		return x.Token
+	}
+	return ""
+}
+
+func (x *AddSyncClientResponse) GetUrl() string {
+	if x != nil {
+		return x.Url
+	}
+	return ""
+}
+
+func (x *AddSyncClientResponse) GetFingerprint() string {
+	if x != nil {
+		return x.Fingerprint
+	}
+	return ""
+}
+
+type RemoveSyncClientRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Resource      string                 `protobuf:"bytes,1,opt,name=resource,proto3" json:"resource,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RemoveSyncClientRequest) Reset() {
+	*x = RemoveSyncClientRequest{}
+	mi := &file_api_proto_v1_haify_proto_msgTypes[314]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RemoveSyncClientRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RemoveSyncClientRequest) ProtoMessage() {}
+
+func (x *RemoveSyncClientRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_api_proto_v1_haify_proto_msgTypes[314]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RemoveSyncClientRequest.ProtoReflect.Descriptor instead.
+func (*RemoveSyncClientRequest) Descriptor() ([]byte, []int) {
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{314}
+}
+
+func (x *RemoveSyncClientRequest) GetResource() string {
+	if x != nil {
+		return x.Resource
+	}
+	return ""
+}
+
+func (x *RemoveSyncClientRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+type RemoveSyncClientResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Success       bool                   `protobuf:"varint,1,opt,name=success,proto3" json:"success,omitempty"`
+	Message       string                 `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RemoveSyncClientResponse) Reset() {
+	*x = RemoveSyncClientResponse{}
+	mi := &file_api_proto_v1_haify_proto_msgTypes[315]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RemoveSyncClientResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RemoveSyncClientResponse) ProtoMessage() {}
+
+func (x *RemoveSyncClientResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_api_proto_v1_haify_proto_msgTypes[315]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RemoveSyncClientResponse.ProtoReflect.Descriptor instead.
+func (*RemoveSyncClientResponse) Descriptor() ([]byte, []int) {
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{315}
+}
+
+func (x *RemoveSyncClientResponse) GetSuccess() bool {
+	if x != nil {
+		return x.Success
+	}
+	return false
+}
+
+func (x *RemoveSyncClientResponse) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+type ListSyncClientsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Resource      string                 `protobuf:"bytes,1,opt,name=resource,proto3" json:"resource,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListSyncClientsRequest) Reset() {
+	*x = ListSyncClientsRequest{}
+	mi := &file_api_proto_v1_haify_proto_msgTypes[316]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListSyncClientsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListSyncClientsRequest) ProtoMessage() {}
+
+func (x *ListSyncClientsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_api_proto_v1_haify_proto_msgTypes[316]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListSyncClientsRequest.ProtoReflect.Descriptor instead.
+func (*ListSyncClientsRequest) Descriptor() ([]byte, []int) {
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{316}
+}
+
+func (x *ListSyncClientsRequest) GetResource() string {
+	if x != nil {
+		return x.Resource
+	}
+	return ""
+}
+
+type ListSyncClientsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Success       bool                   `protobuf:"varint,1,opt,name=success,proto3" json:"success,omitempty"`
+	Message       string                 `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	Clients       []string               `protobuf:"bytes,3,rep,name=clients,proto3" json:"clients,omitempty"`
+	Url           string                 `protobuf:"bytes,4,opt,name=url,proto3" json:"url,omitempty"`
+	Fingerprint   string                 `protobuf:"bytes,5,opt,name=fingerprint,proto3" json:"fingerprint,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListSyncClientsResponse) Reset() {
+	*x = ListSyncClientsResponse{}
+	mi := &file_api_proto_v1_haify_proto_msgTypes[317]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListSyncClientsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListSyncClientsResponse) ProtoMessage() {}
+
+func (x *ListSyncClientsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_api_proto_v1_haify_proto_msgTypes[317]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListSyncClientsResponse.ProtoReflect.Descriptor instead.
+func (*ListSyncClientsResponse) Descriptor() ([]byte, []int) {
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{317}
+}
+
+func (x *ListSyncClientsResponse) GetSuccess() bool {
+	if x != nil {
+		return x.Success
+	}
+	return false
+}
+
+func (x *ListSyncClientsResponse) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *ListSyncClientsResponse) GetClients() []string {
+	if x != nil {
+		return x.Clients
+	}
+	return nil
+}
+
+func (x *ListSyncClientsResponse) GetUrl() string {
+	if x != nil {
+		return x.Url
+	}
+	return ""
+}
+
+func (x *ListSyncClientsResponse) GetFingerprint() string {
+	if x != nil {
+		return x.Fingerprint
+	}
+	return ""
+}
+
 type ISCSILUNInfo struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Lun           int32                  `protobuf:"varint,1,opt,name=lun,proto3" json:"lun,omitempty"`
@@ -20760,7 +21255,7 @@ type ISCSILUNInfo struct {
 
 func (x *ISCSILUNInfo) Reset() {
 	*x = ISCSILUNInfo{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[310]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[318]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20772,7 +21267,7 @@ func (x *ISCSILUNInfo) String() string {
 func (*ISCSILUNInfo) ProtoMessage() {}
 
 func (x *ISCSILUNInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[310]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[318]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20785,7 +21280,7 @@ func (x *ISCSILUNInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ISCSILUNInfo.ProtoReflect.Descriptor instead.
 func (*ISCSILUNInfo) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{310}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{318}
 }
 
 func (x *ISCSILUNInfo) GetLun() int32 {
@@ -20820,7 +21315,7 @@ type AddISCSILUNRequest struct {
 
 func (x *AddISCSILUNRequest) Reset() {
 	*x = AddISCSILUNRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[311]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[319]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20832,7 +21327,7 @@ func (x *AddISCSILUNRequest) String() string {
 func (*AddISCSILUNRequest) ProtoMessage() {}
 
 func (x *AddISCSILUNRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[311]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[319]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20845,7 +21340,7 @@ func (x *AddISCSILUNRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddISCSILUNRequest.ProtoReflect.Descriptor instead.
 func (*AddISCSILUNRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{311}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{319}
 }
 
 func (x *AddISCSILUNRequest) GetResource() string {
@@ -20879,7 +21374,7 @@ type AddISCSILUNResponse struct {
 
 func (x *AddISCSILUNResponse) Reset() {
 	*x = AddISCSILUNResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[312]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[320]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20891,7 +21386,7 @@ func (x *AddISCSILUNResponse) String() string {
 func (*AddISCSILUNResponse) ProtoMessage() {}
 
 func (x *AddISCSILUNResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[312]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[320]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20904,7 +21399,7 @@ func (x *AddISCSILUNResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddISCSILUNResponse.ProtoReflect.Descriptor instead.
 func (*AddISCSILUNResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{312}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{320}
 }
 
 func (x *AddISCSILUNResponse) GetSuccess() bool {
@@ -20931,7 +21426,7 @@ type RemoveISCSILUNRequest struct {
 
 func (x *RemoveISCSILUNRequest) Reset() {
 	*x = RemoveISCSILUNRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[313]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[321]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20943,7 +21438,7 @@ func (x *RemoveISCSILUNRequest) String() string {
 func (*RemoveISCSILUNRequest) ProtoMessage() {}
 
 func (x *RemoveISCSILUNRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[313]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[321]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20956,7 +21451,7 @@ func (x *RemoveISCSILUNRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveISCSILUNRequest.ProtoReflect.Descriptor instead.
 func (*RemoveISCSILUNRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{313}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{321}
 }
 
 func (x *RemoveISCSILUNRequest) GetResource() string {
@@ -20983,7 +21478,7 @@ type RemoveISCSILUNResponse struct {
 
 func (x *RemoveISCSILUNResponse) Reset() {
 	*x = RemoveISCSILUNResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[314]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[322]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20995,7 +21490,7 @@ func (x *RemoveISCSILUNResponse) String() string {
 func (*RemoveISCSILUNResponse) ProtoMessage() {}
 
 func (x *RemoveISCSILUNResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[314]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[322]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21008,7 +21503,7 @@ func (x *RemoveISCSILUNResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveISCSILUNResponse.ProtoReflect.Descriptor instead.
 func (*RemoveISCSILUNResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{314}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{322}
 }
 
 func (x *RemoveISCSILUNResponse) GetSuccess() bool {
@@ -21034,7 +21529,7 @@ type ListISCSILUNsRequest struct {
 
 func (x *ListISCSILUNsRequest) Reset() {
 	*x = ListISCSILUNsRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[315]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[323]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21046,7 +21541,7 @@ func (x *ListISCSILUNsRequest) String() string {
 func (*ListISCSILUNsRequest) ProtoMessage() {}
 
 func (x *ListISCSILUNsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[315]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[323]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21059,7 +21554,7 @@ func (x *ListISCSILUNsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListISCSILUNsRequest.ProtoReflect.Descriptor instead.
 func (*ListISCSILUNsRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{315}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{323}
 }
 
 func (x *ListISCSILUNsRequest) GetResource() string {
@@ -21080,7 +21575,7 @@ type ListISCSILUNsResponse struct {
 
 func (x *ListISCSILUNsResponse) Reset() {
 	*x = ListISCSILUNsResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[316]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[324]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21092,7 +21587,7 @@ func (x *ListISCSILUNsResponse) String() string {
 func (*ListISCSILUNsResponse) ProtoMessage() {}
 
 func (x *ListISCSILUNsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[316]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[324]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21105,7 +21600,7 @@ func (x *ListISCSILUNsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListISCSILUNsResponse.ProtoReflect.Descriptor instead.
 func (*ListISCSILUNsResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{316}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{324}
 }
 
 func (x *ListISCSILUNsResponse) GetSuccess() bool {
@@ -21139,7 +21634,7 @@ type AddISCSIInitiatorRequest struct {
 
 func (x *AddISCSIInitiatorRequest) Reset() {
 	*x = AddISCSIInitiatorRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[317]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[325]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21151,7 +21646,7 @@ func (x *AddISCSIInitiatorRequest) String() string {
 func (*AddISCSIInitiatorRequest) ProtoMessage() {}
 
 func (x *AddISCSIInitiatorRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[317]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[325]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21164,7 +21659,7 @@ func (x *AddISCSIInitiatorRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddISCSIInitiatorRequest.ProtoReflect.Descriptor instead.
 func (*AddISCSIInitiatorRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{317}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{325}
 }
 
 func (x *AddISCSIInitiatorRequest) GetResource() string {
@@ -21191,7 +21686,7 @@ type AddISCSIInitiatorResponse struct {
 
 func (x *AddISCSIInitiatorResponse) Reset() {
 	*x = AddISCSIInitiatorResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[318]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[326]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21203,7 +21698,7 @@ func (x *AddISCSIInitiatorResponse) String() string {
 func (*AddISCSIInitiatorResponse) ProtoMessage() {}
 
 func (x *AddISCSIInitiatorResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[318]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[326]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21216,7 +21711,7 @@ func (x *AddISCSIInitiatorResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddISCSIInitiatorResponse.ProtoReflect.Descriptor instead.
 func (*AddISCSIInitiatorResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{318}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{326}
 }
 
 func (x *AddISCSIInitiatorResponse) GetSuccess() bool {
@@ -21243,7 +21738,7 @@ type RemoveISCSIInitiatorRequest struct {
 
 func (x *RemoveISCSIInitiatorRequest) Reset() {
 	*x = RemoveISCSIInitiatorRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[319]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[327]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21255,7 +21750,7 @@ func (x *RemoveISCSIInitiatorRequest) String() string {
 func (*RemoveISCSIInitiatorRequest) ProtoMessage() {}
 
 func (x *RemoveISCSIInitiatorRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[319]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[327]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21268,7 +21763,7 @@ func (x *RemoveISCSIInitiatorRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveISCSIInitiatorRequest.ProtoReflect.Descriptor instead.
 func (*RemoveISCSIInitiatorRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{319}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{327}
 }
 
 func (x *RemoveISCSIInitiatorRequest) GetResource() string {
@@ -21295,7 +21790,7 @@ type RemoveISCSIInitiatorResponse struct {
 
 func (x *RemoveISCSIInitiatorResponse) Reset() {
 	*x = RemoveISCSIInitiatorResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[320]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[328]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21307,7 +21802,7 @@ func (x *RemoveISCSIInitiatorResponse) String() string {
 func (*RemoveISCSIInitiatorResponse) ProtoMessage() {}
 
 func (x *RemoveISCSIInitiatorResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[320]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[328]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21320,7 +21815,7 @@ func (x *RemoveISCSIInitiatorResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveISCSIInitiatorResponse.ProtoReflect.Descriptor instead.
 func (*RemoveISCSIInitiatorResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{320}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{328}
 }
 
 func (x *RemoveISCSIInitiatorResponse) GetSuccess() bool {
@@ -21346,7 +21841,7 @@ type ListISCSIInitiatorsRequest struct {
 
 func (x *ListISCSIInitiatorsRequest) Reset() {
 	*x = ListISCSIInitiatorsRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[321]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[329]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21358,7 +21853,7 @@ func (x *ListISCSIInitiatorsRequest) String() string {
 func (*ListISCSIInitiatorsRequest) ProtoMessage() {}
 
 func (x *ListISCSIInitiatorsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[321]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[329]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21371,7 +21866,7 @@ func (x *ListISCSIInitiatorsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListISCSIInitiatorsRequest.ProtoReflect.Descriptor instead.
 func (*ListISCSIInitiatorsRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{321}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{329}
 }
 
 func (x *ListISCSIInitiatorsRequest) GetResource() string {
@@ -21392,7 +21887,7 @@ type ListISCSIInitiatorsResponse struct {
 
 func (x *ListISCSIInitiatorsResponse) Reset() {
 	*x = ListISCSIInitiatorsResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[322]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[330]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21404,7 +21899,7 @@ func (x *ListISCSIInitiatorsResponse) String() string {
 func (*ListISCSIInitiatorsResponse) ProtoMessage() {}
 
 func (x *ListISCSIInitiatorsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[322]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[330]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21417,7 +21912,7 @@ func (x *ListISCSIInitiatorsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListISCSIInitiatorsResponse.ProtoReflect.Descriptor instead.
 func (*ListISCSIInitiatorsResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{322}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{330}
 }
 
 func (x *ListISCSIInitiatorsResponse) GetSuccess() bool {
@@ -21453,7 +21948,7 @@ type SetISCSIChapRequest struct {
 
 func (x *SetISCSIChapRequest) Reset() {
 	*x = SetISCSIChapRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[323]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[331]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21465,7 +21960,7 @@ func (x *SetISCSIChapRequest) String() string {
 func (*SetISCSIChapRequest) ProtoMessage() {}
 
 func (x *SetISCSIChapRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[323]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[331]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21478,7 +21973,7 @@ func (x *SetISCSIChapRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetISCSIChapRequest.ProtoReflect.Descriptor instead.
 func (*SetISCSIChapRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{323}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{331}
 }
 
 func (x *SetISCSIChapRequest) GetResource() string {
@@ -21519,7 +22014,7 @@ type SetISCSIChapResponse struct {
 
 func (x *SetISCSIChapResponse) Reset() {
 	*x = SetISCSIChapResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[324]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[332]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21531,7 +22026,7 @@ func (x *SetISCSIChapResponse) String() string {
 func (*SetISCSIChapResponse) ProtoMessage() {}
 
 func (x *SetISCSIChapResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[324]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[332]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21544,7 +22039,7 @@ func (x *SetISCSIChapResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetISCSIChapResponse.ProtoReflect.Descriptor instead.
 func (*SetISCSIChapResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{324}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{332}
 }
 
 func (x *SetISCSIChapResponse) GetSuccess() bool {
@@ -21570,7 +22065,7 @@ type GetISCSIChapRequest struct {
 
 func (x *GetISCSIChapRequest) Reset() {
 	*x = GetISCSIChapRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[325]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[333]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21582,7 +22077,7 @@ func (x *GetISCSIChapRequest) String() string {
 func (*GetISCSIChapRequest) ProtoMessage() {}
 
 func (x *GetISCSIChapRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[325]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[333]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21595,7 +22090,7 @@ func (x *GetISCSIChapRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetISCSIChapRequest.ProtoReflect.Descriptor instead.
 func (*GetISCSIChapRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{325}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{333}
 }
 
 func (x *GetISCSIChapRequest) GetResource() string {
@@ -21618,7 +22113,7 @@ type GetISCSIChapResponse struct {
 
 func (x *GetISCSIChapResponse) Reset() {
 	*x = GetISCSIChapResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[326]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[334]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21630,7 +22125,7 @@ func (x *GetISCSIChapResponse) String() string {
 func (*GetISCSIChapResponse) ProtoMessage() {}
 
 func (x *GetISCSIChapResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[326]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[334]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21643,7 +22138,7 @@ func (x *GetISCSIChapResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetISCSIChapResponse.ProtoReflect.Descriptor instead.
 func (*GetISCSIChapResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{326}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{334}
 }
 
 func (x *GetISCSIChapResponse) GetSuccess() bool {
@@ -21694,7 +22189,7 @@ type NVMeNamespaceInfo struct {
 
 func (x *NVMeNamespaceInfo) Reset() {
 	*x = NVMeNamespaceInfo{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[327]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[335]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21706,7 +22201,7 @@ func (x *NVMeNamespaceInfo) String() string {
 func (*NVMeNamespaceInfo) ProtoMessage() {}
 
 func (x *NVMeNamespaceInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[327]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[335]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21719,7 +22214,7 @@ func (x *NVMeNamespaceInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NVMeNamespaceInfo.ProtoReflect.Descriptor instead.
 func (*NVMeNamespaceInfo) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{327}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{335}
 }
 
 func (x *NVMeNamespaceInfo) GetNamespaceId() int32 {
@@ -21767,7 +22262,7 @@ type AddNVMeNamespaceRequest struct {
 
 func (x *AddNVMeNamespaceRequest) Reset() {
 	*x = AddNVMeNamespaceRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[328]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[336]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21779,7 +22274,7 @@ func (x *AddNVMeNamespaceRequest) String() string {
 func (*AddNVMeNamespaceRequest) ProtoMessage() {}
 
 func (x *AddNVMeNamespaceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[328]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[336]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21792,7 +22287,7 @@ func (x *AddNVMeNamespaceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddNVMeNamespaceRequest.ProtoReflect.Descriptor instead.
 func (*AddNVMeNamespaceRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{328}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{336}
 }
 
 func (x *AddNVMeNamespaceRequest) GetResource() string {
@@ -21819,7 +22314,7 @@ type AddNVMeNamespaceResponse struct {
 
 func (x *AddNVMeNamespaceResponse) Reset() {
 	*x = AddNVMeNamespaceResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[329]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[337]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21831,7 +22326,7 @@ func (x *AddNVMeNamespaceResponse) String() string {
 func (*AddNVMeNamespaceResponse) ProtoMessage() {}
 
 func (x *AddNVMeNamespaceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[329]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[337]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21844,7 +22339,7 @@ func (x *AddNVMeNamespaceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddNVMeNamespaceResponse.ProtoReflect.Descriptor instead.
 func (*AddNVMeNamespaceResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{329}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{337}
 }
 
 func (x *AddNVMeNamespaceResponse) GetSuccess() bool {
@@ -21871,7 +22366,7 @@ type RemoveNVMeNamespaceRequest struct {
 
 func (x *RemoveNVMeNamespaceRequest) Reset() {
 	*x = RemoveNVMeNamespaceRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[330]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[338]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21883,7 +22378,7 @@ func (x *RemoveNVMeNamespaceRequest) String() string {
 func (*RemoveNVMeNamespaceRequest) ProtoMessage() {}
 
 func (x *RemoveNVMeNamespaceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[330]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[338]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21896,7 +22391,7 @@ func (x *RemoveNVMeNamespaceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveNVMeNamespaceRequest.ProtoReflect.Descriptor instead.
 func (*RemoveNVMeNamespaceRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{330}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{338}
 }
 
 func (x *RemoveNVMeNamespaceRequest) GetResource() string {
@@ -21923,7 +22418,7 @@ type RemoveNVMeNamespaceResponse struct {
 
 func (x *RemoveNVMeNamespaceResponse) Reset() {
 	*x = RemoveNVMeNamespaceResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[331]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[339]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21935,7 +22430,7 @@ func (x *RemoveNVMeNamespaceResponse) String() string {
 func (*RemoveNVMeNamespaceResponse) ProtoMessage() {}
 
 func (x *RemoveNVMeNamespaceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[331]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[339]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21948,7 +22443,7 @@ func (x *RemoveNVMeNamespaceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveNVMeNamespaceResponse.ProtoReflect.Descriptor instead.
 func (*RemoveNVMeNamespaceResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{331}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{339}
 }
 
 func (x *RemoveNVMeNamespaceResponse) GetSuccess() bool {
@@ -21974,7 +22469,7 @@ type ListNVMeNamespacesRequest struct {
 
 func (x *ListNVMeNamespacesRequest) Reset() {
 	*x = ListNVMeNamespacesRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[332]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[340]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21986,7 +22481,7 @@ func (x *ListNVMeNamespacesRequest) String() string {
 func (*ListNVMeNamespacesRequest) ProtoMessage() {}
 
 func (x *ListNVMeNamespacesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[332]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[340]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21999,7 +22494,7 @@ func (x *ListNVMeNamespacesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListNVMeNamespacesRequest.ProtoReflect.Descriptor instead.
 func (*ListNVMeNamespacesRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{332}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{340}
 }
 
 func (x *ListNVMeNamespacesRequest) GetResource() string {
@@ -22020,7 +22515,7 @@ type ListNVMeNamespacesResponse struct {
 
 func (x *ListNVMeNamespacesResponse) Reset() {
 	*x = ListNVMeNamespacesResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[333]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[341]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22032,7 +22527,7 @@ func (x *ListNVMeNamespacesResponse) String() string {
 func (*ListNVMeNamespacesResponse) ProtoMessage() {}
 
 func (x *ListNVMeNamespacesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[333]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[341]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22045,7 +22540,7 @@ func (x *ListNVMeNamespacesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListNVMeNamespacesResponse.ProtoReflect.Descriptor instead.
 func (*ListNVMeNamespacesResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{333}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{341}
 }
 
 func (x *ListNVMeNamespacesResponse) GetSuccess() bool {
@@ -22079,7 +22574,7 @@ type AddNVMeHostRequest struct {
 
 func (x *AddNVMeHostRequest) Reset() {
 	*x = AddNVMeHostRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[334]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[342]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22091,7 +22586,7 @@ func (x *AddNVMeHostRequest) String() string {
 func (*AddNVMeHostRequest) ProtoMessage() {}
 
 func (x *AddNVMeHostRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[334]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[342]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22104,7 +22599,7 @@ func (x *AddNVMeHostRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddNVMeHostRequest.ProtoReflect.Descriptor instead.
 func (*AddNVMeHostRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{334}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{342}
 }
 
 func (x *AddNVMeHostRequest) GetResource() string {
@@ -22131,7 +22626,7 @@ type AddNVMeHostResponse struct {
 
 func (x *AddNVMeHostResponse) Reset() {
 	*x = AddNVMeHostResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[335]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[343]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22143,7 +22638,7 @@ func (x *AddNVMeHostResponse) String() string {
 func (*AddNVMeHostResponse) ProtoMessage() {}
 
 func (x *AddNVMeHostResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[335]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[343]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22156,7 +22651,7 @@ func (x *AddNVMeHostResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddNVMeHostResponse.ProtoReflect.Descriptor instead.
 func (*AddNVMeHostResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{335}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{343}
 }
 
 func (x *AddNVMeHostResponse) GetSuccess() bool {
@@ -22183,7 +22678,7 @@ type RemoveNVMeHostRequest struct {
 
 func (x *RemoveNVMeHostRequest) Reset() {
 	*x = RemoveNVMeHostRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[336]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[344]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22195,7 +22690,7 @@ func (x *RemoveNVMeHostRequest) String() string {
 func (*RemoveNVMeHostRequest) ProtoMessage() {}
 
 func (x *RemoveNVMeHostRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[336]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[344]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22208,7 +22703,7 @@ func (x *RemoveNVMeHostRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveNVMeHostRequest.ProtoReflect.Descriptor instead.
 func (*RemoveNVMeHostRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{336}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{344}
 }
 
 func (x *RemoveNVMeHostRequest) GetResource() string {
@@ -22235,7 +22730,7 @@ type RemoveNVMeHostResponse struct {
 
 func (x *RemoveNVMeHostResponse) Reset() {
 	*x = RemoveNVMeHostResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[337]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[345]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22247,7 +22742,7 @@ func (x *RemoveNVMeHostResponse) String() string {
 func (*RemoveNVMeHostResponse) ProtoMessage() {}
 
 func (x *RemoveNVMeHostResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[337]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[345]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22260,7 +22755,7 @@ func (x *RemoveNVMeHostResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveNVMeHostResponse.ProtoReflect.Descriptor instead.
 func (*RemoveNVMeHostResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{337}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{345}
 }
 
 func (x *RemoveNVMeHostResponse) GetSuccess() bool {
@@ -22286,7 +22781,7 @@ type ListNVMeHostsRequest struct {
 
 func (x *ListNVMeHostsRequest) Reset() {
 	*x = ListNVMeHostsRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[338]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[346]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22298,7 +22793,7 @@ func (x *ListNVMeHostsRequest) String() string {
 func (*ListNVMeHostsRequest) ProtoMessage() {}
 
 func (x *ListNVMeHostsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[338]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[346]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22311,7 +22806,7 @@ func (x *ListNVMeHostsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListNVMeHostsRequest.ProtoReflect.Descriptor instead.
 func (*ListNVMeHostsRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{338}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{346}
 }
 
 func (x *ListNVMeHostsRequest) GetResource() string {
@@ -22332,7 +22827,7 @@ type ListNVMeHostsResponse struct {
 
 func (x *ListNVMeHostsResponse) Reset() {
 	*x = ListNVMeHostsResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[339]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[347]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22344,7 +22839,7 @@ func (x *ListNVMeHostsResponse) String() string {
 func (*ListNVMeHostsResponse) ProtoMessage() {}
 
 func (x *ListNVMeHostsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[339]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[347]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22357,7 +22852,7 @@ func (x *ListNVMeHostsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListNVMeHostsResponse.ProtoReflect.Descriptor instead.
 func (*ListNVMeHostsResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{339}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{347}
 }
 
 func (x *ListNVMeHostsResponse) GetSuccess() bool {
@@ -22390,7 +22885,7 @@ type DeleteHaRequest struct {
 
 func (x *DeleteHaRequest) Reset() {
 	*x = DeleteHaRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[340]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[348]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22402,7 +22897,7 @@ func (x *DeleteHaRequest) String() string {
 func (*DeleteHaRequest) ProtoMessage() {}
 
 func (x *DeleteHaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[340]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[348]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22415,7 +22910,7 @@ func (x *DeleteHaRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteHaRequest.ProtoReflect.Descriptor instead.
 func (*DeleteHaRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{340}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{348}
 }
 
 func (x *DeleteHaRequest) GetResource() string {
@@ -22435,7 +22930,7 @@ type DeleteHaResponse struct {
 
 func (x *DeleteHaResponse) Reset() {
 	*x = DeleteHaResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[341]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[349]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22447,7 +22942,7 @@ func (x *DeleteHaResponse) String() string {
 func (*DeleteHaResponse) ProtoMessage() {}
 
 func (x *DeleteHaResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[341]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[349]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22460,7 +22955,7 @@ func (x *DeleteHaResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteHaResponse.ProtoReflect.Descriptor instead.
 func (*DeleteHaResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{341}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{349}
 }
 
 func (x *DeleteHaResponse) GetSuccess() bool {
@@ -22486,7 +22981,7 @@ type GetHaRequest struct {
 
 func (x *GetHaRequest) Reset() {
 	*x = GetHaRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[342]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[350]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22498,7 +22993,7 @@ func (x *GetHaRequest) String() string {
 func (*GetHaRequest) ProtoMessage() {}
 
 func (x *GetHaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[342]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[350]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22511,7 +23006,7 @@ func (x *GetHaRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetHaRequest.ProtoReflect.Descriptor instead.
 func (*GetHaRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{342}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{350}
 }
 
 func (x *GetHaRequest) GetResource() string {
@@ -22532,7 +23027,7 @@ type GetHaResponse struct {
 
 func (x *GetHaResponse) Reset() {
 	*x = GetHaResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[343]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[351]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22544,7 +23039,7 @@ func (x *GetHaResponse) String() string {
 func (*GetHaResponse) ProtoMessage() {}
 
 func (x *GetHaResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[343]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[351]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22557,7 +23052,7 @@ func (x *GetHaResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetHaResponse.ProtoReflect.Descriptor instead.
 func (*GetHaResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{343}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{351}
 }
 
 func (x *GetHaResponse) GetSuccess() bool {
@@ -22589,7 +23084,7 @@ type ListHaRequest struct {
 
 func (x *ListHaRequest) Reset() {
 	*x = ListHaRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[344]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[352]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22601,7 +23096,7 @@ func (x *ListHaRequest) String() string {
 func (*ListHaRequest) ProtoMessage() {}
 
 func (x *ListHaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[344]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[352]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22614,7 +23109,7 @@ func (x *ListHaRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListHaRequest.ProtoReflect.Descriptor instead.
 func (*ListHaRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{344}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{352}
 }
 
 type ListHaResponse struct {
@@ -22628,7 +23123,7 @@ type ListHaResponse struct {
 
 func (x *ListHaResponse) Reset() {
 	*x = ListHaResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[345]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[353]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22640,7 +23135,7 @@ func (x *ListHaResponse) String() string {
 func (*ListHaResponse) ProtoMessage() {}
 
 func (x *ListHaResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[345]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[353]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22653,7 +23148,7 @@ func (x *ListHaResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListHaResponse.ProtoReflect.Descriptor instead.
 func (*ListHaResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{345}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{353}
 }
 
 func (x *ListHaResponse) GetSuccess() bool {
@@ -22692,7 +23187,7 @@ type HaConfigInfo struct {
 
 func (x *HaConfigInfo) Reset() {
 	*x = HaConfigInfo{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[346]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[354]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22704,7 +23199,7 @@ func (x *HaConfigInfo) String() string {
 func (*HaConfigInfo) ProtoMessage() {}
 
 func (x *HaConfigInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[346]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[354]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22717,7 +23212,7 @@ func (x *HaConfigInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HaConfigInfo.ProtoReflect.Descriptor instead.
 func (*HaConfigInfo) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{346}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{354}
 }
 
 func (x *HaConfigInfo) GetResource() string {
@@ -22797,7 +23292,7 @@ type HaServiceStatus struct {
 
 func (x *HaServiceStatus) Reset() {
 	*x = HaServiceStatus{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[347]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[355]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22809,7 +23304,7 @@ func (x *HaServiceStatus) String() string {
 func (*HaServiceStatus) ProtoMessage() {}
 
 func (x *HaServiceStatus) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[347]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[355]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22822,7 +23317,7 @@ func (x *HaServiceStatus) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HaServiceStatus.ProtoReflect.Descriptor instead.
 func (*HaServiceStatus) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{347}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{355}
 }
 
 func (x *HaServiceStatus) GetName() string {
@@ -22904,7 +23399,7 @@ type HaStandby struct {
 
 func (x *HaStandby) Reset() {
 	*x = HaStandby{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[348]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[356]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22916,7 +23411,7 @@ func (x *HaStandby) String() string {
 func (*HaStandby) ProtoMessage() {}
 
 func (x *HaStandby) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[348]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[356]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22929,7 +23424,7 @@ func (x *HaStandby) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HaStandby.ProtoReflect.Descriptor instead.
 func (*HaStandby) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{348}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{356}
 }
 
 func (x *HaStandby) GetNode() string {
@@ -22975,7 +23470,7 @@ type HaOutsideService struct {
 
 func (x *HaOutsideService) Reset() {
 	*x = HaOutsideService{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[349]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[357]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22987,7 +23482,7 @@ func (x *HaOutsideService) String() string {
 func (*HaOutsideService) ProtoMessage() {}
 
 func (x *HaOutsideService) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[349]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[357]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23000,7 +23495,7 @@ func (x *HaOutsideService) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HaOutsideService.ProtoReflect.Descriptor instead.
 func (*HaOutsideService) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{349}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{357}
 }
 
 func (x *HaOutsideService) GetUnit() string {
@@ -23052,7 +23547,7 @@ type HaPromoterStatus struct {
 
 func (x *HaPromoterStatus) Reset() {
 	*x = HaPromoterStatus{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[350]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[358]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23064,7 +23559,7 @@ func (x *HaPromoterStatus) String() string {
 func (*HaPromoterStatus) ProtoMessage() {}
 
 func (x *HaPromoterStatus) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[350]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[358]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23077,7 +23572,7 @@ func (x *HaPromoterStatus) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HaPromoterStatus.ProtoReflect.Descriptor instead.
 func (*HaPromoterStatus) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{350}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{358}
 }
 
 func (x *HaPromoterStatus) GetDrbdResource() string {
@@ -23159,7 +23654,7 @@ type GetHaStatusRequest struct {
 
 func (x *GetHaStatusRequest) Reset() {
 	*x = GetHaStatusRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[351]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[359]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23171,7 +23666,7 @@ func (x *GetHaStatusRequest) String() string {
 func (*GetHaStatusRequest) ProtoMessage() {}
 
 func (x *GetHaStatusRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[351]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[359]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23184,7 +23679,7 @@ func (x *GetHaStatusRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetHaStatusRequest.ProtoReflect.Descriptor instead.
 func (*GetHaStatusRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{351}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{359}
 }
 
 func (x *GetHaStatusRequest) GetResource() string {
@@ -23205,7 +23700,7 @@ type GetHaStatusResponse struct {
 
 func (x *GetHaStatusResponse) Reset() {
 	*x = GetHaStatusResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[352]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[360]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23217,7 +23712,7 @@ func (x *GetHaStatusResponse) String() string {
 func (*GetHaStatusResponse) ProtoMessage() {}
 
 func (x *GetHaStatusResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[352]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[360]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23230,7 +23725,7 @@ func (x *GetHaStatusResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetHaStatusResponse.ProtoReflect.Descriptor instead.
 func (*GetHaStatusResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{352}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{360}
 }
 
 func (x *GetHaStatusResponse) GetSuccess() bool {
@@ -23275,7 +23770,7 @@ type DrainNodeRequest struct {
 
 func (x *DrainNodeRequest) Reset() {
 	*x = DrainNodeRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[353]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[361]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23287,7 +23782,7 @@ func (x *DrainNodeRequest) String() string {
 func (*DrainNodeRequest) ProtoMessage() {}
 
 func (x *DrainNodeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[353]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[361]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23300,7 +23795,7 @@ func (x *DrainNodeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DrainNodeRequest.ProtoReflect.Descriptor instead.
 func (*DrainNodeRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{353}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{361}
 }
 
 func (x *DrainNodeRequest) GetName() string {
@@ -23341,7 +23836,7 @@ type ConvertPoolToThinRequest struct {
 
 func (x *ConvertPoolToThinRequest) Reset() {
 	*x = ConvertPoolToThinRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[354]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[362]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23353,7 +23848,7 @@ func (x *ConvertPoolToThinRequest) String() string {
 func (*ConvertPoolToThinRequest) ProtoMessage() {}
 
 func (x *ConvertPoolToThinRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[354]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[362]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23366,7 +23861,7 @@ func (x *ConvertPoolToThinRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConvertPoolToThinRequest.ProtoReflect.Descriptor instead.
 func (*ConvertPoolToThinRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{354}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{362}
 }
 
 func (x *ConvertPoolToThinRequest) GetNode() string {
@@ -23396,7 +23891,7 @@ type ConvertPoolToThinResponse struct {
 
 func (x *ConvertPoolToThinResponse) Reset() {
 	*x = ConvertPoolToThinResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[355]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[363]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23408,7 +23903,7 @@ func (x *ConvertPoolToThinResponse) String() string {
 func (*ConvertPoolToThinResponse) ProtoMessage() {}
 
 func (x *ConvertPoolToThinResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[355]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[363]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23421,7 +23916,7 @@ func (x *ConvertPoolToThinResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConvertPoolToThinResponse.ProtoReflect.Descriptor instead.
 func (*ConvertPoolToThinResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{355}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{363}
 }
 
 func (x *ConvertPoolToThinResponse) GetSuccess() bool {
@@ -23462,7 +23957,7 @@ type AddPoolCacheRequest struct {
 
 func (x *AddPoolCacheRequest) Reset() {
 	*x = AddPoolCacheRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[356]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[364]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23474,7 +23969,7 @@ func (x *AddPoolCacheRequest) String() string {
 func (*AddPoolCacheRequest) ProtoMessage() {}
 
 func (x *AddPoolCacheRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[356]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[364]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23487,7 +23982,7 @@ func (x *AddPoolCacheRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddPoolCacheRequest.ProtoReflect.Descriptor instead.
 func (*AddPoolCacheRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{356}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{364}
 }
 
 func (x *AddPoolCacheRequest) GetNode() string {
@@ -23532,7 +24027,7 @@ type AddPoolCacheResponse struct {
 
 func (x *AddPoolCacheResponse) Reset() {
 	*x = AddPoolCacheResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[357]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[365]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23544,7 +24039,7 @@ func (x *AddPoolCacheResponse) String() string {
 func (*AddPoolCacheResponse) ProtoMessage() {}
 
 func (x *AddPoolCacheResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[357]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[365]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23557,7 +24052,7 @@ func (x *AddPoolCacheResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddPoolCacheResponse.ProtoReflect.Descriptor instead.
 func (*AddPoolCacheResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{357}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{365}
 }
 
 func (x *AddPoolCacheResponse) GetSuccess() bool {
@@ -23598,7 +24093,7 @@ type RemovePoolCacheRequest struct {
 
 func (x *RemovePoolCacheRequest) Reset() {
 	*x = RemovePoolCacheRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[358]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[366]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23610,7 +24105,7 @@ func (x *RemovePoolCacheRequest) String() string {
 func (*RemovePoolCacheRequest) ProtoMessage() {}
 
 func (x *RemovePoolCacheRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[358]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[366]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23623,7 +24118,7 @@ func (x *RemovePoolCacheRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemovePoolCacheRequest.ProtoReflect.Descriptor instead.
 func (*RemovePoolCacheRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{358}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{366}
 }
 
 func (x *RemovePoolCacheRequest) GetNode() string {
@@ -23650,7 +24145,7 @@ type RemovePoolCacheResponse struct {
 
 func (x *RemovePoolCacheResponse) Reset() {
 	*x = RemovePoolCacheResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[359]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[367]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23662,7 +24157,7 @@ func (x *RemovePoolCacheResponse) String() string {
 func (*RemovePoolCacheResponse) ProtoMessage() {}
 
 func (x *RemovePoolCacheResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[359]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[367]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23675,7 +24170,7 @@ func (x *RemovePoolCacheResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemovePoolCacheResponse.ProtoReflect.Descriptor instead.
 func (*RemovePoolCacheResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{359}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{367}
 }
 
 func (x *RemovePoolCacheResponse) GetSuccess() bool {
@@ -23707,7 +24202,7 @@ type DrainNodeResponse struct {
 
 func (x *DrainNodeResponse) Reset() {
 	*x = DrainNodeResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[360]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[368]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23719,7 +24214,7 @@ func (x *DrainNodeResponse) String() string {
 func (*DrainNodeResponse) ProtoMessage() {}
 
 func (x *DrainNodeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[360]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[368]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23732,7 +24227,7 @@ func (x *DrainNodeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DrainNodeResponse.ProtoReflect.Descriptor instead.
 func (*DrainNodeResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{360}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{368}
 }
 
 func (x *DrainNodeResponse) GetSuccess() bool {
@@ -23773,7 +24268,7 @@ type DrainLeftResource struct {
 
 func (x *DrainLeftResource) Reset() {
 	*x = DrainLeftResource{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[361]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[369]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23785,7 +24280,7 @@ func (x *DrainLeftResource) String() string {
 func (*DrainLeftResource) ProtoMessage() {}
 
 func (x *DrainLeftResource) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[361]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[369]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23798,7 +24293,7 @@ func (x *DrainLeftResource) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DrainLeftResource.ProtoReflect.Descriptor instead.
 func (*DrainLeftResource) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{361}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{369}
 }
 
 func (x *DrainLeftResource) GetResource() string {
@@ -23824,7 +24319,7 @@ type UndrainNodeRequest struct {
 
 func (x *UndrainNodeRequest) Reset() {
 	*x = UndrainNodeRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[362]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[370]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23836,7 +24331,7 @@ func (x *UndrainNodeRequest) String() string {
 func (*UndrainNodeRequest) ProtoMessage() {}
 
 func (x *UndrainNodeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[362]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[370]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23849,7 +24344,7 @@ func (x *UndrainNodeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UndrainNodeRequest.ProtoReflect.Descriptor instead.
 func (*UndrainNodeRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{362}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{370}
 }
 
 func (x *UndrainNodeRequest) GetName() string {
@@ -23869,7 +24364,7 @@ type UndrainNodeResponse struct {
 
 func (x *UndrainNodeResponse) Reset() {
 	*x = UndrainNodeResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[363]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[371]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23881,7 +24376,7 @@ func (x *UndrainNodeResponse) String() string {
 func (*UndrainNodeResponse) ProtoMessage() {}
 
 func (x *UndrainNodeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[363]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[371]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23894,7 +24389,7 @@ func (x *UndrainNodeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UndrainNodeResponse.ProtoReflect.Descriptor instead.
 func (*UndrainNodeResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{363}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{371}
 }
 
 func (x *UndrainNodeResponse) GetSuccess() bool {
@@ -23933,7 +24428,7 @@ type SetNodeAddressRequest struct {
 
 func (x *SetNodeAddressRequest) Reset() {
 	*x = SetNodeAddressRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[364]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[372]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23945,7 +24440,7 @@ func (x *SetNodeAddressRequest) String() string {
 func (*SetNodeAddressRequest) ProtoMessage() {}
 
 func (x *SetNodeAddressRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[364]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[372]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23958,7 +24453,7 @@ func (x *SetNodeAddressRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetNodeAddressRequest.ProtoReflect.Descriptor instead.
 func (*SetNodeAddressRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{364}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{372}
 }
 
 func (x *SetNodeAddressRequest) GetNode() string {
@@ -24000,7 +24495,7 @@ type NodeAddressMove struct {
 
 func (x *NodeAddressMove) Reset() {
 	*x = NodeAddressMove{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[365]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[373]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24012,7 +24507,7 @@ func (x *NodeAddressMove) String() string {
 func (*NodeAddressMove) ProtoMessage() {}
 
 func (x *NodeAddressMove) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[365]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[373]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24025,7 +24520,7 @@ func (x *NodeAddressMove) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeAddressMove.ProtoReflect.Descriptor instead.
 func (*NodeAddressMove) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{365}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{373}
 }
 
 func (x *NodeAddressMove) GetNode() string {
@@ -24061,7 +24556,7 @@ type SetNodeReplicationPathsRequest struct {
 
 func (x *SetNodeReplicationPathsRequest) Reset() {
 	*x = SetNodeReplicationPathsRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[366]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[374]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24073,7 +24568,7 @@ func (x *SetNodeReplicationPathsRequest) String() string {
 func (*SetNodeReplicationPathsRequest) ProtoMessage() {}
 
 func (x *SetNodeReplicationPathsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[366]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[374]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24086,7 +24581,7 @@ func (x *SetNodeReplicationPathsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetNodeReplicationPathsRequest.ProtoReflect.Descriptor instead.
 func (*SetNodeReplicationPathsRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{366}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{374}
 }
 
 func (x *SetNodeReplicationPathsRequest) GetNode() string {
@@ -24117,7 +24612,7 @@ type SetNodeAddressResponse struct {
 
 func (x *SetNodeAddressResponse) Reset() {
 	*x = SetNodeAddressResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[367]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[375]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24129,7 +24624,7 @@ func (x *SetNodeAddressResponse) String() string {
 func (*SetNodeAddressResponse) ProtoMessage() {}
 
 func (x *SetNodeAddressResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[367]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[375]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24142,7 +24637,7 @@ func (x *SetNodeAddressResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetNodeAddressResponse.ProtoReflect.Descriptor instead.
 func (*SetNodeAddressResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{367}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{375}
 }
 
 func (x *SetNodeAddressResponse) GetSuccess() bool {
@@ -24185,7 +24680,7 @@ type ProfileMemberResult struct {
 
 func (x *ProfileMemberResult) Reset() {
 	*x = ProfileMemberResult{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[368]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[376]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24197,7 +24692,7 @@ func (x *ProfileMemberResult) String() string {
 func (*ProfileMemberResult) ProtoMessage() {}
 
 func (x *ProfileMemberResult) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[368]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[376]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24210,7 +24705,7 @@ func (x *ProfileMemberResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProfileMemberResult.ProtoReflect.Descriptor instead.
 func (*ProfileMemberResult) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{368}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{376}
 }
 
 func (x *ProfileMemberResult) GetResource() string {
@@ -24246,7 +24741,7 @@ type SetResourceProfileOptionsRequest struct {
 
 func (x *SetResourceProfileOptionsRequest) Reset() {
 	*x = SetResourceProfileOptionsRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[369]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[377]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24258,7 +24753,7 @@ func (x *SetResourceProfileOptionsRequest) String() string {
 func (*SetResourceProfileOptionsRequest) ProtoMessage() {}
 
 func (x *SetResourceProfileOptionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[369]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[377]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24271,7 +24766,7 @@ func (x *SetResourceProfileOptionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetResourceProfileOptionsRequest.ProtoReflect.Descriptor instead.
 func (*SetResourceProfileOptionsRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{369}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{377}
 }
 
 func (x *SetResourceProfileOptionsRequest) GetName() string {
@@ -24300,7 +24795,7 @@ type SetResourceProfileOptionsResponse struct {
 
 func (x *SetResourceProfileOptionsResponse) Reset() {
 	*x = SetResourceProfileOptionsResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[370]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[378]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24312,7 +24807,7 @@ func (x *SetResourceProfileOptionsResponse) String() string {
 func (*SetResourceProfileOptionsResponse) ProtoMessage() {}
 
 func (x *SetResourceProfileOptionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[370]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[378]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24325,7 +24820,7 @@ func (x *SetResourceProfileOptionsResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use SetResourceProfileOptionsResponse.ProtoReflect.Descriptor instead.
 func (*SetResourceProfileOptionsResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{370}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{378}
 }
 
 func (x *SetResourceProfileOptionsResponse) GetSuccess() bool {
@@ -24369,7 +24864,7 @@ type AdjustResourceProfileRequest struct {
 
 func (x *AdjustResourceProfileRequest) Reset() {
 	*x = AdjustResourceProfileRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[371]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[379]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24381,7 +24876,7 @@ func (x *AdjustResourceProfileRequest) String() string {
 func (*AdjustResourceProfileRequest) ProtoMessage() {}
 
 func (x *AdjustResourceProfileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[371]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[379]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24394,7 +24889,7 @@ func (x *AdjustResourceProfileRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AdjustResourceProfileRequest.ProtoReflect.Descriptor instead.
 func (*AdjustResourceProfileRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{371}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{379}
 }
 
 func (x *AdjustResourceProfileRequest) GetName() string {
@@ -24422,7 +24917,7 @@ type AdjustResourceProfileResponse struct {
 
 func (x *AdjustResourceProfileResponse) Reset() {
 	*x = AdjustResourceProfileResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[372]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[380]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24434,7 +24929,7 @@ func (x *AdjustResourceProfileResponse) String() string {
 func (*AdjustResourceProfileResponse) ProtoMessage() {}
 
 func (x *AdjustResourceProfileResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[372]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[380]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24447,7 +24942,7 @@ func (x *AdjustResourceProfileResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AdjustResourceProfileResponse.ProtoReflect.Descriptor instead.
 func (*AdjustResourceProfileResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{372}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{380}
 }
 
 func (x *AdjustResourceProfileResponse) GetSuccess() bool {
@@ -24480,7 +24975,7 @@ type GetResourceProfileMaxSizeRequest struct {
 
 func (x *GetResourceProfileMaxSizeRequest) Reset() {
 	*x = GetResourceProfileMaxSizeRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[373]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[381]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24492,7 +24987,7 @@ func (x *GetResourceProfileMaxSizeRequest) String() string {
 func (*GetResourceProfileMaxSizeRequest) ProtoMessage() {}
 
 func (x *GetResourceProfileMaxSizeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[373]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[381]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24505,7 +25000,7 @@ func (x *GetResourceProfileMaxSizeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetResourceProfileMaxSizeRequest.ProtoReflect.Descriptor instead.
 func (*GetResourceProfileMaxSizeRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{373}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{381}
 }
 
 func (x *GetResourceProfileMaxSizeRequest) GetName() string {
@@ -24532,7 +25027,7 @@ type GetResourceProfileMaxSizeResponse struct {
 
 func (x *GetResourceProfileMaxSizeResponse) Reset() {
 	*x = GetResourceProfileMaxSizeResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[374]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[382]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24544,7 +25039,7 @@ func (x *GetResourceProfileMaxSizeResponse) String() string {
 func (*GetResourceProfileMaxSizeResponse) ProtoMessage() {}
 
 func (x *GetResourceProfileMaxSizeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[374]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[382]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24557,7 +25052,7 @@ func (x *GetResourceProfileMaxSizeResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use GetResourceProfileMaxSizeResponse.ProtoReflect.Descriptor instead.
 func (*GetResourceProfileMaxSizeResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{374}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{382}
 }
 
 func (x *GetResourceProfileMaxSizeResponse) GetSuccess() bool {
@@ -24607,7 +25102,7 @@ type SetResourceProfileRequest struct {
 
 func (x *SetResourceProfileRequest) Reset() {
 	*x = SetResourceProfileRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[375]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[383]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24619,7 +25114,7 @@ func (x *SetResourceProfileRequest) String() string {
 func (*SetResourceProfileRequest) ProtoMessage() {}
 
 func (x *SetResourceProfileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[375]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[383]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24632,7 +25127,7 @@ func (x *SetResourceProfileRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetResourceProfileRequest.ProtoReflect.Descriptor instead.
 func (*SetResourceProfileRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{375}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{383}
 }
 
 func (x *SetResourceProfileRequest) GetResource() string {
@@ -24659,7 +25154,7 @@ type SetResourceProfileResponse struct {
 
 func (x *SetResourceProfileResponse) Reset() {
 	*x = SetResourceProfileResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[376]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[384]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24671,7 +25166,7 @@ func (x *SetResourceProfileResponse) String() string {
 func (*SetResourceProfileResponse) ProtoMessage() {}
 
 func (x *SetResourceProfileResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[376]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[384]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24684,7 +25179,7 @@ func (x *SetResourceProfileResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetResourceProfileResponse.ProtoReflect.Descriptor instead.
 func (*SetResourceProfileResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{376}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{384}
 }
 
 func (x *SetResourceProfileResponse) GetSuccess() bool {
@@ -24723,7 +25218,7 @@ type SetWanEndpointRequest struct {
 
 func (x *SetWanEndpointRequest) Reset() {
 	*x = SetWanEndpointRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[377]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[385]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24735,7 +25230,7 @@ func (x *SetWanEndpointRequest) String() string {
 func (*SetWanEndpointRequest) ProtoMessage() {}
 
 func (x *SetWanEndpointRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[377]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[385]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24748,7 +25243,7 @@ func (x *SetWanEndpointRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetWanEndpointRequest.ProtoReflect.Descriptor instead.
 func (*SetWanEndpointRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{377}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{385}
 }
 
 func (x *SetWanEndpointRequest) GetName() string {
@@ -24798,7 +25293,7 @@ type SetWanEndpointResponse struct {
 
 func (x *SetWanEndpointResponse) Reset() {
 	*x = SetWanEndpointResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[378]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[386]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24810,7 +25305,7 @@ func (x *SetWanEndpointResponse) String() string {
 func (*SetWanEndpointResponse) ProtoMessage() {}
 
 func (x *SetWanEndpointResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[378]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[386]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24823,7 +25318,7 @@ func (x *SetWanEndpointResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetWanEndpointResponse.ProtoReflect.Descriptor instead.
 func (*SetWanEndpointResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{378}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{386}
 }
 
 func (x *SetWanEndpointResponse) GetSuccess() bool {
@@ -24870,7 +25365,7 @@ type SetWanTuningRequest struct {
 
 func (x *SetWanTuningRequest) Reset() {
 	*x = SetWanTuningRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[379]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[387]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24882,7 +25377,7 @@ func (x *SetWanTuningRequest) String() string {
 func (*SetWanTuningRequest) ProtoMessage() {}
 
 func (x *SetWanTuningRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[379]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[387]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24895,7 +25390,7 @@ func (x *SetWanTuningRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetWanTuningRequest.ProtoReflect.Descriptor instead.
 func (*SetWanTuningRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{379}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{387}
 }
 
 func (x *SetWanTuningRequest) GetName() string {
@@ -24931,7 +25426,7 @@ type SetWanTuningResponse struct {
 
 func (x *SetWanTuningResponse) Reset() {
 	*x = SetWanTuningResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[380]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[388]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24943,7 +25438,7 @@ func (x *SetWanTuningResponse) String() string {
 func (*SetWanTuningResponse) ProtoMessage() {}
 
 func (x *SetWanTuningResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[380]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[388]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24956,7 +25451,7 @@ func (x *SetWanTuningResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetWanTuningResponse.ProtoReflect.Descriptor instead.
 func (*SetWanTuningResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{380}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{388}
 }
 
 func (x *SetWanTuningResponse) GetSuccess() bool {
@@ -25004,7 +25499,7 @@ type GetWanSizingRequest struct {
 
 func (x *GetWanSizingRequest) Reset() {
 	*x = GetWanSizingRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[381]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[389]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25016,7 +25511,7 @@ func (x *GetWanSizingRequest) String() string {
 func (*GetWanSizingRequest) ProtoMessage() {}
 
 func (x *GetWanSizingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[381]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[389]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25029,7 +25524,7 @@ func (x *GetWanSizingRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetWanSizingRequest.ProtoReflect.Descriptor instead.
 func (*GetWanSizingRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{381}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{389}
 }
 
 func (x *GetWanSizingRequest) GetName() string {
@@ -25080,7 +25575,7 @@ type WanSizingHistory struct {
 
 func (x *WanSizingHistory) Reset() {
 	*x = WanSizingHistory{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[382]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[390]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25092,7 +25587,7 @@ func (x *WanSizingHistory) String() string {
 func (*WanSizingHistory) ProtoMessage() {}
 
 func (x *WanSizingHistory) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[382]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[390]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25105,7 +25600,7 @@ func (x *WanSizingHistory) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WanSizingHistory.ProtoReflect.Descriptor instead.
 func (*WanSizingHistory) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{382}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{390}
 }
 
 func (x *WanSizingHistory) GetWindowSecs() float64 {
@@ -25192,7 +25687,7 @@ type WanSizingSample struct {
 
 func (x *WanSizingSample) Reset() {
 	*x = WanSizingSample{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[383]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[391]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25204,7 +25699,7 @@ func (x *WanSizingSample) String() string {
 func (*WanSizingSample) ProtoMessage() {}
 
 func (x *WanSizingSample) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[383]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[391]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25217,7 +25712,7 @@ func (x *WanSizingSample) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WanSizingSample.ProtoReflect.Descriptor instead.
 func (*WanSizingSample) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{383}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{391}
 }
 
 func (x *WanSizingSample) GetRatio() float64 {
@@ -25299,7 +25794,7 @@ type GetWanSizingResponse struct {
 
 func (x *GetWanSizingResponse) Reset() {
 	*x = GetWanSizingResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[384]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[392]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25311,7 +25806,7 @@ func (x *GetWanSizingResponse) String() string {
 func (*GetWanSizingResponse) ProtoMessage() {}
 
 func (x *GetWanSizingResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[384]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[392]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25324,7 +25819,7 @@ func (x *GetWanSizingResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetWanSizingResponse.ProtoReflect.Descriptor instead.
 func (*GetWanSizingResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{384}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{392}
 }
 
 func (x *GetWanSizingResponse) GetSuccess() bool {
@@ -25520,7 +26015,7 @@ type DRFailbackRequest struct {
 
 func (x *DRFailbackRequest) Reset() {
 	*x = DRFailbackRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[385]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[393]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25532,7 +26027,7 @@ func (x *DRFailbackRequest) String() string {
 func (*DRFailbackRequest) ProtoMessage() {}
 
 func (x *DRFailbackRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[385]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[393]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25545,7 +26040,7 @@ func (x *DRFailbackRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DRFailbackRequest.ProtoReflect.Descriptor instead.
 func (*DRFailbackRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{385}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{393}
 }
 
 func (x *DRFailbackRequest) GetName() string {
@@ -25590,7 +26085,7 @@ type VerifyResourceRequest struct {
 
 func (x *VerifyResourceRequest) Reset() {
 	*x = VerifyResourceRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[386]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[394]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25602,7 +26097,7 @@ func (x *VerifyResourceRequest) String() string {
 func (*VerifyResourceRequest) ProtoMessage() {}
 
 func (x *VerifyResourceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[386]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[394]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25615,7 +26110,7 @@ func (x *VerifyResourceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VerifyResourceRequest.ProtoReflect.Descriptor instead.
 func (*VerifyResourceRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{386}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{394}
 }
 
 func (x *VerifyResourceRequest) GetName() string {
@@ -25668,7 +26163,7 @@ type VerifyPeer struct {
 
 func (x *VerifyPeer) Reset() {
 	*x = VerifyPeer{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[387]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[395]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25680,7 +26175,7 @@ func (x *VerifyPeer) String() string {
 func (*VerifyPeer) ProtoMessage() {}
 
 func (x *VerifyPeer) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[387]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[395]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25693,7 +26188,7 @@ func (x *VerifyPeer) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VerifyPeer.ProtoReflect.Descriptor instead.
 func (*VerifyPeer) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{387}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{395}
 }
 
 func (x *VerifyPeer) GetNode() string {
@@ -25753,7 +26248,7 @@ type VerifyResourceResponse struct {
 
 func (x *VerifyResourceResponse) Reset() {
 	*x = VerifyResourceResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[388]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[396]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25765,7 +26260,7 @@ func (x *VerifyResourceResponse) String() string {
 func (*VerifyResourceResponse) ProtoMessage() {}
 
 func (x *VerifyResourceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[388]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[396]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25778,7 +26273,7 @@ func (x *VerifyResourceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VerifyResourceResponse.ProtoReflect.Descriptor instead.
 func (*VerifyResourceResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{388}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{396}
 }
 
 func (x *VerifyResourceResponse) GetSuccess() bool {
@@ -25837,7 +26332,7 @@ type DRFailbackResponse struct {
 
 func (x *DRFailbackResponse) Reset() {
 	*x = DRFailbackResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[389]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[397]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25849,7 +26344,7 @@ func (x *DRFailbackResponse) String() string {
 func (*DRFailbackResponse) ProtoMessage() {}
 
 func (x *DRFailbackResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[389]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[397]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25862,7 +26357,7 @@ func (x *DRFailbackResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DRFailbackResponse.ProtoReflect.Descriptor instead.
 func (*DRFailbackResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{389}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{397}
 }
 
 func (x *DRFailbackResponse) GetSuccess() bool {
@@ -25903,7 +26398,7 @@ type SetupReplicationTLSRequest struct {
 
 func (x *SetupReplicationTLSRequest) Reset() {
 	*x = SetupReplicationTLSRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[390]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[398]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25915,7 +26410,7 @@ func (x *SetupReplicationTLSRequest) String() string {
 func (*SetupReplicationTLSRequest) ProtoMessage() {}
 
 func (x *SetupReplicationTLSRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[390]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[398]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25928,7 +26423,7 @@ func (x *SetupReplicationTLSRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetupReplicationTLSRequest.ProtoReflect.Descriptor instead.
 func (*SetupReplicationTLSRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{390}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{398}
 }
 
 func (x *SetupReplicationTLSRequest) GetNodes() []string {
@@ -25947,7 +26442,7 @@ type GetReplicationTLSStatusRequest struct {
 
 func (x *GetReplicationTLSStatusRequest) Reset() {
 	*x = GetReplicationTLSStatusRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[391]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[399]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25959,7 +26454,7 @@ func (x *GetReplicationTLSStatusRequest) String() string {
 func (*GetReplicationTLSStatusRequest) ProtoMessage() {}
 
 func (x *GetReplicationTLSStatusRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[391]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[399]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25972,7 +26467,7 @@ func (x *GetReplicationTLSStatusRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetReplicationTLSStatusRequest.ProtoReflect.Descriptor instead.
 func (*GetReplicationTLSStatusRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{391}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{399}
 }
 
 func (x *GetReplicationTLSStatusRequest) GetNodes() []string {
@@ -25995,7 +26490,7 @@ type NodeTLSInfo struct {
 
 func (x *NodeTLSInfo) Reset() {
 	*x = NodeTLSInfo{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[392]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[400]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26007,7 +26502,7 @@ func (x *NodeTLSInfo) String() string {
 func (*NodeTLSInfo) ProtoMessage() {}
 
 func (x *NodeTLSInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[392]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[400]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26020,7 +26515,7 @@ func (x *NodeTLSInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeTLSInfo.ProtoReflect.Descriptor instead.
 func (*NodeTLSInfo) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{392}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{400}
 }
 
 func (x *NodeTLSInfo) GetNode() string {
@@ -26062,7 +26557,7 @@ type ReplicationTLSResponse struct {
 
 func (x *ReplicationTLSResponse) Reset() {
 	*x = ReplicationTLSResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[393]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[401]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26074,7 +26569,7 @@ func (x *ReplicationTLSResponse) String() string {
 func (*ReplicationTLSResponse) ProtoMessage() {}
 
 func (x *ReplicationTLSResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[393]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[401]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26087,7 +26582,7 @@ func (x *ReplicationTLSResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReplicationTLSResponse.ProtoReflect.Descriptor instead.
 func (*ReplicationTLSResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{393}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{401}
 }
 
 func (x *ReplicationTLSResponse) GetSuccess() bool {
@@ -26121,7 +26616,7 @@ type SetResourceTLSRequest struct {
 
 func (x *SetResourceTLSRequest) Reset() {
 	*x = SetResourceTLSRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[394]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[402]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26133,7 +26628,7 @@ func (x *SetResourceTLSRequest) String() string {
 func (*SetResourceTLSRequest) ProtoMessage() {}
 
 func (x *SetResourceTLSRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[394]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[402]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26146,7 +26641,7 @@ func (x *SetResourceTLSRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetResourceTLSRequest.ProtoReflect.Descriptor instead.
 func (*SetResourceTLSRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{394}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{402}
 }
 
 func (x *SetResourceTLSRequest) GetResource() string {
@@ -26174,7 +26669,7 @@ type SetResourceTLSResponse struct {
 
 func (x *SetResourceTLSResponse) Reset() {
 	*x = SetResourceTLSResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[395]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[403]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26186,7 +26681,7 @@ func (x *SetResourceTLSResponse) String() string {
 func (*SetResourceTLSResponse) ProtoMessage() {}
 
 func (x *SetResourceTLSResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[395]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[403]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26199,7 +26694,7 @@ func (x *SetResourceTLSResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetResourceTLSResponse.ProtoReflect.Descriptor instead.
 func (*SetResourceTLSResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{395}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{403}
 }
 
 func (x *SetResourceTLSResponse) GetSuccess() bool {
@@ -26231,7 +26726,7 @@ type GetRbacWhoamiRequest struct {
 
 func (x *GetRbacWhoamiRequest) Reset() {
 	*x = GetRbacWhoamiRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[396]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[404]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26243,7 +26738,7 @@ func (x *GetRbacWhoamiRequest) String() string {
 func (*GetRbacWhoamiRequest) ProtoMessage() {}
 
 func (x *GetRbacWhoamiRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[396]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[404]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26256,7 +26751,7 @@ func (x *GetRbacWhoamiRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRbacWhoamiRequest.ProtoReflect.Descriptor instead.
 func (*GetRbacWhoamiRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{396}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{404}
 }
 
 type GetRbacWhoamiResponse struct {
@@ -26271,7 +26766,7 @@ type GetRbacWhoamiResponse struct {
 
 func (x *GetRbacWhoamiResponse) Reset() {
 	*x = GetRbacWhoamiResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[397]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[405]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26283,7 +26778,7 @@ func (x *GetRbacWhoamiResponse) String() string {
 func (*GetRbacWhoamiResponse) ProtoMessage() {}
 
 func (x *GetRbacWhoamiResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[397]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[405]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26296,7 +26791,7 @@ func (x *GetRbacWhoamiResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRbacWhoamiResponse.ProtoReflect.Descriptor instead.
 func (*GetRbacWhoamiResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{397}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{405}
 }
 
 func (x *GetRbacWhoamiResponse) GetEnabled() bool {
@@ -26335,7 +26830,7 @@ type ListRbacPoliciesRequest struct {
 
 func (x *ListRbacPoliciesRequest) Reset() {
 	*x = ListRbacPoliciesRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[398]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[406]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26347,7 +26842,7 @@ func (x *ListRbacPoliciesRequest) String() string {
 func (*ListRbacPoliciesRequest) ProtoMessage() {}
 
 func (x *ListRbacPoliciesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[398]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[406]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26360,7 +26855,7 @@ func (x *ListRbacPoliciesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRbacPoliciesRequest.ProtoReflect.Descriptor instead.
 func (*ListRbacPoliciesRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{398}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{406}
 }
 
 type RbacPolicy struct {
@@ -26374,7 +26869,7 @@ type RbacPolicy struct {
 
 func (x *RbacPolicy) Reset() {
 	*x = RbacPolicy{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[399]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[407]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26386,7 +26881,7 @@ func (x *RbacPolicy) String() string {
 func (*RbacPolicy) ProtoMessage() {}
 
 func (x *RbacPolicy) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[399]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[407]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26399,7 +26894,7 @@ func (x *RbacPolicy) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RbacPolicy.ProtoReflect.Descriptor instead.
 func (*RbacPolicy) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{399}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{407}
 }
 
 func (x *RbacPolicy) GetRole() string {
@@ -26433,7 +26928,7 @@ type RbacUser struct {
 
 func (x *RbacUser) Reset() {
 	*x = RbacUser{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[400]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[408]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26445,7 +26940,7 @@ func (x *RbacUser) String() string {
 func (*RbacUser) ProtoMessage() {}
 
 func (x *RbacUser) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[400]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[408]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26458,7 +26953,7 @@ func (x *RbacUser) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RbacUser.ProtoReflect.Descriptor instead.
 func (*RbacUser) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{400}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{408}
 }
 
 func (x *RbacUser) GetName() string {
@@ -26486,7 +26981,7 @@ type ListRbacPoliciesResponse struct {
 
 func (x *ListRbacPoliciesResponse) Reset() {
 	*x = ListRbacPoliciesResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[401]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[409]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26498,7 +26993,7 @@ func (x *ListRbacPoliciesResponse) String() string {
 func (*ListRbacPoliciesResponse) ProtoMessage() {}
 
 func (x *ListRbacPoliciesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[401]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[409]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26511,7 +27006,7 @@ func (x *ListRbacPoliciesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRbacPoliciesResponse.ProtoReflect.Descriptor instead.
 func (*ListRbacPoliciesResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{401}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{409}
 }
 
 func (x *ListRbacPoliciesResponse) GetEnabled() bool {
@@ -26547,7 +27042,7 @@ type CreateRbacUserRequest struct {
 
 func (x *CreateRbacUserRequest) Reset() {
 	*x = CreateRbacUserRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[402]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[410]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26559,7 +27054,7 @@ func (x *CreateRbacUserRequest) String() string {
 func (*CreateRbacUserRequest) ProtoMessage() {}
 
 func (x *CreateRbacUserRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[402]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[410]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26572,7 +27067,7 @@ func (x *CreateRbacUserRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateRbacUserRequest.ProtoReflect.Descriptor instead.
 func (*CreateRbacUserRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{402}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{410}
 }
 
 func (x *CreateRbacUserRequest) GetName() string {
@@ -26609,7 +27104,7 @@ type CreateRbacUserResponse struct {
 
 func (x *CreateRbacUserResponse) Reset() {
 	*x = CreateRbacUserResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[403]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[411]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26621,7 +27116,7 @@ func (x *CreateRbacUserResponse) String() string {
 func (*CreateRbacUserResponse) ProtoMessage() {}
 
 func (x *CreateRbacUserResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[403]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[411]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26634,7 +27129,7 @@ func (x *CreateRbacUserResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateRbacUserResponse.ProtoReflect.Descriptor instead.
 func (*CreateRbacUserResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{403}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{411}
 }
 
 func (x *CreateRbacUserResponse) GetSuccess() bool {
@@ -26674,7 +27169,7 @@ type DeleteRbacUserRequest struct {
 
 func (x *DeleteRbacUserRequest) Reset() {
 	*x = DeleteRbacUserRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[404]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[412]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26686,7 +27181,7 @@ func (x *DeleteRbacUserRequest) String() string {
 func (*DeleteRbacUserRequest) ProtoMessage() {}
 
 func (x *DeleteRbacUserRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[404]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[412]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26699,7 +27194,7 @@ func (x *DeleteRbacUserRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteRbacUserRequest.ProtoReflect.Descriptor instead.
 func (*DeleteRbacUserRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{404}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{412}
 }
 
 func (x *DeleteRbacUserRequest) GetName() string {
@@ -26720,7 +27215,7 @@ type DeleteRbacUserResponse struct {
 
 func (x *DeleteRbacUserResponse) Reset() {
 	*x = DeleteRbacUserResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[405]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[413]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26732,7 +27227,7 @@ func (x *DeleteRbacUserResponse) String() string {
 func (*DeleteRbacUserResponse) ProtoMessage() {}
 
 func (x *DeleteRbacUserResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[405]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[413]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26745,7 +27240,7 @@ func (x *DeleteRbacUserResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteRbacUserResponse.ProtoReflect.Descriptor instead.
 func (*DeleteRbacUserResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{405}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{413}
 }
 
 func (x *DeleteRbacUserResponse) GetSuccess() bool {
@@ -26779,7 +27274,7 @@ type SetRbacUserRoleRequest struct {
 
 func (x *SetRbacUserRoleRequest) Reset() {
 	*x = SetRbacUserRoleRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[406]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[414]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26791,7 +27286,7 @@ func (x *SetRbacUserRoleRequest) String() string {
 func (*SetRbacUserRoleRequest) ProtoMessage() {}
 
 func (x *SetRbacUserRoleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[406]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[414]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26804,7 +27299,7 @@ func (x *SetRbacUserRoleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetRbacUserRoleRequest.ProtoReflect.Descriptor instead.
 func (*SetRbacUserRoleRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{406}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{414}
 }
 
 func (x *SetRbacUserRoleRequest) GetName() string {
@@ -26832,7 +27327,7 @@ type SetRbacUserRoleResponse struct {
 
 func (x *SetRbacUserRoleResponse) Reset() {
 	*x = SetRbacUserRoleResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[407]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[415]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26844,7 +27339,7 @@ func (x *SetRbacUserRoleResponse) String() string {
 func (*SetRbacUserRoleResponse) ProtoMessage() {}
 
 func (x *SetRbacUserRoleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[407]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[415]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26857,7 +27352,7 @@ func (x *SetRbacUserRoleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetRbacUserRoleResponse.ProtoReflect.Descriptor instead.
 func (*SetRbacUserRoleResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{407}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{415}
 }
 
 func (x *SetRbacUserRoleResponse) GetSuccess() bool {
@@ -26898,7 +27393,7 @@ type ApprovalInfo struct {
 
 func (x *ApprovalInfo) Reset() {
 	*x = ApprovalInfo{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[408]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[416]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26910,7 +27405,7 @@ func (x *ApprovalInfo) String() string {
 func (*ApprovalInfo) ProtoMessage() {}
 
 func (x *ApprovalInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[408]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[416]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26923,7 +27418,7 @@ func (x *ApprovalInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApprovalInfo.ProtoReflect.Descriptor instead.
 func (*ApprovalInfo) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{408}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{416}
 }
 
 func (x *ApprovalInfo) GetId() string {
@@ -26998,7 +27493,7 @@ type ListApprovalsRequest struct {
 
 func (x *ListApprovalsRequest) Reset() {
 	*x = ListApprovalsRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[409]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[417]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27010,7 +27505,7 @@ func (x *ListApprovalsRequest) String() string {
 func (*ListApprovalsRequest) ProtoMessage() {}
 
 func (x *ListApprovalsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[409]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[417]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27023,7 +27518,7 @@ func (x *ListApprovalsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListApprovalsRequest.ProtoReflect.Descriptor instead.
 func (*ListApprovalsRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{409}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{417}
 }
 
 func (x *ListApprovalsRequest) GetIncludeClosed() bool {
@@ -27043,7 +27538,7 @@ type ListApprovalsResponse struct {
 
 func (x *ListApprovalsResponse) Reset() {
 	*x = ListApprovalsResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[410]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[418]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27055,7 +27550,7 @@ func (x *ListApprovalsResponse) String() string {
 func (*ListApprovalsResponse) ProtoMessage() {}
 
 func (x *ListApprovalsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[410]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[418]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27068,7 +27563,7 @@ func (x *ListApprovalsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListApprovalsResponse.ProtoReflect.Descriptor instead.
 func (*ListApprovalsResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{410}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{418}
 }
 
 func (x *ListApprovalsResponse) GetEnabled() bool {
@@ -27094,7 +27589,7 @@ type ApproveRequestRequest struct {
 
 func (x *ApproveRequestRequest) Reset() {
 	*x = ApproveRequestRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[411]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[419]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27106,7 +27601,7 @@ func (x *ApproveRequestRequest) String() string {
 func (*ApproveRequestRequest) ProtoMessage() {}
 
 func (x *ApproveRequestRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[411]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[419]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27119,7 +27614,7 @@ func (x *ApproveRequestRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApproveRequestRequest.ProtoReflect.Descriptor instead.
 func (*ApproveRequestRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{411}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{419}
 }
 
 func (x *ApproveRequestRequest) GetId() string {
@@ -27140,7 +27635,7 @@ type ApproveRequestResponse struct {
 
 func (x *ApproveRequestResponse) Reset() {
 	*x = ApproveRequestResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[412]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[420]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27152,7 +27647,7 @@ func (x *ApproveRequestResponse) String() string {
 func (*ApproveRequestResponse) ProtoMessage() {}
 
 func (x *ApproveRequestResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[412]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[420]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27165,7 +27660,7 @@ func (x *ApproveRequestResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApproveRequestResponse.ProtoReflect.Descriptor instead.
 func (*ApproveRequestResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{412}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{420}
 }
 
 func (x *ApproveRequestResponse) GetSuccess() bool {
@@ -27198,7 +27693,7 @@ type RejectRequestRequest struct {
 
 func (x *RejectRequestRequest) Reset() {
 	*x = RejectRequestRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[413]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[421]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27210,7 +27705,7 @@ func (x *RejectRequestRequest) String() string {
 func (*RejectRequestRequest) ProtoMessage() {}
 
 func (x *RejectRequestRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[413]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[421]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27223,7 +27718,7 @@ func (x *RejectRequestRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RejectRequestRequest.ProtoReflect.Descriptor instead.
 func (*RejectRequestRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{413}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{421}
 }
 
 func (x *RejectRequestRequest) GetId() string {
@@ -27244,7 +27739,7 @@ type RejectRequestResponse struct {
 
 func (x *RejectRequestResponse) Reset() {
 	*x = RejectRequestResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[414]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[422]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27256,7 +27751,7 @@ func (x *RejectRequestResponse) String() string {
 func (*RejectRequestResponse) ProtoMessage() {}
 
 func (x *RejectRequestResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[414]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[422]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27269,7 +27764,7 @@ func (x *RejectRequestResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RejectRequestResponse.ProtoReflect.Descriptor instead.
 func (*RejectRequestResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{414}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{422}
 }
 
 func (x *RejectRequestResponse) GetSuccess() bool {
@@ -27317,7 +27812,7 @@ type InspectionCheck struct {
 
 func (x *InspectionCheck) Reset() {
 	*x = InspectionCheck{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[415]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[423]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27329,7 +27824,7 @@ func (x *InspectionCheck) String() string {
 func (*InspectionCheck) ProtoMessage() {}
 
 func (x *InspectionCheck) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[415]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[423]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27342,7 +27837,7 @@ func (x *InspectionCheck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InspectionCheck.ProtoReflect.Descriptor instead.
 func (*InspectionCheck) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{415}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{423}
 }
 
 func (x *InspectionCheck) GetId() string {
@@ -27413,7 +27908,7 @@ type InspectionSummary struct {
 
 func (x *InspectionSummary) Reset() {
 	*x = InspectionSummary{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[416]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[424]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27425,7 +27920,7 @@ func (x *InspectionSummary) String() string {
 func (*InspectionSummary) ProtoMessage() {}
 
 func (x *InspectionSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[416]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[424]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27438,7 +27933,7 @@ func (x *InspectionSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InspectionSummary.ProtoReflect.Descriptor instead.
 func (*InspectionSummary) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{416}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{424}
 }
 
 func (x *InspectionSummary) GetPass() int32 {
@@ -27487,7 +27982,7 @@ type InspectionReport struct {
 
 func (x *InspectionReport) Reset() {
 	*x = InspectionReport{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[417]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[425]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27499,7 +27994,7 @@ func (x *InspectionReport) String() string {
 func (*InspectionReport) ProtoMessage() {}
 
 func (x *InspectionReport) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[417]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[425]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27512,7 +28007,7 @@ func (x *InspectionReport) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InspectionReport.ProtoReflect.Descriptor instead.
 func (*InspectionReport) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{417}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{425}
 }
 
 func (x *InspectionReport) GetId() string {
@@ -27574,7 +28069,7 @@ type RunInspectionRequest struct {
 
 func (x *RunInspectionRequest) Reset() {
 	*x = RunInspectionRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[418]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[426]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27586,7 +28081,7 @@ func (x *RunInspectionRequest) String() string {
 func (*RunInspectionRequest) ProtoMessage() {}
 
 func (x *RunInspectionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[418]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[426]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27599,7 +28094,7 @@ func (x *RunInspectionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RunInspectionRequest.ProtoReflect.Descriptor instead.
 func (*RunInspectionRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{418}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{426}
 }
 
 func (x *RunInspectionRequest) GetAreas() []string {
@@ -27620,7 +28115,7 @@ type RunInspectionResponse struct {
 
 func (x *RunInspectionResponse) Reset() {
 	*x = RunInspectionResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[419]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[427]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27632,7 +28127,7 @@ func (x *RunInspectionResponse) String() string {
 func (*RunInspectionResponse) ProtoMessage() {}
 
 func (x *RunInspectionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[419]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[427]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27645,7 +28140,7 @@ func (x *RunInspectionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RunInspectionResponse.ProtoReflect.Descriptor instead.
 func (*RunInspectionResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{419}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{427}
 }
 
 func (x *RunInspectionResponse) GetSuccess() bool {
@@ -27678,7 +28173,7 @@ type ListInspectionsRequest struct {
 
 func (x *ListInspectionsRequest) Reset() {
 	*x = ListInspectionsRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[420]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[428]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27690,7 +28185,7 @@ func (x *ListInspectionsRequest) String() string {
 func (*ListInspectionsRequest) ProtoMessage() {}
 
 func (x *ListInspectionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[420]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[428]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27703,7 +28198,7 @@ func (x *ListInspectionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListInspectionsRequest.ProtoReflect.Descriptor instead.
 func (*ListInspectionsRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{420}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{428}
 }
 
 func (x *ListInspectionsRequest) GetLimit() int32 {
@@ -27724,7 +28219,7 @@ type ListInspectionsResponse struct {
 
 func (x *ListInspectionsResponse) Reset() {
 	*x = ListInspectionsResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[421]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[429]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27736,7 +28231,7 @@ func (x *ListInspectionsResponse) String() string {
 func (*ListInspectionsResponse) ProtoMessage() {}
 
 func (x *ListInspectionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[421]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[429]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27749,7 +28244,7 @@ func (x *ListInspectionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListInspectionsResponse.ProtoReflect.Descriptor instead.
 func (*ListInspectionsResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{421}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{429}
 }
 
 func (x *ListInspectionsResponse) GetSuccess() bool {
@@ -27782,7 +28277,7 @@ type GetInspectionRequest struct {
 
 func (x *GetInspectionRequest) Reset() {
 	*x = GetInspectionRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[422]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[430]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27794,7 +28289,7 @@ func (x *GetInspectionRequest) String() string {
 func (*GetInspectionRequest) ProtoMessage() {}
 
 func (x *GetInspectionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[422]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[430]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27807,7 +28302,7 @@ func (x *GetInspectionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetInspectionRequest.ProtoReflect.Descriptor instead.
 func (*GetInspectionRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{422}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{430}
 }
 
 func (x *GetInspectionRequest) GetId() string {
@@ -27828,7 +28323,7 @@ type GetInspectionResponse struct {
 
 func (x *GetInspectionResponse) Reset() {
 	*x = GetInspectionResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[423]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[431]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27840,7 +28335,7 @@ func (x *GetInspectionResponse) String() string {
 func (*GetInspectionResponse) ProtoMessage() {}
 
 func (x *GetInspectionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[423]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[431]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27853,7 +28348,7 @@ func (x *GetInspectionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetInspectionResponse.ProtoReflect.Descriptor instead.
 func (*GetInspectionResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{423}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{431}
 }
 
 func (x *GetInspectionResponse) GetSuccess() bool {
@@ -27898,7 +28393,7 @@ type AppInfo struct {
 
 func (x *AppInfo) Reset() {
 	*x = AppInfo{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[424]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[432]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27910,7 +28405,7 @@ func (x *AppInfo) String() string {
 func (*AppInfo) ProtoMessage() {}
 
 func (x *AppInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[424]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[432]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27923,7 +28418,7 @@ func (x *AppInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AppInfo.ProtoReflect.Descriptor instead.
 func (*AppInfo) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{424}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{432}
 }
 
 func (x *AppInfo) GetName() string {
@@ -28031,7 +28526,7 @@ type CreateAppRequest struct {
 
 func (x *CreateAppRequest) Reset() {
 	*x = CreateAppRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[425]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[433]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28043,7 +28538,7 @@ func (x *CreateAppRequest) String() string {
 func (*CreateAppRequest) ProtoMessage() {}
 
 func (x *CreateAppRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[425]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[433]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28056,7 +28551,7 @@ func (x *CreateAppRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateAppRequest.ProtoReflect.Descriptor instead.
 func (*CreateAppRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{425}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{433}
 }
 
 func (x *CreateAppRequest) GetName() string {
@@ -28117,7 +28612,7 @@ type CreateAppResponse struct {
 
 func (x *CreateAppResponse) Reset() {
 	*x = CreateAppResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[426]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[434]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28129,7 +28624,7 @@ func (x *CreateAppResponse) String() string {
 func (*CreateAppResponse) ProtoMessage() {}
 
 func (x *CreateAppResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[426]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[434]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28142,7 +28637,7 @@ func (x *CreateAppResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateAppResponse.ProtoReflect.Descriptor instead.
 func (*CreateAppResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{426}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{434}
 }
 
 func (x *CreateAppResponse) GetSuccess() bool {
@@ -28195,7 +28690,7 @@ type ListAppsRequest struct {
 
 func (x *ListAppsRequest) Reset() {
 	*x = ListAppsRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[427]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[435]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28207,7 +28702,7 @@ func (x *ListAppsRequest) String() string {
 func (*ListAppsRequest) ProtoMessage() {}
 
 func (x *ListAppsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[427]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[435]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28220,7 +28715,7 @@ func (x *ListAppsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAppsRequest.ProtoReflect.Descriptor instead.
 func (*ListAppsRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{427}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{435}
 }
 
 type ListAppsResponse struct {
@@ -28234,7 +28729,7 @@ type ListAppsResponse struct {
 
 func (x *ListAppsResponse) Reset() {
 	*x = ListAppsResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[428]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[436]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28246,7 +28741,7 @@ func (x *ListAppsResponse) String() string {
 func (*ListAppsResponse) ProtoMessage() {}
 
 func (x *ListAppsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[428]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[436]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28259,7 +28754,7 @@ func (x *ListAppsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAppsResponse.ProtoReflect.Descriptor instead.
 func (*ListAppsResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{428}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{436}
 }
 
 func (x *ListAppsResponse) GetSuccess() bool {
@@ -28292,7 +28787,7 @@ type GetAppStatusRequest struct {
 
 func (x *GetAppStatusRequest) Reset() {
 	*x = GetAppStatusRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[429]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[437]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28304,7 +28799,7 @@ func (x *GetAppStatusRequest) String() string {
 func (*GetAppStatusRequest) ProtoMessage() {}
 
 func (x *GetAppStatusRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[429]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[437]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28317,7 +28812,7 @@ func (x *GetAppStatusRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAppStatusRequest.ProtoReflect.Descriptor instead.
 func (*GetAppStatusRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{429}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{437}
 }
 
 func (x *GetAppStatusRequest) GetName() string {
@@ -28343,7 +28838,7 @@ type GetAppStatusResponse struct {
 
 func (x *GetAppStatusResponse) Reset() {
 	*x = GetAppStatusResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[430]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[438]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28355,7 +28850,7 @@ func (x *GetAppStatusResponse) String() string {
 func (*GetAppStatusResponse) ProtoMessage() {}
 
 func (x *GetAppStatusResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[430]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[438]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28368,7 +28863,7 @@ func (x *GetAppStatusResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAppStatusResponse.ProtoReflect.Descriptor instead.
 func (*GetAppStatusResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{430}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{438}
 }
 
 func (x *GetAppStatusResponse) GetSuccess() bool {
@@ -28437,7 +28932,7 @@ type DeleteAppRequest struct {
 
 func (x *DeleteAppRequest) Reset() {
 	*x = DeleteAppRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[431]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[439]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28449,7 +28944,7 @@ func (x *DeleteAppRequest) String() string {
 func (*DeleteAppRequest) ProtoMessage() {}
 
 func (x *DeleteAppRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[431]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[439]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28462,7 +28957,7 @@ func (x *DeleteAppRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteAppRequest.ProtoReflect.Descriptor instead.
 func (*DeleteAppRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{431}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{439}
 }
 
 func (x *DeleteAppRequest) GetName() string {
@@ -28489,7 +28984,7 @@ type DeleteAppResponse struct {
 
 func (x *DeleteAppResponse) Reset() {
 	*x = DeleteAppResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[432]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[440]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28501,7 +28996,7 @@ func (x *DeleteAppResponse) String() string {
 func (*DeleteAppResponse) ProtoMessage() {}
 
 func (x *DeleteAppResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[432]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[440]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28514,7 +29009,7 @@ func (x *DeleteAppResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteAppResponse.ProtoReflect.Descriptor instead.
 func (*DeleteAppResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{432}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{440}
 }
 
 func (x *DeleteAppResponse) GetSuccess() bool {
@@ -28540,7 +29035,7 @@ type FailoverAppRequest struct {
 
 func (x *FailoverAppRequest) Reset() {
 	*x = FailoverAppRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[433]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[441]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28552,7 +29047,7 @@ func (x *FailoverAppRequest) String() string {
 func (*FailoverAppRequest) ProtoMessage() {}
 
 func (x *FailoverAppRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[433]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[441]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28565,7 +29060,7 @@ func (x *FailoverAppRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FailoverAppRequest.ProtoReflect.Descriptor instead.
 func (*FailoverAppRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{433}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{441}
 }
 
 func (x *FailoverAppRequest) GetName() string {
@@ -28587,7 +29082,7 @@ type FailoverAppResponse struct {
 
 func (x *FailoverAppResponse) Reset() {
 	*x = FailoverAppResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[434]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[442]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28599,7 +29094,7 @@ func (x *FailoverAppResponse) String() string {
 func (*FailoverAppResponse) ProtoMessage() {}
 
 func (x *FailoverAppResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[434]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[442]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28612,7 +29107,7 @@ func (x *FailoverAppResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FailoverAppResponse.ProtoReflect.Descriptor instead.
 func (*FailoverAppResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{434}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{442}
 }
 
 func (x *FailoverAppResponse) GetSuccess() bool {
@@ -28653,7 +29148,7 @@ type SnapshotAppRequest struct {
 
 func (x *SnapshotAppRequest) Reset() {
 	*x = SnapshotAppRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[435]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[443]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28665,7 +29160,7 @@ func (x *SnapshotAppRequest) String() string {
 func (*SnapshotAppRequest) ProtoMessage() {}
 
 func (x *SnapshotAppRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[435]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[443]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28678,7 +29173,7 @@ func (x *SnapshotAppRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SnapshotAppRequest.ProtoReflect.Descriptor instead.
 func (*SnapshotAppRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{435}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{443}
 }
 
 func (x *SnapshotAppRequest) GetName() string {
@@ -28706,7 +29201,7 @@ type SnapshotAppResponse struct {
 
 func (x *SnapshotAppResponse) Reset() {
 	*x = SnapshotAppResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[436]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[444]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28718,7 +29213,7 @@ func (x *SnapshotAppResponse) String() string {
 func (*SnapshotAppResponse) ProtoMessage() {}
 
 func (x *SnapshotAppResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[436]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[444]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28731,7 +29226,7 @@ func (x *SnapshotAppResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SnapshotAppResponse.ProtoReflect.Descriptor instead.
 func (*SnapshotAppResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{436}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{444}
 }
 
 func (x *SnapshotAppResponse) GetSuccess() bool {
@@ -28765,7 +29260,7 @@ type TrimPoolsRequest struct {
 
 func (x *TrimPoolsRequest) Reset() {
 	*x = TrimPoolsRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[437]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[445]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28777,7 +29272,7 @@ func (x *TrimPoolsRequest) String() string {
 func (*TrimPoolsRequest) ProtoMessage() {}
 
 func (x *TrimPoolsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[437]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[445]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28790,7 +29285,7 @@ func (x *TrimPoolsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TrimPoolsRequest.ProtoReflect.Descriptor instead.
 func (*TrimPoolsRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{437}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{445}
 }
 
 func (x *TrimPoolsRequest) GetNode() string {
@@ -28812,7 +29307,7 @@ type TrimResultInfo struct {
 
 func (x *TrimResultInfo) Reset() {
 	*x = TrimResultInfo{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[438]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[446]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28824,7 +29319,7 @@ func (x *TrimResultInfo) String() string {
 func (*TrimResultInfo) ProtoMessage() {}
 
 func (x *TrimResultInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[438]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[446]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28837,7 +29332,7 @@ func (x *TrimResultInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TrimResultInfo.ProtoReflect.Descriptor instead.
 func (*TrimResultInfo) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{438}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{446}
 }
 
 func (x *TrimResultInfo) GetNode() string {
@@ -28879,7 +29374,7 @@ type TrimPoolsResponse struct {
 
 func (x *TrimPoolsResponse) Reset() {
 	*x = TrimPoolsResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[439]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[447]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28891,7 +29386,7 @@ func (x *TrimPoolsResponse) String() string {
 func (*TrimPoolsResponse) ProtoMessage() {}
 
 func (x *TrimPoolsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[439]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[447]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28904,7 +29399,7 @@ func (x *TrimPoolsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TrimPoolsResponse.ProtoReflect.Descriptor instead.
 func (*TrimPoolsResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{439}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{447}
 }
 
 func (x *TrimPoolsResponse) GetSuccess() bool {
@@ -28938,7 +29433,7 @@ type ListPoolDisksRequest struct {
 
 func (x *ListPoolDisksRequest) Reset() {
 	*x = ListPoolDisksRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[440]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[448]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28950,7 +29445,7 @@ func (x *ListPoolDisksRequest) String() string {
 func (*ListPoolDisksRequest) ProtoMessage() {}
 
 func (x *ListPoolDisksRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[440]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[448]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28963,7 +29458,7 @@ func (x *ListPoolDisksRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPoolDisksRequest.ProtoReflect.Descriptor instead.
 func (*ListPoolDisksRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{440}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{448}
 }
 
 func (x *ListPoolDisksRequest) GetPool() string {
@@ -28999,7 +29494,7 @@ type PoolDiskInfo struct {
 
 func (x *PoolDiskInfo) Reset() {
 	*x = PoolDiskInfo{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[441]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[449]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29011,7 +29506,7 @@ func (x *PoolDiskInfo) String() string {
 func (*PoolDiskInfo) ProtoMessage() {}
 
 func (x *PoolDiskInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[441]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[449]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29024,7 +29519,7 @@ func (x *PoolDiskInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PoolDiskInfo.ProtoReflect.Descriptor instead.
 func (*PoolDiskInfo) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{441}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{449}
 }
 
 func (x *PoolDiskInfo) GetNode() string {
@@ -29101,7 +29596,7 @@ type ListPoolDisksResponse struct {
 
 func (x *ListPoolDisksResponse) Reset() {
 	*x = ListPoolDisksResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[442]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[450]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29113,7 +29608,7 @@ func (x *ListPoolDisksResponse) String() string {
 func (*ListPoolDisksResponse) ProtoMessage() {}
 
 func (x *ListPoolDisksResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[442]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[450]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29126,7 +29621,7 @@ func (x *ListPoolDisksResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPoolDisksResponse.ProtoReflect.Descriptor instead.
 func (*ListPoolDisksResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{442}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{450}
 }
 
 func (x *ListPoolDisksResponse) GetSuccess() bool {
@@ -29160,7 +29655,7 @@ type ListNodeDisksRequest struct {
 
 func (x *ListNodeDisksRequest) Reset() {
 	*x = ListNodeDisksRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[443]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[451]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29172,7 +29667,7 @@ func (x *ListNodeDisksRequest) String() string {
 func (*ListNodeDisksRequest) ProtoMessage() {}
 
 func (x *ListNodeDisksRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[443]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[451]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29185,7 +29680,7 @@ func (x *ListNodeDisksRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListNodeDisksRequest.ProtoReflect.Descriptor instead.
 func (*ListNodeDisksRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{443}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{451}
 }
 
 func (x *ListNodeDisksRequest) GetNode() string {
@@ -29221,7 +29716,7 @@ type NodeDiskInfo struct {
 
 func (x *NodeDiskInfo) Reset() {
 	*x = NodeDiskInfo{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[444]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[452]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29233,7 +29728,7 @@ func (x *NodeDiskInfo) String() string {
 func (*NodeDiskInfo) ProtoMessage() {}
 
 func (x *NodeDiskInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[444]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[452]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29246,7 +29741,7 @@ func (x *NodeDiskInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeDiskInfo.ProtoReflect.Descriptor instead.
 func (*NodeDiskInfo) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{444}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{452}
 }
 
 func (x *NodeDiskInfo) GetNode() string {
@@ -29344,7 +29839,7 @@ type ListNodeDisksResponse struct {
 
 func (x *ListNodeDisksResponse) Reset() {
 	*x = ListNodeDisksResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[445]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[453]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29356,7 +29851,7 @@ func (x *ListNodeDisksResponse) String() string {
 func (*ListNodeDisksResponse) ProtoMessage() {}
 
 func (x *ListNodeDisksResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[445]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[453]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29369,7 +29864,7 @@ func (x *ListNodeDisksResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListNodeDisksResponse.ProtoReflect.Descriptor instead.
 func (*ListNodeDisksResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{445}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{453}
 }
 
 func (x *ListNodeDisksResponse) GetSuccess() bool {
@@ -29412,7 +29907,7 @@ type ShipResourceRequest struct {
 
 func (x *ShipResourceRequest) Reset() {
 	*x = ShipResourceRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[446]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[454]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29424,7 +29919,7 @@ func (x *ShipResourceRequest) String() string {
 func (*ShipResourceRequest) ProtoMessage() {}
 
 func (x *ShipResourceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[446]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[454]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29437,7 +29932,7 @@ func (x *ShipResourceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShipResourceRequest.ProtoReflect.Descriptor instead.
 func (*ShipResourceRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{446}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{454}
 }
 
 func (x *ShipResourceRequest) GetResource() string {
@@ -29494,7 +29989,7 @@ type PrepareShipReceiveRequest struct {
 
 func (x *PrepareShipReceiveRequest) Reset() {
 	*x = PrepareShipReceiveRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[447]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[455]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29506,7 +30001,7 @@ func (x *PrepareShipReceiveRequest) String() string {
 func (*PrepareShipReceiveRequest) ProtoMessage() {}
 
 func (x *PrepareShipReceiveRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[447]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[455]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29519,7 +30014,7 @@ func (x *PrepareShipReceiveRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PrepareShipReceiveRequest.ProtoReflect.Descriptor instead.
 func (*PrepareShipReceiveRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{447}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{455}
 }
 
 func (x *PrepareShipReceiveRequest) GetResource() string {
@@ -29559,7 +30054,7 @@ type PrepareShipReceiveResponse struct {
 
 func (x *PrepareShipReceiveResponse) Reset() {
 	*x = PrepareShipReceiveResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[448]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[456]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29571,7 +30066,7 @@ func (x *PrepareShipReceiveResponse) String() string {
 func (*PrepareShipReceiveResponse) ProtoMessage() {}
 
 func (x *PrepareShipReceiveResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[448]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[456]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29584,7 +30079,7 @@ func (x *PrepareShipReceiveResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PrepareShipReceiveResponse.ProtoReflect.Descriptor instead.
 func (*PrepareShipReceiveResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{448}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{456}
 }
 
 func (x *PrepareShipReceiveResponse) GetSuccess() bool {
@@ -29641,7 +30136,7 @@ type FinishShipReceiveRequest struct {
 
 func (x *FinishShipReceiveRequest) Reset() {
 	*x = FinishShipReceiveRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[449]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[457]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29653,7 +30148,7 @@ func (x *FinishShipReceiveRequest) String() string {
 func (*FinishShipReceiveRequest) ProtoMessage() {}
 
 func (x *FinishShipReceiveRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[449]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[457]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29666,7 +30161,7 @@ func (x *FinishShipReceiveRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FinishShipReceiveRequest.ProtoReflect.Descriptor instead.
 func (*FinishShipReceiveRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{449}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{457}
 }
 
 func (x *FinishShipReceiveRequest) GetResource() string {
@@ -29702,7 +30197,7 @@ type FinishShipReceiveResponse struct {
 
 func (x *FinishShipReceiveResponse) Reset() {
 	*x = FinishShipReceiveResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[450]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[458]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29714,7 +30209,7 @@ func (x *FinishShipReceiveResponse) String() string {
 func (*FinishShipReceiveResponse) ProtoMessage() {}
 
 func (x *FinishShipReceiveResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[450]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[458]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29727,7 +30222,7 @@ func (x *FinishShipReceiveResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FinishShipReceiveResponse.ProtoReflect.Descriptor instead.
 func (*FinishShipReceiveResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{450}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{458}
 }
 
 func (x *FinishShipReceiveResponse) GetSuccess() bool {
@@ -29769,7 +30264,7 @@ type RemovePoolDiskRequest struct {
 
 func (x *RemovePoolDiskRequest) Reset() {
 	*x = RemovePoolDiskRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[451]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[459]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29781,7 +30276,7 @@ func (x *RemovePoolDiskRequest) String() string {
 func (*RemovePoolDiskRequest) ProtoMessage() {}
 
 func (x *RemovePoolDiskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[451]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[459]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29794,7 +30289,7 @@ func (x *RemovePoolDiskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemovePoolDiskRequest.ProtoReflect.Descriptor instead.
 func (*RemovePoolDiskRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{451}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{459}
 }
 
 func (x *RemovePoolDiskRequest) GetPool() string {
@@ -29834,7 +30329,7 @@ type ReplacePoolDiskRequest struct {
 
 func (x *ReplacePoolDiskRequest) Reset() {
 	*x = ReplacePoolDiskRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[452]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[460]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29846,7 +30341,7 @@ func (x *ReplacePoolDiskRequest) String() string {
 func (*ReplacePoolDiskRequest) ProtoMessage() {}
 
 func (x *ReplacePoolDiskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[452]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[460]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29859,7 +30354,7 @@ func (x *ReplacePoolDiskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReplacePoolDiskRequest.ProtoReflect.Descriptor instead.
 func (*ReplacePoolDiskRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{452}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{460}
 }
 
 func (x *ReplacePoolDiskRequest) GetPool() string {
@@ -29909,7 +30404,7 @@ type MoveVolumeRequest struct {
 
 func (x *MoveVolumeRequest) Reset() {
 	*x = MoveVolumeRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[453]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[461]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29921,7 +30416,7 @@ func (x *MoveVolumeRequest) String() string {
 func (*MoveVolumeRequest) ProtoMessage() {}
 
 func (x *MoveVolumeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[453]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[461]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29934,7 +30429,7 @@ func (x *MoveVolumeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MoveVolumeRequest.ProtoReflect.Descriptor instead.
 func (*MoveVolumeRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{453}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{461}
 }
 
 func (x *MoveVolumeRequest) GetResource() string {
@@ -29969,7 +30464,7 @@ type StorageJobResponse struct {
 
 func (x *StorageJobResponse) Reset() {
 	*x = StorageJobResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[454]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[462]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29981,7 +30476,7 @@ func (x *StorageJobResponse) String() string {
 func (*StorageJobResponse) ProtoMessage() {}
 
 func (x *StorageJobResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[454]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[462]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29994,7 +30489,7 @@ func (x *StorageJobResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StorageJobResponse.ProtoReflect.Descriptor instead.
 func (*StorageJobResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{454}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{462}
 }
 
 func (x *StorageJobResponse) GetSuccess() bool {
@@ -30027,7 +30522,7 @@ type ListStorageJobsRequest struct {
 
 func (x *ListStorageJobsRequest) Reset() {
 	*x = ListStorageJobsRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[455]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[463]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30039,7 +30534,7 @@ func (x *ListStorageJobsRequest) String() string {
 func (*ListStorageJobsRequest) ProtoMessage() {}
 
 func (x *ListStorageJobsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[455]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[463]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30052,7 +30547,7 @@ func (x *ListStorageJobsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListStorageJobsRequest.ProtoReflect.Descriptor instead.
 func (*ListStorageJobsRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{455}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{463}
 }
 
 func (x *ListStorageJobsRequest) GetIncludeFinished() bool {
@@ -30079,7 +30574,7 @@ type StorageJobInfo struct {
 
 func (x *StorageJobInfo) Reset() {
 	*x = StorageJobInfo{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[456]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[464]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30091,7 +30586,7 @@ func (x *StorageJobInfo) String() string {
 func (*StorageJobInfo) ProtoMessage() {}
 
 func (x *StorageJobInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[456]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[464]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30104,7 +30599,7 @@ func (x *StorageJobInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StorageJobInfo.ProtoReflect.Descriptor instead.
 func (*StorageJobInfo) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{456}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{464}
 }
 
 func (x *StorageJobInfo) GetId() string {
@@ -30174,7 +30669,7 @@ type ListStorageJobsResponse struct {
 
 func (x *ListStorageJobsResponse) Reset() {
 	*x = ListStorageJobsResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[457]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[465]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30186,7 +30681,7 @@ func (x *ListStorageJobsResponse) String() string {
 func (*ListStorageJobsResponse) ProtoMessage() {}
 
 func (x *ListStorageJobsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[457]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[465]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30199,7 +30694,7 @@ func (x *ListStorageJobsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListStorageJobsResponse.ProtoReflect.Descriptor instead.
 func (*ListStorageJobsResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{457}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{465}
 }
 
 func (x *ListStorageJobsResponse) GetSuccess() bool {
@@ -30231,7 +30726,7 @@ type GetClusterSummaryRequest struct {
 
 func (x *GetClusterSummaryRequest) Reset() {
 	*x = GetClusterSummaryRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[458]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[466]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30243,7 +30738,7 @@ func (x *GetClusterSummaryRequest) String() string {
 func (*GetClusterSummaryRequest) ProtoMessage() {}
 
 func (x *GetClusterSummaryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[458]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[466]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30256,7 +30751,7 @@ func (x *GetClusterSummaryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetClusterSummaryRequest.ProtoReflect.Descriptor instead.
 func (*GetClusterSummaryRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{458}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{466}
 }
 
 type GetClusterSummaryResponse struct {
@@ -30289,7 +30784,7 @@ type GetClusterSummaryResponse struct {
 
 func (x *GetClusterSummaryResponse) Reset() {
 	*x = GetClusterSummaryResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[459]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[467]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30301,7 +30796,7 @@ func (x *GetClusterSummaryResponse) String() string {
 func (*GetClusterSummaryResponse) ProtoMessage() {}
 
 func (x *GetClusterSummaryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[459]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[467]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30314,7 +30809,7 @@ func (x *GetClusterSummaryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetClusterSummaryResponse.ProtoReflect.Descriptor instead.
 func (*GetClusterSummaryResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{459}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{467}
 }
 
 func (x *GetClusterSummaryResponse) GetSuccess() bool {
@@ -30430,7 +30925,7 @@ type ResourceCounts struct {
 
 func (x *ResourceCounts) Reset() {
 	*x = ResourceCounts{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[460]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[468]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30442,7 +30937,7 @@ func (x *ResourceCounts) String() string {
 func (*ResourceCounts) ProtoMessage() {}
 
 func (x *ResourceCounts) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[460]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[468]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30455,7 +30950,7 @@ func (x *ResourceCounts) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResourceCounts.ProtoReflect.Descriptor instead.
 func (*ResourceCounts) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{460}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{468}
 }
 
 func (x *ResourceCounts) GetTotal() int32 {
@@ -30519,7 +31014,7 @@ type NodeCounts struct {
 
 func (x *NodeCounts) Reset() {
 	*x = NodeCounts{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[461]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[469]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30531,7 +31026,7 @@ func (x *NodeCounts) String() string {
 func (*NodeCounts) ProtoMessage() {}
 
 func (x *NodeCounts) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[461]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[469]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30544,7 +31039,7 @@ func (x *NodeCounts) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeCounts.ProtoReflect.Descriptor instead.
 func (*NodeCounts) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{461}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{469}
 }
 
 func (x *NodeCounts) GetTotal() int32 {
@@ -30588,7 +31083,7 @@ type CapacityCounts struct {
 
 func (x *CapacityCounts) Reset() {
 	*x = CapacityCounts{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[462]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[470]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30600,7 +31095,7 @@ func (x *CapacityCounts) String() string {
 func (*CapacityCounts) ProtoMessage() {}
 
 func (x *CapacityCounts) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[462]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[470]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30613,7 +31108,7 @@ func (x *CapacityCounts) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CapacityCounts.ProtoReflect.Descriptor instead.
 func (*CapacityCounts) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{462}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{470}
 }
 
 func (x *CapacityCounts) GetTotalBytes() uint64 {
@@ -30661,7 +31156,7 @@ type GatewayCounts struct {
 
 func (x *GatewayCounts) Reset() {
 	*x = GatewayCounts{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[463]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[471]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30673,7 +31168,7 @@ func (x *GatewayCounts) String() string {
 func (*GatewayCounts) ProtoMessage() {}
 
 func (x *GatewayCounts) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[463]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[471]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30686,7 +31181,7 @@ func (x *GatewayCounts) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GatewayCounts.ProtoReflect.Descriptor instead.
 func (*GatewayCounts) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{463}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{471}
 }
 
 func (x *GatewayCounts) GetTotal() int32 {
@@ -30719,7 +31214,7 @@ type ReplicationCounts struct {
 
 func (x *ReplicationCounts) Reset() {
 	*x = ReplicationCounts{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[464]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[472]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30731,7 +31226,7 @@ func (x *ReplicationCounts) String() string {
 func (*ReplicationCounts) ProtoMessage() {}
 
 func (x *ReplicationCounts) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[464]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[472]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30744,7 +31239,7 @@ func (x *ReplicationCounts) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReplicationCounts.ProtoReflect.Descriptor instead.
 func (*ReplicationCounts) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{464}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{472}
 }
 
 func (x *ReplicationCounts) GetReplicas() int32 {
@@ -30817,7 +31312,7 @@ type ProtectionCounts struct {
 
 func (x *ProtectionCounts) Reset() {
 	*x = ProtectionCounts{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[465]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[473]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30829,7 +31324,7 @@ func (x *ProtectionCounts) String() string {
 func (*ProtectionCounts) ProtoMessage() {}
 
 func (x *ProtectionCounts) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[465]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[473]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30842,7 +31337,7 @@ func (x *ProtectionCounts) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProtectionCounts.ProtoReflect.Descriptor instead.
 func (*ProtectionCounts) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{465}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{473}
 }
 
 func (x *ProtectionCounts) GetSnapshotSchedules() int32 {
@@ -30898,7 +31393,7 @@ type TodayCounts struct {
 
 func (x *TodayCounts) Reset() {
 	*x = TodayCounts{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[466]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[474]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30910,7 +31405,7 @@ func (x *TodayCounts) String() string {
 func (*TodayCounts) ProtoMessage() {}
 
 func (x *TodayCounts) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[466]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[474]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30923,7 +31418,7 @@ func (x *TodayCounts) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TodayCounts.ProtoReflect.Descriptor instead.
 func (*TodayCounts) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{466}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{474}
 }
 
 func (x *TodayCounts) GetEvents() int32 {
@@ -31003,7 +31498,7 @@ type AttentionItem struct {
 
 func (x *AttentionItem) Reset() {
 	*x = AttentionItem{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[467]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[475]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -31015,7 +31510,7 @@ func (x *AttentionItem) String() string {
 func (*AttentionItem) ProtoMessage() {}
 
 func (x *AttentionItem) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[467]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[475]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -31028,7 +31523,7 @@ func (x *AttentionItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AttentionItem.ProtoReflect.Descriptor instead.
 func (*AttentionItem) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{467}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{475}
 }
 
 func (x *AttentionItem) GetType() string {
@@ -31070,7 +31565,7 @@ type HourEvents struct {
 
 func (x *HourEvents) Reset() {
 	*x = HourEvents{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[468]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[476]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -31082,7 +31577,7 @@ func (x *HourEvents) String() string {
 func (*HourEvents) ProtoMessage() {}
 
 func (x *HourEvents) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[468]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[476]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -31095,7 +31590,7 @@ func (x *HourEvents) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HourEvents.ProtoReflect.Descriptor instead.
 func (*HourEvents) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{468}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{476}
 }
 
 func (x *HourEvents) GetCritical() int32 {
@@ -31129,7 +31624,7 @@ type GetClusterHistoryRequest struct {
 
 func (x *GetClusterHistoryRequest) Reset() {
 	*x = GetClusterHistoryRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[469]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[477]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -31141,7 +31636,7 @@ func (x *GetClusterHistoryRequest) String() string {
 func (*GetClusterHistoryRequest) ProtoMessage() {}
 
 func (x *GetClusterHistoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[469]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[477]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -31154,7 +31649,7 @@ func (x *GetClusterHistoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetClusterHistoryRequest.ProtoReflect.Descriptor instead.
 func (*GetClusterHistoryRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{469}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{477}
 }
 
 func (x *GetClusterHistoryRequest) GetRange() string {
@@ -31175,7 +31670,7 @@ type GetClusterHistoryResponse struct {
 
 func (x *GetClusterHistoryResponse) Reset() {
 	*x = GetClusterHistoryResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[470]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[478]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -31187,7 +31682,7 @@ func (x *GetClusterHistoryResponse) String() string {
 func (*GetClusterHistoryResponse) ProtoMessage() {}
 
 func (x *GetClusterHistoryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[470]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[478]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -31200,7 +31695,7 @@ func (x *GetClusterHistoryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetClusterHistoryResponse.ProtoReflect.Descriptor instead.
 func (*GetClusterHistoryResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{470}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{478}
 }
 
 func (x *GetClusterHistoryResponse) GetSuccess() bool {
@@ -31242,7 +31737,7 @@ type ClusterSample struct {
 
 func (x *ClusterSample) Reset() {
 	*x = ClusterSample{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[471]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[479]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -31254,7 +31749,7 @@ func (x *ClusterSample) String() string {
 func (*ClusterSample) ProtoMessage() {}
 
 func (x *ClusterSample) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[471]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[479]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -31267,7 +31762,7 @@ func (x *ClusterSample) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClusterSample.ProtoReflect.Descriptor instead.
 func (*ClusterSample) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{471}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{479}
 }
 
 func (x *ClusterSample) GetUnix() int64 {
@@ -31336,7 +31831,7 @@ type GetClusterStatsRequest struct {
 
 func (x *GetClusterStatsRequest) Reset() {
 	*x = GetClusterStatsRequest{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[472]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[480]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -31348,7 +31843,7 @@ func (x *GetClusterStatsRequest) String() string {
 func (*GetClusterStatsRequest) ProtoMessage() {}
 
 func (x *GetClusterStatsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[472]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[480]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -31361,7 +31856,7 @@ func (x *GetClusterStatsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetClusterStatsRequest.ProtoReflect.Descriptor instead.
 func (*GetClusterStatsRequest) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{472}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{480}
 }
 
 func (x *GetClusterStatsRequest) GetRange() string {
@@ -31393,7 +31888,7 @@ type GetClusterStatsResponse struct {
 
 func (x *GetClusterStatsResponse) Reset() {
 	*x = GetClusterStatsResponse{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[473]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[481]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -31405,7 +31900,7 @@ func (x *GetClusterStatsResponse) String() string {
 func (*GetClusterStatsResponse) ProtoMessage() {}
 
 func (x *GetClusterStatsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[473]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[481]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -31418,7 +31913,7 @@ func (x *GetClusterStatsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetClusterStatsResponse.ProtoReflect.Descriptor instead.
 func (*GetClusterStatsResponse) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{473}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{481}
 }
 
 func (x *GetClusterStatsResponse) GetSuccess() bool {
@@ -31505,7 +32000,7 @@ type StatSeries struct {
 
 func (x *StatSeries) Reset() {
 	*x = StatSeries{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[474]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[482]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -31517,7 +32012,7 @@ func (x *StatSeries) String() string {
 func (*StatSeries) ProtoMessage() {}
 
 func (x *StatSeries) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[474]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[482]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -31530,7 +32025,7 @@ func (x *StatSeries) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StatSeries.ProtoReflect.Descriptor instead.
 func (*StatSeries) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{474}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{482}
 }
 
 func (x *StatSeries) GetUnix() []int64 {
@@ -31599,7 +32094,7 @@ type NodeStat struct {
 
 func (x *NodeStat) Reset() {
 	*x = NodeStat{}
-	mi := &file_api_proto_v1_haify_proto_msgTypes[475]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[483]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -31611,7 +32106,7 @@ func (x *NodeStat) String() string {
 func (*NodeStat) ProtoMessage() {}
 
 func (x *NodeStat) ProtoReflect() protoreflect.Message {
-	mi := &file_api_proto_v1_haify_proto_msgTypes[475]
+	mi := &file_api_proto_v1_haify_proto_msgTypes[483]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -31624,7 +32119,7 @@ func (x *NodeStat) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeStat.ProtoReflect.Descriptor instead.
 func (*NodeStat) Descriptor() ([]byte, []int) {
-	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{475}
+	return file_api_proto_v1_haify_proto_rawDescGZIP(), []int{483}
 }
 
 func (x *NodeStat) GetNode() string {
@@ -33273,7 +33768,42 @@ const file_api_proto_v1_haify_proto_rawDesc = "" +
 	"\x14ListSMBUsersResponse\x12\x18\n" +
 	"\asuccess\x18\x01 \x01(\bR\asuccess\x12\x18\n" +
 	"\amessage\x18\x02 \x01(\tR\amessage\x12\x14\n" +
-	"\x05users\x18\x03 \x03(\tR\x05users\"W\n" +
+	"\x05users\x18\x03 \x03(\tR\x05users\"i\n" +
+	"\x18CreateSyncGatewayRequest\x12\x1a\n" +
+	"\bresource\x18\x01 \x01(\tR\bresource\x12\x1d\n" +
+	"\n" +
+	"service_ip\x18\x02 \x01(\tR\tserviceIp\x12\x12\n" +
+	"\x04port\x18\x03 \x01(\x05R\x04port\"\xa4\x01\n" +
+	"\x19CreateSyncGatewayResponse\x12\x18\n" +
+	"\asuccess\x18\x01 \x01(\bR\asuccess\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\x12\x1f\n" +
+	"\vconfig_path\x18\x03 \x01(\tR\n" +
+	"configPath\x12\x10\n" +
+	"\x03url\x18\x04 \x01(\tR\x03url\x12 \n" +
+	"\vfingerprint\x18\x05 \x01(\tR\vfingerprint\"F\n" +
+	"\x14AddSyncClientRequest\x12\x1a\n" +
+	"\bresource\x18\x01 \x01(\tR\bresource\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\"\x95\x01\n" +
+	"\x15AddSyncClientResponse\x12\x18\n" +
+	"\asuccess\x18\x01 \x01(\bR\asuccess\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\x12\x14\n" +
+	"\x05token\x18\x03 \x01(\tR\x05token\x12\x10\n" +
+	"\x03url\x18\x04 \x01(\tR\x03url\x12 \n" +
+	"\vfingerprint\x18\x05 \x01(\tR\vfingerprint\"I\n" +
+	"\x17RemoveSyncClientRequest\x12\x1a\n" +
+	"\bresource\x18\x01 \x01(\tR\bresource\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\"N\n" +
+	"\x18RemoveSyncClientResponse\x12\x18\n" +
+	"\asuccess\x18\x01 \x01(\bR\asuccess\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\"4\n" +
+	"\x16ListSyncClientsRequest\x12\x1a\n" +
+	"\bresource\x18\x01 \x01(\tR\bresource\"\x9b\x01\n" +
+	"\x17ListSyncClientsResponse\x12\x18\n" +
+	"\asuccess\x18\x01 \x01(\bR\asuccess\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\x12\x18\n" +
+	"\aclients\x18\x03 \x03(\tR\aclients\x12\x10\n" +
+	"\x03url\x18\x04 \x01(\tR\x03url\x12 \n" +
+	"\vfingerprint\x18\x05 \x01(\tR\vfingerprint\"W\n" +
 	"\fISCSILUNInfo\x12\x10\n" +
 	"\x03lun\x18\x01 \x01(\x05R\x03lun\x12\x16\n" +
 	"\x06device\x18\x02 \x01(\tR\x06device\x12\x1d\n" +
@@ -34088,7 +34618,7 @@ const file_api_proto_v1_haify_proto_rawDesc = "" +
 	"\anow_sum\x18\b \x01(\x01R\x06nowSum\"4\n" +
 	"\bNodeStat\x12\x12\n" +
 	"\x04node\x18\x01 \x01(\tR\x04node\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\x01R\x05value2\xbd\xb2\x01\n" +
+	"\x05value\x18\x02 \x01(\x01R\x05value2\x90\xb6\x01\n" +
 	"\x0fHaifyController\x12Q\n" +
 	"\n" +
 	"CreatePool\x12\x15.v1.CreatePoolRequest\x1a\x16.v1.CreatePoolResponse\"\x14\x82\xd3\xe4\x93\x02\x0e:\x01*\"\t/v1/pools\x12U\n" +
@@ -34221,7 +34751,11 @@ const file_api_proto_v1_haify_proto_rawDesc = "" +
 	"\n" +
 	"SetSMBUser\x12\x15.v1.SetSMBUserRequest\x1a\x16.v1.SetSMBUserResponse\"%\x82\xd3\xe4\x93\x02\x1f:\x01*\"\x1a/v1/gateways/smb/users:set\x12n\n" +
 	"\rRemoveSMBUser\x12\x18.v1.RemoveSMBUserRequest\x1a\x19.v1.RemoveSMBUserResponse\"(\x82\xd3\xe4\x93\x02\":\x01*\"\x1d/v1/gateways/smb/users:remove\x12i\n" +
-	"\fListSMBUsers\x12\x17.v1.ListSMBUsersRequest\x1a\x18.v1.ListSMBUsersResponse\"&\x82\xd3\xe4\x93\x02 :\x01*\"\x1b/v1/gateways/smb/users:list\x12f\n" +
+	"\fListSMBUsers\x12\x17.v1.ListSMBUsersRequest\x1a\x18.v1.ListSMBUsersResponse\"&\x82\xd3\xe4\x93\x02 :\x01*\"\x1b/v1/gateways/smb/users:list\x12n\n" +
+	"\x11CreateSyncGateway\x12\x1c.v1.CreateSyncGatewayRequest\x1a\x1d.v1.CreateSyncGatewayResponse\"\x1c\x82\xd3\xe4\x93\x02\x16:\x01*\"\x11/v1/gateways/sync\x12n\n" +
+	"\rAddSyncClient\x12\x18.v1.AddSyncClientRequest\x1a\x19.v1.AddSyncClientResponse\"(\x82\xd3\xe4\x93\x02\":\x01*\"\x1d/v1/gateways/sync/clients:add\x12z\n" +
+	"\x10RemoveSyncClient\x12\x1b.v1.RemoveSyncClientRequest\x1a\x1c.v1.RemoveSyncClientResponse\"+\x82\xd3\xe4\x93\x02%:\x01*\" /v1/gateways/sync/clients:remove\x12u\n" +
+	"\x0fListSyncClients\x12\x1a.v1.ListSyncClientsRequest\x1a\x1b.v1.ListSyncClientsResponse\")\x82\xd3\xe4\x93\x02#:\x01*\"\x1e/v1/gateways/sync/clients:list\x12f\n" +
 	"\vAddISCSILUN\x12\x16.v1.AddISCSILUNRequest\x1a\x17.v1.AddISCSILUNResponse\"&\x82\xd3\xe4\x93\x02 :\x01*\"\x1b/v1/gateways/iscsi/luns:add\x12r\n" +
 	"\x0eRemoveISCSILUN\x12\x19.v1.RemoveISCSILUNRequest\x1a\x1a.v1.RemoveISCSILUNResponse\")\x82\xd3\xe4\x93\x02#:\x01*\"\x1e/v1/gateways/iscsi/luns:remove\x12m\n" +
 	"\rListISCSILUNs\x12\x18.v1.ListISCSILUNsRequest\x1a\x19.v1.ListISCSILUNsResponse\"'\x82\xd3\xe4\x93\x02!:\x01*\"\x1c/v1/gateways/iscsi/luns:list\x12~\n" +
@@ -34316,7 +34850,7 @@ func file_api_proto_v1_haify_proto_rawDescGZIP() []byte {
 	return file_api_proto_v1_haify_proto_rawDescData
 }
 
-var file_api_proto_v1_haify_proto_msgTypes = make([]protoimpl.MessageInfo, 502)
+var file_api_proto_v1_haify_proto_msgTypes = make([]protoimpl.MessageInfo, 510)
 var file_api_proto_v1_haify_proto_goTypes = []any{
 	(*CreatePoolRequest)(nil),                 // 0: v1.CreatePoolRequest
 	(*CreatePoolResponse)(nil),                // 1: v1.CreatePoolResponse
@@ -34628,198 +35162,206 @@ var file_api_proto_v1_haify_proto_goTypes = []any{
 	(*RemoveSMBUserResponse)(nil),             // 307: v1.RemoveSMBUserResponse
 	(*ListSMBUsersRequest)(nil),               // 308: v1.ListSMBUsersRequest
 	(*ListSMBUsersResponse)(nil),              // 309: v1.ListSMBUsersResponse
-	(*ISCSILUNInfo)(nil),                      // 310: v1.ISCSILUNInfo
-	(*AddISCSILUNRequest)(nil),                // 311: v1.AddISCSILUNRequest
-	(*AddISCSILUNResponse)(nil),               // 312: v1.AddISCSILUNResponse
-	(*RemoveISCSILUNRequest)(nil),             // 313: v1.RemoveISCSILUNRequest
-	(*RemoveISCSILUNResponse)(nil),            // 314: v1.RemoveISCSILUNResponse
-	(*ListISCSILUNsRequest)(nil),              // 315: v1.ListISCSILUNsRequest
-	(*ListISCSILUNsResponse)(nil),             // 316: v1.ListISCSILUNsResponse
-	(*AddISCSIInitiatorRequest)(nil),          // 317: v1.AddISCSIInitiatorRequest
-	(*AddISCSIInitiatorResponse)(nil),         // 318: v1.AddISCSIInitiatorResponse
-	(*RemoveISCSIInitiatorRequest)(nil),       // 319: v1.RemoveISCSIInitiatorRequest
-	(*RemoveISCSIInitiatorResponse)(nil),      // 320: v1.RemoveISCSIInitiatorResponse
-	(*ListISCSIInitiatorsRequest)(nil),        // 321: v1.ListISCSIInitiatorsRequest
-	(*ListISCSIInitiatorsResponse)(nil),       // 322: v1.ListISCSIInitiatorsResponse
-	(*SetISCSIChapRequest)(nil),               // 323: v1.SetISCSIChapRequest
-	(*SetISCSIChapResponse)(nil),              // 324: v1.SetISCSIChapResponse
-	(*GetISCSIChapRequest)(nil),               // 325: v1.GetISCSIChapRequest
-	(*GetISCSIChapResponse)(nil),              // 326: v1.GetISCSIChapResponse
-	(*NVMeNamespaceInfo)(nil),                 // 327: v1.NVMeNamespaceInfo
-	(*AddNVMeNamespaceRequest)(nil),           // 328: v1.AddNVMeNamespaceRequest
-	(*AddNVMeNamespaceResponse)(nil),          // 329: v1.AddNVMeNamespaceResponse
-	(*RemoveNVMeNamespaceRequest)(nil),        // 330: v1.RemoveNVMeNamespaceRequest
-	(*RemoveNVMeNamespaceResponse)(nil),       // 331: v1.RemoveNVMeNamespaceResponse
-	(*ListNVMeNamespacesRequest)(nil),         // 332: v1.ListNVMeNamespacesRequest
-	(*ListNVMeNamespacesResponse)(nil),        // 333: v1.ListNVMeNamespacesResponse
-	(*AddNVMeHostRequest)(nil),                // 334: v1.AddNVMeHostRequest
-	(*AddNVMeHostResponse)(nil),               // 335: v1.AddNVMeHostResponse
-	(*RemoveNVMeHostRequest)(nil),             // 336: v1.RemoveNVMeHostRequest
-	(*RemoveNVMeHostResponse)(nil),            // 337: v1.RemoveNVMeHostResponse
-	(*ListNVMeHostsRequest)(nil),              // 338: v1.ListNVMeHostsRequest
-	(*ListNVMeHostsResponse)(nil),             // 339: v1.ListNVMeHostsResponse
-	(*DeleteHaRequest)(nil),                   // 340: v1.DeleteHaRequest
-	(*DeleteHaResponse)(nil),                  // 341: v1.DeleteHaResponse
-	(*GetHaRequest)(nil),                      // 342: v1.GetHaRequest
-	(*GetHaResponse)(nil),                     // 343: v1.GetHaResponse
-	(*ListHaRequest)(nil),                     // 344: v1.ListHaRequest
-	(*ListHaResponse)(nil),                    // 345: v1.ListHaResponse
-	(*HaConfigInfo)(nil),                      // 346: v1.HaConfigInfo
-	(*HaServiceStatus)(nil),                   // 347: v1.HaServiceStatus
-	(*HaStandby)(nil),                         // 348: v1.HaStandby
-	(*HaOutsideService)(nil),                  // 349: v1.HaOutsideService
-	(*HaPromoterStatus)(nil),                  // 350: v1.HaPromoterStatus
-	(*GetHaStatusRequest)(nil),                // 351: v1.GetHaStatusRequest
-	(*GetHaStatusResponse)(nil),               // 352: v1.GetHaStatusResponse
-	(*DrainNodeRequest)(nil),                  // 353: v1.DrainNodeRequest
-	(*ConvertPoolToThinRequest)(nil),          // 354: v1.ConvertPoolToThinRequest
-	(*ConvertPoolToThinResponse)(nil),         // 355: v1.ConvertPoolToThinResponse
-	(*AddPoolCacheRequest)(nil),               // 356: v1.AddPoolCacheRequest
-	(*AddPoolCacheResponse)(nil),              // 357: v1.AddPoolCacheResponse
-	(*RemovePoolCacheRequest)(nil),            // 358: v1.RemovePoolCacheRequest
-	(*RemovePoolCacheResponse)(nil),           // 359: v1.RemovePoolCacheResponse
-	(*DrainNodeResponse)(nil),                 // 360: v1.DrainNodeResponse
-	(*DrainLeftResource)(nil),                 // 361: v1.DrainLeftResource
-	(*UndrainNodeRequest)(nil),                // 362: v1.UndrainNodeRequest
-	(*UndrainNodeResponse)(nil),               // 363: v1.UndrainNodeResponse
-	(*SetNodeAddressRequest)(nil),             // 364: v1.SetNodeAddressRequest
-	(*NodeAddressMove)(nil),                   // 365: v1.NodeAddressMove
-	(*SetNodeReplicationPathsRequest)(nil),    // 366: v1.SetNodeReplicationPathsRequest
-	(*SetNodeAddressResponse)(nil),            // 367: v1.SetNodeAddressResponse
-	(*ProfileMemberResult)(nil),               // 368: v1.ProfileMemberResult
-	(*SetResourceProfileOptionsRequest)(nil),  // 369: v1.SetResourceProfileOptionsRequest
-	(*SetResourceProfileOptionsResponse)(nil), // 370: v1.SetResourceProfileOptionsResponse
-	(*AdjustResourceProfileRequest)(nil),      // 371: v1.AdjustResourceProfileRequest
-	(*AdjustResourceProfileResponse)(nil),     // 372: v1.AdjustResourceProfileResponse
-	(*GetResourceProfileMaxSizeRequest)(nil),  // 373: v1.GetResourceProfileMaxSizeRequest
-	(*GetResourceProfileMaxSizeResponse)(nil), // 374: v1.GetResourceProfileMaxSizeResponse
-	(*SetResourceProfileRequest)(nil),         // 375: v1.SetResourceProfileRequest
-	(*SetResourceProfileResponse)(nil),        // 376: v1.SetResourceProfileResponse
-	(*SetWanEndpointRequest)(nil),             // 377: v1.SetWanEndpointRequest
-	(*SetWanEndpointResponse)(nil),            // 378: v1.SetWanEndpointResponse
-	(*SetWanTuningRequest)(nil),               // 379: v1.SetWanTuningRequest
-	(*SetWanTuningResponse)(nil),              // 380: v1.SetWanTuningResponse
-	(*GetWanSizingRequest)(nil),               // 381: v1.GetWanSizingRequest
-	(*WanSizingHistory)(nil),                  // 382: v1.WanSizingHistory
-	(*WanSizingSample)(nil),                   // 383: v1.WanSizingSample
-	(*GetWanSizingResponse)(nil),              // 384: v1.GetWanSizingResponse
-	(*DRFailbackRequest)(nil),                 // 385: v1.DRFailbackRequest
-	(*VerifyResourceRequest)(nil),             // 386: v1.VerifyResourceRequest
-	(*VerifyPeer)(nil),                        // 387: v1.VerifyPeer
-	(*VerifyResourceResponse)(nil),            // 388: v1.VerifyResourceResponse
-	(*DRFailbackResponse)(nil),                // 389: v1.DRFailbackResponse
-	(*SetupReplicationTLSRequest)(nil),        // 390: v1.SetupReplicationTLSRequest
-	(*GetReplicationTLSStatusRequest)(nil),    // 391: v1.GetReplicationTLSStatusRequest
-	(*NodeTLSInfo)(nil),                       // 392: v1.NodeTLSInfo
-	(*ReplicationTLSResponse)(nil),            // 393: v1.ReplicationTLSResponse
-	(*SetResourceTLSRequest)(nil),             // 394: v1.SetResourceTLSRequest
-	(*SetResourceTLSResponse)(nil),            // 395: v1.SetResourceTLSResponse
-	(*GetRbacWhoamiRequest)(nil),              // 396: v1.GetRbacWhoamiRequest
-	(*GetRbacWhoamiResponse)(nil),             // 397: v1.GetRbacWhoamiResponse
-	(*ListRbacPoliciesRequest)(nil),           // 398: v1.ListRbacPoliciesRequest
-	(*RbacPolicy)(nil),                        // 399: v1.RbacPolicy
-	(*RbacUser)(nil),                          // 400: v1.RbacUser
-	(*ListRbacPoliciesResponse)(nil),          // 401: v1.ListRbacPoliciesResponse
-	(*CreateRbacUserRequest)(nil),             // 402: v1.CreateRbacUserRequest
-	(*CreateRbacUserResponse)(nil),            // 403: v1.CreateRbacUserResponse
-	(*DeleteRbacUserRequest)(nil),             // 404: v1.DeleteRbacUserRequest
-	(*DeleteRbacUserResponse)(nil),            // 405: v1.DeleteRbacUserResponse
-	(*SetRbacUserRoleRequest)(nil),            // 406: v1.SetRbacUserRoleRequest
-	(*SetRbacUserRoleResponse)(nil),           // 407: v1.SetRbacUserRoleResponse
-	(*ApprovalInfo)(nil),                      // 408: v1.ApprovalInfo
-	(*ListApprovalsRequest)(nil),              // 409: v1.ListApprovalsRequest
-	(*ListApprovalsResponse)(nil),             // 410: v1.ListApprovalsResponse
-	(*ApproveRequestRequest)(nil),             // 411: v1.ApproveRequestRequest
-	(*ApproveRequestResponse)(nil),            // 412: v1.ApproveRequestResponse
-	(*RejectRequestRequest)(nil),              // 413: v1.RejectRequestRequest
-	(*RejectRequestResponse)(nil),             // 414: v1.RejectRequestResponse
-	(*InspectionCheck)(nil),                   // 415: v1.InspectionCheck
-	(*InspectionSummary)(nil),                 // 416: v1.InspectionSummary
-	(*InspectionReport)(nil),                  // 417: v1.InspectionReport
-	(*RunInspectionRequest)(nil),              // 418: v1.RunInspectionRequest
-	(*RunInspectionResponse)(nil),             // 419: v1.RunInspectionResponse
-	(*ListInspectionsRequest)(nil),            // 420: v1.ListInspectionsRequest
-	(*ListInspectionsResponse)(nil),           // 421: v1.ListInspectionsResponse
-	(*GetInspectionRequest)(nil),              // 422: v1.GetInspectionRequest
-	(*GetInspectionResponse)(nil),             // 423: v1.GetInspectionResponse
-	(*AppInfo)(nil),                           // 424: v1.AppInfo
-	(*CreateAppRequest)(nil),                  // 425: v1.CreateAppRequest
-	(*CreateAppResponse)(nil),                 // 426: v1.CreateAppResponse
-	(*ListAppsRequest)(nil),                   // 427: v1.ListAppsRequest
-	(*ListAppsResponse)(nil),                  // 428: v1.ListAppsResponse
-	(*GetAppStatusRequest)(nil),               // 429: v1.GetAppStatusRequest
-	(*GetAppStatusResponse)(nil),              // 430: v1.GetAppStatusResponse
-	(*DeleteAppRequest)(nil),                  // 431: v1.DeleteAppRequest
-	(*DeleteAppResponse)(nil),                 // 432: v1.DeleteAppResponse
-	(*FailoverAppRequest)(nil),                // 433: v1.FailoverAppRequest
-	(*FailoverAppResponse)(nil),               // 434: v1.FailoverAppResponse
-	(*SnapshotAppRequest)(nil),                // 435: v1.SnapshotAppRequest
-	(*SnapshotAppResponse)(nil),               // 436: v1.SnapshotAppResponse
-	(*TrimPoolsRequest)(nil),                  // 437: v1.TrimPoolsRequest
-	(*TrimResultInfo)(nil),                    // 438: v1.TrimResultInfo
-	(*TrimPoolsResponse)(nil),                 // 439: v1.TrimPoolsResponse
-	(*ListPoolDisksRequest)(nil),              // 440: v1.ListPoolDisksRequest
-	(*PoolDiskInfo)(nil),                      // 441: v1.PoolDiskInfo
-	(*ListPoolDisksResponse)(nil),             // 442: v1.ListPoolDisksResponse
-	(*ListNodeDisksRequest)(nil),              // 443: v1.ListNodeDisksRequest
-	(*NodeDiskInfo)(nil),                      // 444: v1.NodeDiskInfo
-	(*ListNodeDisksResponse)(nil),             // 445: v1.ListNodeDisksResponse
-	(*ShipResourceRequest)(nil),               // 446: v1.ShipResourceRequest
-	(*PrepareShipReceiveRequest)(nil),         // 447: v1.PrepareShipReceiveRequest
-	(*PrepareShipReceiveResponse)(nil),        // 448: v1.PrepareShipReceiveResponse
-	(*FinishShipReceiveRequest)(nil),          // 449: v1.FinishShipReceiveRequest
-	(*FinishShipReceiveResponse)(nil),         // 450: v1.FinishShipReceiveResponse
-	(*RemovePoolDiskRequest)(nil),             // 451: v1.RemovePoolDiskRequest
-	(*ReplacePoolDiskRequest)(nil),            // 452: v1.ReplacePoolDiskRequest
-	(*MoveVolumeRequest)(nil),                 // 453: v1.MoveVolumeRequest
-	(*StorageJobResponse)(nil),                // 454: v1.StorageJobResponse
-	(*ListStorageJobsRequest)(nil),            // 455: v1.ListStorageJobsRequest
-	(*StorageJobInfo)(nil),                    // 456: v1.StorageJobInfo
-	(*ListStorageJobsResponse)(nil),           // 457: v1.ListStorageJobsResponse
-	(*GetClusterSummaryRequest)(nil),          // 458: v1.GetClusterSummaryRequest
-	(*GetClusterSummaryResponse)(nil),         // 459: v1.GetClusterSummaryResponse
-	(*ResourceCounts)(nil),                    // 460: v1.ResourceCounts
-	(*NodeCounts)(nil),                        // 461: v1.NodeCounts
-	(*CapacityCounts)(nil),                    // 462: v1.CapacityCounts
-	(*GatewayCounts)(nil),                     // 463: v1.GatewayCounts
-	(*ReplicationCounts)(nil),                 // 464: v1.ReplicationCounts
-	(*ProtectionCounts)(nil),                  // 465: v1.ProtectionCounts
-	(*TodayCounts)(nil),                       // 466: v1.TodayCounts
-	(*AttentionItem)(nil),                     // 467: v1.AttentionItem
-	(*HourEvents)(nil),                        // 468: v1.HourEvents
-	(*GetClusterHistoryRequest)(nil),          // 469: v1.GetClusterHistoryRequest
-	(*GetClusterHistoryResponse)(nil),         // 470: v1.GetClusterHistoryResponse
-	(*ClusterSample)(nil),                     // 471: v1.ClusterSample
-	(*GetClusterStatsRequest)(nil),            // 472: v1.GetClusterStatsRequest
-	(*GetClusterStatsResponse)(nil),           // 473: v1.GetClusterStatsResponse
-	(*StatSeries)(nil),                        // 474: v1.StatSeries
-	(*NodeStat)(nil),                          // 475: v1.NodeStat
-	nil,                                       // 476: v1.SetNodeLabelsRequest.LabelsEntry
-	nil,                                       // 477: v1.NodeInfo.LabelsEntry
-	nil,                                       // 478: v1.CreateResourceRequest.DrbdOptionsEntry
-	nil,                                       // 479: v1.CreateResourceRequest.LabelsEntry
-	nil,                                       // 480: v1.AdoptResourceRequest.LabelsEntry
-	nil,                                       // 481: v1.ListResourcesResponse.CountsEntry
-	nil,                                       // 482: v1.ResourceProfile.DrbdOptionsEntry
-	nil,                                       // 483: v1.ResourceProfile.LabelsEntry
-	nil,                                       // 484: v1.UpdateResourceOptionsRequest.OptionsEntry
-	nil,                                       // 485: v1.SetResourceLabelsRequest.LabelsEntry
-	nil,                                       // 486: v1.SetResourceLabelsResponse.LabelsEntry
-	nil,                                       // 487: v1.OcfAgent.ParamsEntry
-	nil,                                       // 488: v1.ControllerLogEntry.FieldsEntry
-	nil,                                       // 489: v1.Event.DetailsEntry
-	nil,                                       // 490: v1.ResourceInfo.NodeStatesEntry
-	nil,                                       // 491: v1.ResourceInfo.LabelsEntry
-	nil,                                       // 492: v1.ResourceStatus.NodeStatesEntry
-	nil,                                       // 493: v1.ResourceStatus.WanProxyEntry
-	nil,                                       // 494: v1.NotifyChannelInfo.HeadersEntry
-	nil,                                       // 495: v1.SaveNotifyChannelRequest.HeadersEntry
-	nil,                                       // 496: v1.ImportBackupsResponse.SkippedEntry
-	nil,                                       // 497: v1.CreateNFSGatewayRequest.OptionsEntry
-	nil,                                       // 498: v1.CreateISCSIGatewayRequest.OptionsEntry
-	nil,                                       // 499: v1.CreateNVMeGatewayRequest.OptionsEntry
-	nil,                                       // 500: v1.GatewayInfo.OptionsEntry
-	nil,                                       // 501: v1.SetResourceProfileOptionsRequest.OptionsEntry
+	(*CreateSyncGatewayRequest)(nil),          // 310: v1.CreateSyncGatewayRequest
+	(*CreateSyncGatewayResponse)(nil),         // 311: v1.CreateSyncGatewayResponse
+	(*AddSyncClientRequest)(nil),              // 312: v1.AddSyncClientRequest
+	(*AddSyncClientResponse)(nil),             // 313: v1.AddSyncClientResponse
+	(*RemoveSyncClientRequest)(nil),           // 314: v1.RemoveSyncClientRequest
+	(*RemoveSyncClientResponse)(nil),          // 315: v1.RemoveSyncClientResponse
+	(*ListSyncClientsRequest)(nil),            // 316: v1.ListSyncClientsRequest
+	(*ListSyncClientsResponse)(nil),           // 317: v1.ListSyncClientsResponse
+	(*ISCSILUNInfo)(nil),                      // 318: v1.ISCSILUNInfo
+	(*AddISCSILUNRequest)(nil),                // 319: v1.AddISCSILUNRequest
+	(*AddISCSILUNResponse)(nil),               // 320: v1.AddISCSILUNResponse
+	(*RemoveISCSILUNRequest)(nil),             // 321: v1.RemoveISCSILUNRequest
+	(*RemoveISCSILUNResponse)(nil),            // 322: v1.RemoveISCSILUNResponse
+	(*ListISCSILUNsRequest)(nil),              // 323: v1.ListISCSILUNsRequest
+	(*ListISCSILUNsResponse)(nil),             // 324: v1.ListISCSILUNsResponse
+	(*AddISCSIInitiatorRequest)(nil),          // 325: v1.AddISCSIInitiatorRequest
+	(*AddISCSIInitiatorResponse)(nil),         // 326: v1.AddISCSIInitiatorResponse
+	(*RemoveISCSIInitiatorRequest)(nil),       // 327: v1.RemoveISCSIInitiatorRequest
+	(*RemoveISCSIInitiatorResponse)(nil),      // 328: v1.RemoveISCSIInitiatorResponse
+	(*ListISCSIInitiatorsRequest)(nil),        // 329: v1.ListISCSIInitiatorsRequest
+	(*ListISCSIInitiatorsResponse)(nil),       // 330: v1.ListISCSIInitiatorsResponse
+	(*SetISCSIChapRequest)(nil),               // 331: v1.SetISCSIChapRequest
+	(*SetISCSIChapResponse)(nil),              // 332: v1.SetISCSIChapResponse
+	(*GetISCSIChapRequest)(nil),               // 333: v1.GetISCSIChapRequest
+	(*GetISCSIChapResponse)(nil),              // 334: v1.GetISCSIChapResponse
+	(*NVMeNamespaceInfo)(nil),                 // 335: v1.NVMeNamespaceInfo
+	(*AddNVMeNamespaceRequest)(nil),           // 336: v1.AddNVMeNamespaceRequest
+	(*AddNVMeNamespaceResponse)(nil),          // 337: v1.AddNVMeNamespaceResponse
+	(*RemoveNVMeNamespaceRequest)(nil),        // 338: v1.RemoveNVMeNamespaceRequest
+	(*RemoveNVMeNamespaceResponse)(nil),       // 339: v1.RemoveNVMeNamespaceResponse
+	(*ListNVMeNamespacesRequest)(nil),         // 340: v1.ListNVMeNamespacesRequest
+	(*ListNVMeNamespacesResponse)(nil),        // 341: v1.ListNVMeNamespacesResponse
+	(*AddNVMeHostRequest)(nil),                // 342: v1.AddNVMeHostRequest
+	(*AddNVMeHostResponse)(nil),               // 343: v1.AddNVMeHostResponse
+	(*RemoveNVMeHostRequest)(nil),             // 344: v1.RemoveNVMeHostRequest
+	(*RemoveNVMeHostResponse)(nil),            // 345: v1.RemoveNVMeHostResponse
+	(*ListNVMeHostsRequest)(nil),              // 346: v1.ListNVMeHostsRequest
+	(*ListNVMeHostsResponse)(nil),             // 347: v1.ListNVMeHostsResponse
+	(*DeleteHaRequest)(nil),                   // 348: v1.DeleteHaRequest
+	(*DeleteHaResponse)(nil),                  // 349: v1.DeleteHaResponse
+	(*GetHaRequest)(nil),                      // 350: v1.GetHaRequest
+	(*GetHaResponse)(nil),                     // 351: v1.GetHaResponse
+	(*ListHaRequest)(nil),                     // 352: v1.ListHaRequest
+	(*ListHaResponse)(nil),                    // 353: v1.ListHaResponse
+	(*HaConfigInfo)(nil),                      // 354: v1.HaConfigInfo
+	(*HaServiceStatus)(nil),                   // 355: v1.HaServiceStatus
+	(*HaStandby)(nil),                         // 356: v1.HaStandby
+	(*HaOutsideService)(nil),                  // 357: v1.HaOutsideService
+	(*HaPromoterStatus)(nil),                  // 358: v1.HaPromoterStatus
+	(*GetHaStatusRequest)(nil),                // 359: v1.GetHaStatusRequest
+	(*GetHaStatusResponse)(nil),               // 360: v1.GetHaStatusResponse
+	(*DrainNodeRequest)(nil),                  // 361: v1.DrainNodeRequest
+	(*ConvertPoolToThinRequest)(nil),          // 362: v1.ConvertPoolToThinRequest
+	(*ConvertPoolToThinResponse)(nil),         // 363: v1.ConvertPoolToThinResponse
+	(*AddPoolCacheRequest)(nil),               // 364: v1.AddPoolCacheRequest
+	(*AddPoolCacheResponse)(nil),              // 365: v1.AddPoolCacheResponse
+	(*RemovePoolCacheRequest)(nil),            // 366: v1.RemovePoolCacheRequest
+	(*RemovePoolCacheResponse)(nil),           // 367: v1.RemovePoolCacheResponse
+	(*DrainNodeResponse)(nil),                 // 368: v1.DrainNodeResponse
+	(*DrainLeftResource)(nil),                 // 369: v1.DrainLeftResource
+	(*UndrainNodeRequest)(nil),                // 370: v1.UndrainNodeRequest
+	(*UndrainNodeResponse)(nil),               // 371: v1.UndrainNodeResponse
+	(*SetNodeAddressRequest)(nil),             // 372: v1.SetNodeAddressRequest
+	(*NodeAddressMove)(nil),                   // 373: v1.NodeAddressMove
+	(*SetNodeReplicationPathsRequest)(nil),    // 374: v1.SetNodeReplicationPathsRequest
+	(*SetNodeAddressResponse)(nil),            // 375: v1.SetNodeAddressResponse
+	(*ProfileMemberResult)(nil),               // 376: v1.ProfileMemberResult
+	(*SetResourceProfileOptionsRequest)(nil),  // 377: v1.SetResourceProfileOptionsRequest
+	(*SetResourceProfileOptionsResponse)(nil), // 378: v1.SetResourceProfileOptionsResponse
+	(*AdjustResourceProfileRequest)(nil),      // 379: v1.AdjustResourceProfileRequest
+	(*AdjustResourceProfileResponse)(nil),     // 380: v1.AdjustResourceProfileResponse
+	(*GetResourceProfileMaxSizeRequest)(nil),  // 381: v1.GetResourceProfileMaxSizeRequest
+	(*GetResourceProfileMaxSizeResponse)(nil), // 382: v1.GetResourceProfileMaxSizeResponse
+	(*SetResourceProfileRequest)(nil),         // 383: v1.SetResourceProfileRequest
+	(*SetResourceProfileResponse)(nil),        // 384: v1.SetResourceProfileResponse
+	(*SetWanEndpointRequest)(nil),             // 385: v1.SetWanEndpointRequest
+	(*SetWanEndpointResponse)(nil),            // 386: v1.SetWanEndpointResponse
+	(*SetWanTuningRequest)(nil),               // 387: v1.SetWanTuningRequest
+	(*SetWanTuningResponse)(nil),              // 388: v1.SetWanTuningResponse
+	(*GetWanSizingRequest)(nil),               // 389: v1.GetWanSizingRequest
+	(*WanSizingHistory)(nil),                  // 390: v1.WanSizingHistory
+	(*WanSizingSample)(nil),                   // 391: v1.WanSizingSample
+	(*GetWanSizingResponse)(nil),              // 392: v1.GetWanSizingResponse
+	(*DRFailbackRequest)(nil),                 // 393: v1.DRFailbackRequest
+	(*VerifyResourceRequest)(nil),             // 394: v1.VerifyResourceRequest
+	(*VerifyPeer)(nil),                        // 395: v1.VerifyPeer
+	(*VerifyResourceResponse)(nil),            // 396: v1.VerifyResourceResponse
+	(*DRFailbackResponse)(nil),                // 397: v1.DRFailbackResponse
+	(*SetupReplicationTLSRequest)(nil),        // 398: v1.SetupReplicationTLSRequest
+	(*GetReplicationTLSStatusRequest)(nil),    // 399: v1.GetReplicationTLSStatusRequest
+	(*NodeTLSInfo)(nil),                       // 400: v1.NodeTLSInfo
+	(*ReplicationTLSResponse)(nil),            // 401: v1.ReplicationTLSResponse
+	(*SetResourceTLSRequest)(nil),             // 402: v1.SetResourceTLSRequest
+	(*SetResourceTLSResponse)(nil),            // 403: v1.SetResourceTLSResponse
+	(*GetRbacWhoamiRequest)(nil),              // 404: v1.GetRbacWhoamiRequest
+	(*GetRbacWhoamiResponse)(nil),             // 405: v1.GetRbacWhoamiResponse
+	(*ListRbacPoliciesRequest)(nil),           // 406: v1.ListRbacPoliciesRequest
+	(*RbacPolicy)(nil),                        // 407: v1.RbacPolicy
+	(*RbacUser)(nil),                          // 408: v1.RbacUser
+	(*ListRbacPoliciesResponse)(nil),          // 409: v1.ListRbacPoliciesResponse
+	(*CreateRbacUserRequest)(nil),             // 410: v1.CreateRbacUserRequest
+	(*CreateRbacUserResponse)(nil),            // 411: v1.CreateRbacUserResponse
+	(*DeleteRbacUserRequest)(nil),             // 412: v1.DeleteRbacUserRequest
+	(*DeleteRbacUserResponse)(nil),            // 413: v1.DeleteRbacUserResponse
+	(*SetRbacUserRoleRequest)(nil),            // 414: v1.SetRbacUserRoleRequest
+	(*SetRbacUserRoleResponse)(nil),           // 415: v1.SetRbacUserRoleResponse
+	(*ApprovalInfo)(nil),                      // 416: v1.ApprovalInfo
+	(*ListApprovalsRequest)(nil),              // 417: v1.ListApprovalsRequest
+	(*ListApprovalsResponse)(nil),             // 418: v1.ListApprovalsResponse
+	(*ApproveRequestRequest)(nil),             // 419: v1.ApproveRequestRequest
+	(*ApproveRequestResponse)(nil),            // 420: v1.ApproveRequestResponse
+	(*RejectRequestRequest)(nil),              // 421: v1.RejectRequestRequest
+	(*RejectRequestResponse)(nil),             // 422: v1.RejectRequestResponse
+	(*InspectionCheck)(nil),                   // 423: v1.InspectionCheck
+	(*InspectionSummary)(nil),                 // 424: v1.InspectionSummary
+	(*InspectionReport)(nil),                  // 425: v1.InspectionReport
+	(*RunInspectionRequest)(nil),              // 426: v1.RunInspectionRequest
+	(*RunInspectionResponse)(nil),             // 427: v1.RunInspectionResponse
+	(*ListInspectionsRequest)(nil),            // 428: v1.ListInspectionsRequest
+	(*ListInspectionsResponse)(nil),           // 429: v1.ListInspectionsResponse
+	(*GetInspectionRequest)(nil),              // 430: v1.GetInspectionRequest
+	(*GetInspectionResponse)(nil),             // 431: v1.GetInspectionResponse
+	(*AppInfo)(nil),                           // 432: v1.AppInfo
+	(*CreateAppRequest)(nil),                  // 433: v1.CreateAppRequest
+	(*CreateAppResponse)(nil),                 // 434: v1.CreateAppResponse
+	(*ListAppsRequest)(nil),                   // 435: v1.ListAppsRequest
+	(*ListAppsResponse)(nil),                  // 436: v1.ListAppsResponse
+	(*GetAppStatusRequest)(nil),               // 437: v1.GetAppStatusRequest
+	(*GetAppStatusResponse)(nil),              // 438: v1.GetAppStatusResponse
+	(*DeleteAppRequest)(nil),                  // 439: v1.DeleteAppRequest
+	(*DeleteAppResponse)(nil),                 // 440: v1.DeleteAppResponse
+	(*FailoverAppRequest)(nil),                // 441: v1.FailoverAppRequest
+	(*FailoverAppResponse)(nil),               // 442: v1.FailoverAppResponse
+	(*SnapshotAppRequest)(nil),                // 443: v1.SnapshotAppRequest
+	(*SnapshotAppResponse)(nil),               // 444: v1.SnapshotAppResponse
+	(*TrimPoolsRequest)(nil),                  // 445: v1.TrimPoolsRequest
+	(*TrimResultInfo)(nil),                    // 446: v1.TrimResultInfo
+	(*TrimPoolsResponse)(nil),                 // 447: v1.TrimPoolsResponse
+	(*ListPoolDisksRequest)(nil),              // 448: v1.ListPoolDisksRequest
+	(*PoolDiskInfo)(nil),                      // 449: v1.PoolDiskInfo
+	(*ListPoolDisksResponse)(nil),             // 450: v1.ListPoolDisksResponse
+	(*ListNodeDisksRequest)(nil),              // 451: v1.ListNodeDisksRequest
+	(*NodeDiskInfo)(nil),                      // 452: v1.NodeDiskInfo
+	(*ListNodeDisksResponse)(nil),             // 453: v1.ListNodeDisksResponse
+	(*ShipResourceRequest)(nil),               // 454: v1.ShipResourceRequest
+	(*PrepareShipReceiveRequest)(nil),         // 455: v1.PrepareShipReceiveRequest
+	(*PrepareShipReceiveResponse)(nil),        // 456: v1.PrepareShipReceiveResponse
+	(*FinishShipReceiveRequest)(nil),          // 457: v1.FinishShipReceiveRequest
+	(*FinishShipReceiveResponse)(nil),         // 458: v1.FinishShipReceiveResponse
+	(*RemovePoolDiskRequest)(nil),             // 459: v1.RemovePoolDiskRequest
+	(*ReplacePoolDiskRequest)(nil),            // 460: v1.ReplacePoolDiskRequest
+	(*MoveVolumeRequest)(nil),                 // 461: v1.MoveVolumeRequest
+	(*StorageJobResponse)(nil),                // 462: v1.StorageJobResponse
+	(*ListStorageJobsRequest)(nil),            // 463: v1.ListStorageJobsRequest
+	(*StorageJobInfo)(nil),                    // 464: v1.StorageJobInfo
+	(*ListStorageJobsResponse)(nil),           // 465: v1.ListStorageJobsResponse
+	(*GetClusterSummaryRequest)(nil),          // 466: v1.GetClusterSummaryRequest
+	(*GetClusterSummaryResponse)(nil),         // 467: v1.GetClusterSummaryResponse
+	(*ResourceCounts)(nil),                    // 468: v1.ResourceCounts
+	(*NodeCounts)(nil),                        // 469: v1.NodeCounts
+	(*CapacityCounts)(nil),                    // 470: v1.CapacityCounts
+	(*GatewayCounts)(nil),                     // 471: v1.GatewayCounts
+	(*ReplicationCounts)(nil),                 // 472: v1.ReplicationCounts
+	(*ProtectionCounts)(nil),                  // 473: v1.ProtectionCounts
+	(*TodayCounts)(nil),                       // 474: v1.TodayCounts
+	(*AttentionItem)(nil),                     // 475: v1.AttentionItem
+	(*HourEvents)(nil),                        // 476: v1.HourEvents
+	(*GetClusterHistoryRequest)(nil),          // 477: v1.GetClusterHistoryRequest
+	(*GetClusterHistoryResponse)(nil),         // 478: v1.GetClusterHistoryResponse
+	(*ClusterSample)(nil),                     // 479: v1.ClusterSample
+	(*GetClusterStatsRequest)(nil),            // 480: v1.GetClusterStatsRequest
+	(*GetClusterStatsResponse)(nil),           // 481: v1.GetClusterStatsResponse
+	(*StatSeries)(nil),                        // 482: v1.StatSeries
+	(*NodeStat)(nil),                          // 483: v1.NodeStat
+	nil,                                       // 484: v1.SetNodeLabelsRequest.LabelsEntry
+	nil,                                       // 485: v1.NodeInfo.LabelsEntry
+	nil,                                       // 486: v1.CreateResourceRequest.DrbdOptionsEntry
+	nil,                                       // 487: v1.CreateResourceRequest.LabelsEntry
+	nil,                                       // 488: v1.AdoptResourceRequest.LabelsEntry
+	nil,                                       // 489: v1.ListResourcesResponse.CountsEntry
+	nil,                                       // 490: v1.ResourceProfile.DrbdOptionsEntry
+	nil,                                       // 491: v1.ResourceProfile.LabelsEntry
+	nil,                                       // 492: v1.UpdateResourceOptionsRequest.OptionsEntry
+	nil,                                       // 493: v1.SetResourceLabelsRequest.LabelsEntry
+	nil,                                       // 494: v1.SetResourceLabelsResponse.LabelsEntry
+	nil,                                       // 495: v1.OcfAgent.ParamsEntry
+	nil,                                       // 496: v1.ControllerLogEntry.FieldsEntry
+	nil,                                       // 497: v1.Event.DetailsEntry
+	nil,                                       // 498: v1.ResourceInfo.NodeStatesEntry
+	nil,                                       // 499: v1.ResourceInfo.LabelsEntry
+	nil,                                       // 500: v1.ResourceStatus.NodeStatesEntry
+	nil,                                       // 501: v1.ResourceStatus.WanProxyEntry
+	nil,                                       // 502: v1.NotifyChannelInfo.HeadersEntry
+	nil,                                       // 503: v1.SaveNotifyChannelRequest.HeadersEntry
+	nil,                                       // 504: v1.ImportBackupsResponse.SkippedEntry
+	nil,                                       // 505: v1.CreateNFSGatewayRequest.OptionsEntry
+	nil,                                       // 506: v1.CreateISCSIGatewayRequest.OptionsEntry
+	nil,                                       // 507: v1.CreateNVMeGatewayRequest.OptionsEntry
+	nil,                                       // 508: v1.GatewayInfo.OptionsEntry
+	nil,                                       // 509: v1.SetResourceProfileOptionsRequest.OptionsEntry
 }
 var file_api_proto_v1_haify_proto_depIdxs = []int32{
 	10,  // 0: v1.GetPoolResponse.pool:type_name -> v1.PoolInfo
@@ -34829,26 +35371,26 @@ var file_api_proto_v1_haify_proto_depIdxs = []int32{
 	221, // 4: v1.ListLvmSnapshotsResponse.snapshots:type_name -> v1.SnapshotInfo
 	45,  // 5: v1.GetNodeAgentStateResponse.resources:type_name -> v1.AgentResource
 	56,  // 6: v1.RegisterNodeResponse.node:type_name -> v1.NodeInfo
-	476, // 7: v1.SetNodeLabelsRequest.labels:type_name -> v1.SetNodeLabelsRequest.LabelsEntry
+	484, // 7: v1.SetNodeLabelsRequest.labels:type_name -> v1.SetNodeLabelsRequest.LabelsEntry
 	56,  // 8: v1.SetNodeLabelsResponse.node:type_name -> v1.NodeInfo
 	56,  // 9: v1.GetNodeResponse.node:type_name -> v1.NodeInfo
 	56,  // 10: v1.ListNodesResponse.nodes:type_name -> v1.NodeInfo
-	477, // 11: v1.NodeInfo.labels:type_name -> v1.NodeInfo.LabelsEntry
+	485, // 11: v1.NodeInfo.labels:type_name -> v1.NodeInfo.LabelsEntry
 	59,  // 12: v1.HealthCheckResponse.health:type_name -> v1.NodeHealthInfo
-	478, // 13: v1.CreateResourceRequest.drbd_options:type_name -> v1.CreateResourceRequest.DrbdOptionsEntry
+	486, // 13: v1.CreateResourceRequest.drbd_options:type_name -> v1.CreateResourceRequest.DrbdOptionsEntry
 	61,  // 14: v1.CreateResourceRequest.volumes:type_name -> v1.VolumeSpec
-	479, // 15: v1.CreateResourceRequest.labels:type_name -> v1.CreateResourceRequest.LabelsEntry
-	480, // 16: v1.AdoptResourceRequest.labels:type_name -> v1.AdoptResourceRequest.LabelsEntry
+	487, // 15: v1.CreateResourceRequest.labels:type_name -> v1.CreateResourceRequest.LabelsEntry
+	488, // 16: v1.AdoptResourceRequest.labels:type_name -> v1.AdoptResourceRequest.LabelsEntry
 	199, // 17: v1.GetResourceResponse.resource:type_name -> v1.ResourceInfo
 	199, // 18: v1.ListResourcesResponse.resources:type_name -> v1.ResourceInfo
-	481, // 19: v1.ListResourcesResponse.counts:type_name -> v1.ListResourcesResponse.CountsEntry
-	482, // 20: v1.ResourceProfile.drbd_options:type_name -> v1.ResourceProfile.DrbdOptionsEntry
-	483, // 21: v1.ResourceProfile.labels:type_name -> v1.ResourceProfile.LabelsEntry
+	489, // 19: v1.ListResourcesResponse.counts:type_name -> v1.ListResourcesResponse.CountsEntry
+	490, // 20: v1.ResourceProfile.drbd_options:type_name -> v1.ResourceProfile.DrbdOptionsEntry
+	491, // 21: v1.ResourceProfile.labels:type_name -> v1.ResourceProfile.LabelsEntry
 	71,  // 22: v1.CreateResourceProfileRequest.profile:type_name -> v1.ResourceProfile
 	71,  // 23: v1.CreateResourceProfileResponse.profile:type_name -> v1.ResourceProfile
 	71,  // 24: v1.GetResourceProfileResponse.profile:type_name -> v1.ResourceProfile
 	71,  // 25: v1.ListResourceProfilesResponse.profiles:type_name -> v1.ResourceProfile
-	484, // 26: v1.UpdateResourceOptionsRequest.options:type_name -> v1.UpdateResourceOptionsRequest.OptionsEntry
+	492, // 26: v1.UpdateResourceOptionsRequest.options:type_name -> v1.UpdateResourceOptionsRequest.OptionsEntry
 	85,  // 27: v1.GetResourceOptionsResponse.options:type_name -> v1.ResourceOption
 	95,  // 28: v1.ListResourceSnapshotsResponse.snapshots:type_name -> v1.ResourceSnapshotInfo
 	106, // 29: v1.PlanRebalanceResponse.moves:type_name -> v1.RebalanceMove
@@ -34860,9 +35402,9 @@ var file_api_proto_v1_haify_proto_depIdxs = []int32{
 	116, // 35: v1.AutoDiskfulStatus.swaps:type_name -> v1.AutoDiskfulSwap
 	117, // 36: v1.AutoDiskfulStatus.cooldowns:type_name -> v1.AutoDiskfulCooldown
 	202, // 37: v1.ResourceStatusResponse.status:type_name -> v1.ResourceStatus
-	485, // 38: v1.SetResourceLabelsRequest.labels:type_name -> v1.SetResourceLabelsRequest.LabelsEntry
-	486, // 39: v1.SetResourceLabelsResponse.labels:type_name -> v1.SetResourceLabelsResponse.LabelsEntry
-	487, // 40: v1.OcfAgent.params:type_name -> v1.OcfAgent.ParamsEntry
+	493, // 38: v1.SetResourceLabelsRequest.labels:type_name -> v1.SetResourceLabelsRequest.LabelsEntry
+	494, // 39: v1.SetResourceLabelsResponse.labels:type_name -> v1.SetResourceLabelsResponse.LabelsEntry
+	495, // 40: v1.OcfAgent.params:type_name -> v1.OcfAgent.ParamsEntry
 	146, // 41: v1.HaStartItem.ocf:type_name -> v1.OcfAgent
 	146, // 42: v1.MakeHaRequest.ocf_agents:type_name -> v1.OcfAgent
 	147, // 43: v1.MakeHaRequest.start_items:type_name -> v1.HaStartItem
@@ -34871,20 +35413,20 @@ var file_api_proto_v1_haify_proto_depIdxs = []int32{
 	162, // 46: v1.GetHaMigrationResponse.migration:type_name -> v1.HaMigration
 	166, // 47: v1.VmDefinitionResponse.nodes:type_name -> v1.VmDefinitionNode
 	183, // 48: v1.ListAuditEventsResponse.events:type_name -> v1.AuditEvent
-	488, // 49: v1.ControllerLogEntry.fields:type_name -> v1.ControllerLogEntry.FieldsEntry
+	496, // 49: v1.ControllerLogEntry.fields:type_name -> v1.ControllerLogEntry.FieldsEntry
 	186, // 50: v1.ListControllerLogsResponse.entries:type_name -> v1.ControllerLogEntry
 	190, // 51: v1.NodeDiagnostics.collectors:type_name -> v1.NodeCollectorOutput
 	191, // 52: v1.CollectNodeDiagnosticsResponse.nodes:type_name -> v1.NodeDiagnostics
-	489, // 53: v1.Event.details:type_name -> v1.Event.DetailsEntry
+	497, // 53: v1.Event.details:type_name -> v1.Event.DetailsEntry
 	193, // 54: v1.ListEventsResponse.events:type_name -> v1.Event
 	206, // 55: v1.ResourceInfo.volumes:type_name -> v1.VolumeInfo
-	490, // 56: v1.ResourceInfo.node_states:type_name -> v1.ResourceInfo.NodeStatesEntry
-	491, // 57: v1.ResourceInfo.labels:type_name -> v1.ResourceInfo.LabelsEntry
+	498, // 56: v1.ResourceInfo.node_states:type_name -> v1.ResourceInfo.NodeStatesEntry
+	499, // 57: v1.ResourceInfo.labels:type_name -> v1.ResourceInfo.LabelsEntry
 	200, // 58: v1.ResourceInfo.health:type_name -> v1.ResourceHealth
 	201, // 59: v1.ResourceHealth.replicas:type_name -> v1.ReplicaHealth
-	492, // 60: v1.ResourceStatus.node_states:type_name -> v1.ResourceStatus.NodeStatesEntry
+	500, // 60: v1.ResourceStatus.node_states:type_name -> v1.ResourceStatus.NodeStatesEntry
 	206, // 61: v1.ResourceStatus.volumes:type_name -> v1.VolumeInfo
-	493, // 62: v1.ResourceStatus.wan_proxy:type_name -> v1.ResourceStatus.WanProxyEntry
+	501, // 62: v1.ResourceStatus.wan_proxy:type_name -> v1.ResourceStatus.WanProxyEntry
 	204, // 63: v1.ResourceStatus.wan_metrics:type_name -> v1.WANMetrics
 	203, // 64: v1.ResourceStatus.quorum:type_name -> v1.QuorumInfo
 	213, // 65: v1.CreateSnapshotGroupRequest.members:type_name -> v1.SnapshotGroupMember
@@ -34894,107 +35436,107 @@ var file_api_proto_v1_haify_proto_depIdxs = []int32{
 	222, // 69: v1.CreateSnapshotScheduleRequest.keep:type_name -> v1.GFSRetention
 	223, // 70: v1.ListSnapshotSchedulesResponse.schedules:type_name -> v1.SnapshotScheduleInfo
 	234, // 71: v1.ListBackupTargetsResponse.targets:type_name -> v1.BackupTargetInfo
-	494, // 72: v1.NotifyChannelInfo.headers:type_name -> v1.NotifyChannelInfo.HeadersEntry
+	502, // 72: v1.NotifyChannelInfo.headers:type_name -> v1.NotifyChannelInfo.HeadersEntry
 	241, // 73: v1.ListNotifyChannelsResponse.channels:type_name -> v1.NotifyChannelInfo
-	495, // 74: v1.SaveNotifyChannelRequest.headers:type_name -> v1.SaveNotifyChannelRequest.HeadersEntry
+	503, // 74: v1.SaveNotifyChannelRequest.headers:type_name -> v1.SaveNotifyChannelRequest.HeadersEntry
 	241, // 75: v1.SaveNotifyChannelResponse.channel:type_name -> v1.NotifyChannelInfo
 	250, // 76: v1.BackupInfo.volumes:type_name -> v1.BackupVolumeInfo
 	251, // 77: v1.CreateBackupResponse.backup:type_name -> v1.BackupInfo
 	251, // 78: v1.ListBackupsResponse.backups:type_name -> v1.BackupInfo
 	251, // 79: v1.RestoreBackupResponse.backup:type_name -> v1.BackupInfo
-	496, // 80: v1.ImportBackupsResponse.skipped:type_name -> v1.ImportBackupsResponse.SkippedEntry
+	504, // 80: v1.ImportBackupsResponse.skipped:type_name -> v1.ImportBackupsResponse.SkippedEntry
 	222, // 81: v1.BackupScheduleInfo.keep:type_name -> v1.GFSRetention
 	222, // 82: v1.CreateBackupScheduleRequest.keep:type_name -> v1.GFSRetention
 	262, // 83: v1.CreateBackupScheduleResponse.schedule:type_name -> v1.BackupScheduleInfo
 	262, // 84: v1.ListBackupSchedulesResponse.schedules:type_name -> v1.BackupScheduleInfo
 	262, // 85: v1.RunBackupScheduleResponse.schedule:type_name -> v1.BackupScheduleInfo
-	497, // 86: v1.CreateNFSGatewayRequest.options:type_name -> v1.CreateNFSGatewayRequest.OptionsEntry
-	498, // 87: v1.CreateISCSIGatewayRequest.options:type_name -> v1.CreateISCSIGatewayRequest.OptionsEntry
-	499, // 88: v1.CreateNVMeGatewayRequest.options:type_name -> v1.CreateNVMeGatewayRequest.OptionsEntry
+	505, // 86: v1.CreateNFSGatewayRequest.options:type_name -> v1.CreateNFSGatewayRequest.OptionsEntry
+	506, // 87: v1.CreateISCSIGatewayRequest.options:type_name -> v1.CreateISCSIGatewayRequest.OptionsEntry
+	507, // 88: v1.CreateNVMeGatewayRequest.options:type_name -> v1.CreateNVMeGatewayRequest.OptionsEntry
 	287, // 89: v1.GetGatewayResponse.gateway:type_name -> v1.GatewayInfo
 	287, // 90: v1.ListGatewaysResponse.gateways:type_name -> v1.GatewayInfo
-	500, // 91: v1.GatewayInfo.options:type_name -> v1.GatewayInfo.OptionsEntry
+	508, // 91: v1.GatewayInfo.options:type_name -> v1.GatewayInfo.OptionsEntry
 	288, // 92: v1.ListNFSExportsResponse.exports:type_name -> v1.NFSExportInfo
 	297, // 93: v1.AddSMBShareRequest.share:type_name -> v1.SMBShareInfo
 	297, // 94: v1.ListSMBSharesResponse.shares:type_name -> v1.SMBShareInfo
-	310, // 95: v1.ListISCSILUNsResponse.luns:type_name -> v1.ISCSILUNInfo
-	327, // 96: v1.ListNVMeNamespacesResponse.namespaces:type_name -> v1.NVMeNamespaceInfo
-	346, // 97: v1.GetHaResponse.config:type_name -> v1.HaConfigInfo
-	346, // 98: v1.ListHaResponse.configs:type_name -> v1.HaConfigInfo
+	318, // 95: v1.ListISCSILUNsResponse.luns:type_name -> v1.ISCSILUNInfo
+	335, // 96: v1.ListNVMeNamespacesResponse.namespaces:type_name -> v1.NVMeNamespaceInfo
+	354, // 97: v1.GetHaResponse.config:type_name -> v1.HaConfigInfo
+	354, // 98: v1.ListHaResponse.configs:type_name -> v1.HaConfigInfo
 	146, // 99: v1.HaConfigInfo.ocf_agents:type_name -> v1.OcfAgent
 	147, // 100: v1.HaConfigInfo.start_items:type_name -> v1.HaStartItem
-	347, // 101: v1.HaPromoterStatus.target:type_name -> v1.HaServiceStatus
-	347, // 102: v1.HaPromoterStatus.deps:type_name -> v1.HaServiceStatus
-	348, // 103: v1.HaPromoterStatus.standbys:type_name -> v1.HaStandby
-	349, // 104: v1.HaPromoterStatus.outside:type_name -> v1.HaOutsideService
-	350, // 105: v1.GetHaStatusResponse.promoters:type_name -> v1.HaPromoterStatus
-	361, // 106: v1.DrainNodeResponse.resources_left:type_name -> v1.DrainLeftResource
-	365, // 107: v1.SetNodeAddressRequest.moves:type_name -> v1.NodeAddressMove
-	501, // 108: v1.SetResourceProfileOptionsRequest.options:type_name -> v1.SetResourceProfileOptionsRequest.OptionsEntry
+	355, // 101: v1.HaPromoterStatus.target:type_name -> v1.HaServiceStatus
+	355, // 102: v1.HaPromoterStatus.deps:type_name -> v1.HaServiceStatus
+	356, // 103: v1.HaPromoterStatus.standbys:type_name -> v1.HaStandby
+	357, // 104: v1.HaPromoterStatus.outside:type_name -> v1.HaOutsideService
+	358, // 105: v1.GetHaStatusResponse.promoters:type_name -> v1.HaPromoterStatus
+	369, // 106: v1.DrainNodeResponse.resources_left:type_name -> v1.DrainLeftResource
+	373, // 107: v1.SetNodeAddressRequest.moves:type_name -> v1.NodeAddressMove
+	509, // 108: v1.SetResourceProfileOptionsRequest.options:type_name -> v1.SetResourceProfileOptionsRequest.OptionsEntry
 	71,  // 109: v1.SetResourceProfileOptionsResponse.profile:type_name -> v1.ResourceProfile
-	368, // 110: v1.SetResourceProfileOptionsResponse.members:type_name -> v1.ProfileMemberResult
-	368, // 111: v1.AdjustResourceProfileResponse.members:type_name -> v1.ProfileMemberResult
-	382, // 112: v1.GetWanSizingResponse.history:type_name -> v1.WanSizingHistory
+	376, // 110: v1.SetResourceProfileOptionsResponse.members:type_name -> v1.ProfileMemberResult
+	376, // 111: v1.AdjustResourceProfileResponse.members:type_name -> v1.ProfileMemberResult
+	390, // 112: v1.GetWanSizingResponse.history:type_name -> v1.WanSizingHistory
 	204, // 113: v1.GetWanSizingResponse.proxy:type_name -> v1.WANMetrics
-	383, // 114: v1.GetWanSizingResponse.sample:type_name -> v1.WanSizingSample
-	387, // 115: v1.VerifyResourceResponse.peers:type_name -> v1.VerifyPeer
-	392, // 116: v1.ReplicationTLSResponse.nodes:type_name -> v1.NodeTLSInfo
-	399, // 117: v1.ListRbacPoliciesResponse.policies:type_name -> v1.RbacPolicy
-	400, // 118: v1.ListRbacPoliciesResponse.users:type_name -> v1.RbacUser
-	408, // 119: v1.ListApprovalsResponse.approvals:type_name -> v1.ApprovalInfo
-	408, // 120: v1.ApproveRequestResponse.approval:type_name -> v1.ApprovalInfo
-	408, // 121: v1.RejectRequestResponse.approval:type_name -> v1.ApprovalInfo
-	416, // 122: v1.InspectionReport.summary:type_name -> v1.InspectionSummary
-	415, // 123: v1.InspectionReport.checks:type_name -> v1.InspectionCheck
-	417, // 124: v1.RunInspectionResponse.report:type_name -> v1.InspectionReport
-	417, // 125: v1.ListInspectionsResponse.reports:type_name -> v1.InspectionReport
-	417, // 126: v1.GetInspectionResponse.report:type_name -> v1.InspectionReport
-	424, // 127: v1.CreateAppResponse.app:type_name -> v1.AppInfo
-	424, // 128: v1.ListAppsResponse.apps:type_name -> v1.AppInfo
-	424, // 129: v1.GetAppStatusResponse.app:type_name -> v1.AppInfo
-	438, // 130: v1.TrimPoolsResponse.results:type_name -> v1.TrimResultInfo
-	441, // 131: v1.ListPoolDisksResponse.disks:type_name -> v1.PoolDiskInfo
-	444, // 132: v1.ListNodeDisksResponse.disks:type_name -> v1.NodeDiskInfo
-	456, // 133: v1.ListStorageJobsResponse.jobs:type_name -> v1.StorageJobInfo
-	460, // 134: v1.GetClusterSummaryResponse.resources:type_name -> v1.ResourceCounts
-	461, // 135: v1.GetClusterSummaryResponse.nodes:type_name -> v1.NodeCounts
-	462, // 136: v1.GetClusterSummaryResponse.capacity:type_name -> v1.CapacityCounts
-	463, // 137: v1.GetClusterSummaryResponse.gateways:type_name -> v1.GatewayCounts
-	464, // 138: v1.GetClusterSummaryResponse.replication:type_name -> v1.ReplicationCounts
-	465, // 139: v1.GetClusterSummaryResponse.protection:type_name -> v1.ProtectionCounts
-	466, // 140: v1.GetClusterSummaryResponse.today:type_name -> v1.TodayCounts
-	467, // 141: v1.GetClusterSummaryResponse.attention:type_name -> v1.AttentionItem
-	468, // 142: v1.GetClusterSummaryResponse.events_by_hour:type_name -> v1.HourEvents
-	471, // 143: v1.GetClusterHistoryResponse.samples:type_name -> v1.ClusterSample
-	474, // 144: v1.GetClusterStatsResponse.cpu:type_name -> v1.StatSeries
-	474, // 145: v1.GetClusterStatsResponse.memory:type_name -> v1.StatSeries
-	474, // 146: v1.GetClusterStatsResponse.disk_write_latency:type_name -> v1.StatSeries
-	474, // 147: v1.GetClusterStatsResponse.network:type_name -> v1.StatSeries
-	475, // 148: v1.GetClusterStatsResponse.slowest_disks:type_name -> v1.NodeStat
-	475, // 149: v1.StatSeries.busiest:type_name -> v1.NodeStat
+	391, // 114: v1.GetWanSizingResponse.sample:type_name -> v1.WanSizingSample
+	395, // 115: v1.VerifyResourceResponse.peers:type_name -> v1.VerifyPeer
+	400, // 116: v1.ReplicationTLSResponse.nodes:type_name -> v1.NodeTLSInfo
+	407, // 117: v1.ListRbacPoliciesResponse.policies:type_name -> v1.RbacPolicy
+	408, // 118: v1.ListRbacPoliciesResponse.users:type_name -> v1.RbacUser
+	416, // 119: v1.ListApprovalsResponse.approvals:type_name -> v1.ApprovalInfo
+	416, // 120: v1.ApproveRequestResponse.approval:type_name -> v1.ApprovalInfo
+	416, // 121: v1.RejectRequestResponse.approval:type_name -> v1.ApprovalInfo
+	424, // 122: v1.InspectionReport.summary:type_name -> v1.InspectionSummary
+	423, // 123: v1.InspectionReport.checks:type_name -> v1.InspectionCheck
+	425, // 124: v1.RunInspectionResponse.report:type_name -> v1.InspectionReport
+	425, // 125: v1.ListInspectionsResponse.reports:type_name -> v1.InspectionReport
+	425, // 126: v1.GetInspectionResponse.report:type_name -> v1.InspectionReport
+	432, // 127: v1.CreateAppResponse.app:type_name -> v1.AppInfo
+	432, // 128: v1.ListAppsResponse.apps:type_name -> v1.AppInfo
+	432, // 129: v1.GetAppStatusResponse.app:type_name -> v1.AppInfo
+	446, // 130: v1.TrimPoolsResponse.results:type_name -> v1.TrimResultInfo
+	449, // 131: v1.ListPoolDisksResponse.disks:type_name -> v1.PoolDiskInfo
+	452, // 132: v1.ListNodeDisksResponse.disks:type_name -> v1.NodeDiskInfo
+	464, // 133: v1.ListStorageJobsResponse.jobs:type_name -> v1.StorageJobInfo
+	468, // 134: v1.GetClusterSummaryResponse.resources:type_name -> v1.ResourceCounts
+	469, // 135: v1.GetClusterSummaryResponse.nodes:type_name -> v1.NodeCounts
+	470, // 136: v1.GetClusterSummaryResponse.capacity:type_name -> v1.CapacityCounts
+	471, // 137: v1.GetClusterSummaryResponse.gateways:type_name -> v1.GatewayCounts
+	472, // 138: v1.GetClusterSummaryResponse.replication:type_name -> v1.ReplicationCounts
+	473, // 139: v1.GetClusterSummaryResponse.protection:type_name -> v1.ProtectionCounts
+	474, // 140: v1.GetClusterSummaryResponse.today:type_name -> v1.TodayCounts
+	475, // 141: v1.GetClusterSummaryResponse.attention:type_name -> v1.AttentionItem
+	476, // 142: v1.GetClusterSummaryResponse.events_by_hour:type_name -> v1.HourEvents
+	479, // 143: v1.GetClusterHistoryResponse.samples:type_name -> v1.ClusterSample
+	482, // 144: v1.GetClusterStatsResponse.cpu:type_name -> v1.StatSeries
+	482, // 145: v1.GetClusterStatsResponse.memory:type_name -> v1.StatSeries
+	482, // 146: v1.GetClusterStatsResponse.disk_write_latency:type_name -> v1.StatSeries
+	482, // 147: v1.GetClusterStatsResponse.network:type_name -> v1.StatSeries
+	483, // 148: v1.GetClusterStatsResponse.slowest_disks:type_name -> v1.NodeStat
+	483, // 149: v1.StatSeries.busiest:type_name -> v1.NodeStat
 	205, // 150: v1.ResourceInfo.NodeStatesEntry.value:type_name -> v1.NodeResourceState
 	205, // 151: v1.ResourceStatus.NodeStatesEntry.value:type_name -> v1.NodeResourceState
 	0,   // 152: v1.HaifyController.CreatePool:input_type -> v1.CreatePoolRequest
 	2,   // 153: v1.HaifyController.DeletePool:input_type -> v1.DeletePoolRequest
 	4,   // 154: v1.HaifyController.GetPool:input_type -> v1.GetPoolRequest
 	6,   // 155: v1.HaifyController.ListPools:input_type -> v1.ListPoolsRequest
-	437, // 156: v1.HaifyController.TrimPools:input_type -> v1.TrimPoolsRequest
-	440, // 157: v1.HaifyController.ListPoolDisks:input_type -> v1.ListPoolDisksRequest
-	443, // 158: v1.HaifyController.ListNodeDisks:input_type -> v1.ListNodeDisksRequest
-	446, // 159: v1.HaifyController.ShipResource:input_type -> v1.ShipResourceRequest
-	447, // 160: v1.HaifyController.PrepareShipReceive:input_type -> v1.PrepareShipReceiveRequest
-	449, // 161: v1.HaifyController.FinishShipReceive:input_type -> v1.FinishShipReceiveRequest
-	451, // 162: v1.HaifyController.RemovePoolDisk:input_type -> v1.RemovePoolDiskRequest
-	452, // 163: v1.HaifyController.ReplacePoolDisk:input_type -> v1.ReplacePoolDiskRequest
-	453, // 164: v1.HaifyController.MoveVolume:input_type -> v1.MoveVolumeRequest
-	455, // 165: v1.HaifyController.ListStorageJobs:input_type -> v1.ListStorageJobsRequest
+	445, // 156: v1.HaifyController.TrimPools:input_type -> v1.TrimPoolsRequest
+	448, // 157: v1.HaifyController.ListPoolDisks:input_type -> v1.ListPoolDisksRequest
+	451, // 158: v1.HaifyController.ListNodeDisks:input_type -> v1.ListNodeDisksRequest
+	454, // 159: v1.HaifyController.ShipResource:input_type -> v1.ShipResourceRequest
+	455, // 160: v1.HaifyController.PrepareShipReceive:input_type -> v1.PrepareShipReceiveRequest
+	457, // 161: v1.HaifyController.FinishShipReceive:input_type -> v1.FinishShipReceiveRequest
+	459, // 162: v1.HaifyController.RemovePoolDisk:input_type -> v1.RemovePoolDiskRequest
+	460, // 163: v1.HaifyController.ReplacePoolDisk:input_type -> v1.ReplacePoolDiskRequest
+	461, // 164: v1.HaifyController.MoveVolume:input_type -> v1.MoveVolumeRequest
+	463, // 165: v1.HaifyController.ListStorageJobs:input_type -> v1.ListStorageJobsRequest
 	8,   // 166: v1.HaifyController.AddDiskToPool:input_type -> v1.AddDiskToPoolRequest
 	43,  // 167: v1.HaifyController.RegisterNode:input_type -> v1.RegisterNodeRequest
 	44,  // 168: v1.HaifyController.GetNodeAgentState:input_type -> v1.GetNodeAgentStateRequest
 	50,  // 169: v1.HaifyController.UnregisterNode:input_type -> v1.UnregisterNodeRequest
 	48,  // 170: v1.HaifyController.SetNodeLabels:input_type -> v1.SetNodeLabelsRequest
-	364, // 171: v1.HaifyController.SetNodeAddress:input_type -> v1.SetNodeAddressRequest
-	366, // 172: v1.HaifyController.SetNodeReplicationPaths:input_type -> v1.SetNodeReplicationPathsRequest
+	372, // 171: v1.HaifyController.SetNodeAddress:input_type -> v1.SetNodeAddressRequest
+	374, // 172: v1.HaifyController.SetNodeReplicationPaths:input_type -> v1.SetNodeReplicationPathsRequest
 	52,  // 173: v1.HaifyController.GetNode:input_type -> v1.GetNodeRequest
 	54,  // 174: v1.HaifyController.ListNodes:input_type -> v1.ListNodesRequest
 	57,  // 175: v1.HaifyController.HealthCheck:input_type -> v1.HealthCheckRequest
@@ -35007,10 +35549,10 @@ var file_api_proto_v1_haify_proto_depIdxs = []int32{
 	74,  // 182: v1.HaifyController.GetResourceProfile:input_type -> v1.GetResourceProfileRequest
 	76,  // 183: v1.HaifyController.ListResourceProfiles:input_type -> v1.ListResourceProfilesRequest
 	78,  // 184: v1.HaifyController.DeleteResourceProfile:input_type -> v1.DeleteResourceProfileRequest
-	369, // 185: v1.HaifyController.SetResourceProfileOptions:input_type -> v1.SetResourceProfileOptionsRequest
-	371, // 186: v1.HaifyController.AdjustResourceProfile:input_type -> v1.AdjustResourceProfileRequest
-	373, // 187: v1.HaifyController.GetResourceProfileMaxSize:input_type -> v1.GetResourceProfileMaxSizeRequest
-	375, // 188: v1.HaifyController.SetResourceProfile:input_type -> v1.SetResourceProfileRequest
+	377, // 185: v1.HaifyController.SetResourceProfileOptions:input_type -> v1.SetResourceProfileOptionsRequest
+	379, // 186: v1.HaifyController.AdjustResourceProfile:input_type -> v1.AdjustResourceProfileRequest
+	381, // 187: v1.HaifyController.GetResourceProfileMaxSize:input_type -> v1.GetResourceProfileMaxSizeRequest
+	383, // 188: v1.HaifyController.SetResourceProfile:input_type -> v1.SetResourceProfileRequest
 	80,  // 189: v1.HaifyController.AddVolume:input_type -> v1.AddVolumeRequest
 	89,  // 190: v1.HaifyController.RemoveVolume:input_type -> v1.RemoveVolumeRequest
 	91,  // 191: v1.HaifyController.CreateResourceSnapshot:input_type -> v1.CreateResourceSnapshotRequest
@@ -35039,16 +35581,16 @@ var file_api_proto_v1_haify_proto_depIdxs = []int32{
 	165, // 214: v1.HaifyController.SyncVmDefinition:input_type -> v1.SyncVmDefinitionRequest
 	100, // 215: v1.HaifyController.SetHaPreferredNodes:input_type -> v1.SetHaPreferredNodesRequest
 	168, // 216: v1.HaifyController.SetTiebreaker:input_type -> v1.SetTiebreakerRequest
-	390, // 217: v1.HaifyController.SetupReplicationTLS:input_type -> v1.SetupReplicationTLSRequest
-	391, // 218: v1.HaifyController.GetReplicationTLSStatus:input_type -> v1.GetReplicationTLSStatusRequest
-	394, // 219: v1.HaifyController.SetResourceTLS:input_type -> v1.SetResourceTLSRequest
+	398, // 217: v1.HaifyController.SetupReplicationTLS:input_type -> v1.SetupReplicationTLSRequest
+	399, // 218: v1.HaifyController.GetReplicationTLSStatus:input_type -> v1.GetReplicationTLSStatusRequest
+	402, // 219: v1.HaifyController.SetResourceTLS:input_type -> v1.SetResourceTLSRequest
 	170, // 220: v1.HaifyController.AddDR:input_type -> v1.AddDRRequest
 	172, // 221: v1.HaifyController.AddReplica:input_type -> v1.AddReplicaRequest
 	173, // 222: v1.HaifyController.RemoveReplica:input_type -> v1.RemoveReplicaRequest
-	340, // 223: v1.HaifyController.DeleteHa:input_type -> v1.DeleteHaRequest
-	342, // 224: v1.HaifyController.GetHa:input_type -> v1.GetHaRequest
-	344, // 225: v1.HaifyController.ListHa:input_type -> v1.ListHaRequest
-	351, // 226: v1.HaifyController.GetHaStatus:input_type -> v1.GetHaStatusRequest
+	348, // 223: v1.HaifyController.DeleteHa:input_type -> v1.DeleteHaRequest
+	350, // 224: v1.HaifyController.GetHa:input_type -> v1.GetHaRequest
+	352, // 225: v1.HaifyController.ListHa:input_type -> v1.ListHaRequest
+	359, // 226: v1.HaifyController.GetHaStatus:input_type -> v1.GetHaStatusRequest
 	150, // 227: v1.HaifyController.ListResourceAgents:input_type -> v1.ListResourceAgentsRequest
 	153, // 228: v1.HaifyController.GetResourceAgentMetadata:input_type -> v1.GetResourceAgentMetadataRequest
 	155, // 229: v1.HaifyController.GetHaToml:input_type -> v1.GetHaTomlRequest
@@ -35097,283 +35639,291 @@ var file_api_proto_v1_haify_proto_depIdxs = []int32{
 	304, // 272: v1.HaifyController.SetSMBUser:input_type -> v1.SetSMBUserRequest
 	306, // 273: v1.HaifyController.RemoveSMBUser:input_type -> v1.RemoveSMBUserRequest
 	308, // 274: v1.HaifyController.ListSMBUsers:input_type -> v1.ListSMBUsersRequest
-	311, // 275: v1.HaifyController.AddISCSILUN:input_type -> v1.AddISCSILUNRequest
-	313, // 276: v1.HaifyController.RemoveISCSILUN:input_type -> v1.RemoveISCSILUNRequest
-	315, // 277: v1.HaifyController.ListISCSILUNs:input_type -> v1.ListISCSILUNsRequest
-	317, // 278: v1.HaifyController.AddISCSIInitiator:input_type -> v1.AddISCSIInitiatorRequest
-	319, // 279: v1.HaifyController.RemoveISCSIInitiator:input_type -> v1.RemoveISCSIInitiatorRequest
-	321, // 280: v1.HaifyController.ListISCSIInitiators:input_type -> v1.ListISCSIInitiatorsRequest
-	323, // 281: v1.HaifyController.SetISCSIChap:input_type -> v1.SetISCSIChapRequest
-	325, // 282: v1.HaifyController.GetISCSIChap:input_type -> v1.GetISCSIChapRequest
-	328, // 283: v1.HaifyController.AddNVMeNamespace:input_type -> v1.AddNVMeNamespaceRequest
-	330, // 284: v1.HaifyController.RemoveNVMeNamespace:input_type -> v1.RemoveNVMeNamespaceRequest
-	332, // 285: v1.HaifyController.ListNVMeNamespaces:input_type -> v1.ListNVMeNamespacesRequest
-	334, // 286: v1.HaifyController.AddNVMeHost:input_type -> v1.AddNVMeHostRequest
-	336, // 287: v1.HaifyController.RemoveNVMeHost:input_type -> v1.RemoveNVMeHostRequest
-	338, // 288: v1.HaifyController.ListNVMeHosts:input_type -> v1.ListNVMeHostsRequest
-	11,  // 289: v1.HaifyController.CreateZFSPool:input_type -> v1.CreateZFSPoolRequest
-	13,  // 290: v1.HaifyController.DeleteZFSPool:input_type -> v1.DeleteZFSPoolRequest
-	15,  // 291: v1.HaifyController.ListZFSpools:input_type -> v1.ListZFSPoolsRequest
-	17,  // 292: v1.HaifyController.CreateZFSDataset:input_type -> v1.CreateZFSDatasetRequest
-	19,  // 293: v1.HaifyController.CreateZFSVolume:input_type -> v1.CreateZFSVolumeRequest
-	21,  // 294: v1.HaifyController.ResizeZFSVolume:input_type -> v1.ResizeZFSVolumeRequest
-	23,  // 295: v1.HaifyController.DeleteZFSDataset:input_type -> v1.DeleteZFSDatasetRequest
-	25,  // 296: v1.HaifyController.CreateZFSSnapshot:input_type -> v1.CreateZFSSnapshotRequest
-	27,  // 297: v1.HaifyController.DeleteZFSSnapshot:input_type -> v1.DeleteZFSSnapshotRequest
-	29,  // 298: v1.HaifyController.ListZFSSnapshots:input_type -> v1.ListZFSSnapshotsRequest
-	31,  // 299: v1.HaifyController.RestoreZFSSnapshot:input_type -> v1.RestoreZFSSnapshotRequest
-	33,  // 300: v1.HaifyController.CloneZFSSnapshot:input_type -> v1.CloneZFSSnapshotRequest
-	35,  // 301: v1.HaifyController.CreateLvmSnapshot:input_type -> v1.CreateLvmSnapshotRequest
-	37,  // 302: v1.HaifyController.DeleteLvmSnapshot:input_type -> v1.DeleteLvmSnapshotRequest
-	39,  // 303: v1.HaifyController.ListLvmSnapshots:input_type -> v1.ListLvmSnapshotsRequest
-	41,  // 304: v1.HaifyController.RestoreLvmSnapshot:input_type -> v1.RestoreLvmSnapshotRequest
-	102, // 305: v1.HaifyController.SetNFSExportQuota:input_type -> v1.SetNFSExportQuotaRequest
-	104, // 306: v1.HaifyController.MoveReplica:input_type -> v1.MoveReplicaRequest
-	107, // 307: v1.HaifyController.PlanRebalance:input_type -> v1.PlanRebalanceRequest
-	109, // 308: v1.HaifyController.GetSelfHealStatus:input_type -> v1.GetSelfHealStatusRequest
-	118, // 309: v1.HaifyController.MarkNodeLost:input_type -> v1.MarkNodeLostRequest
-	120, // 310: v1.HaifyController.RestoreNode:input_type -> v1.RestoreNodeRequest
-	353, // 311: v1.HaifyController.DrainNode:input_type -> v1.DrainNodeRequest
-	362, // 312: v1.HaifyController.UndrainNode:input_type -> v1.UndrainNodeRequest
-	354, // 313: v1.HaifyController.ConvertPoolToThin:input_type -> v1.ConvertPoolToThinRequest
-	356, // 314: v1.HaifyController.AddPoolCache:input_type -> v1.AddPoolCacheRequest
-	358, // 315: v1.HaifyController.RemovePoolCache:input_type -> v1.RemovePoolCacheRequest
-	184, // 316: v1.HaifyController.ListAuditEvents:input_type -> v1.ListAuditEventsRequest
-	187, // 317: v1.HaifyController.ListControllerLogs:input_type -> v1.ListControllerLogsRequest
-	189, // 318: v1.HaifyController.CollectNodeDiagnostics:input_type -> v1.CollectNodeDiagnosticsRequest
-	194, // 319: v1.HaifyController.ListEvents:input_type -> v1.ListEventsRequest
-	458, // 320: v1.HaifyController.GetClusterSummary:input_type -> v1.GetClusterSummaryRequest
-	469, // 321: v1.HaifyController.GetClusterHistory:input_type -> v1.GetClusterHistoryRequest
-	472, // 322: v1.HaifyController.GetClusterStats:input_type -> v1.GetClusterStatsRequest
-	242, // 323: v1.HaifyController.ListNotifyChannels:input_type -> v1.ListNotifyChannelsRequest
-	244, // 324: v1.HaifyController.SaveNotifyChannel:input_type -> v1.SaveNotifyChannelRequest
-	246, // 325: v1.HaifyController.DeleteNotifyChannel:input_type -> v1.DeleteNotifyChannelRequest
-	248, // 326: v1.HaifyController.TestNotifyChannel:input_type -> v1.TestNotifyChannelRequest
-	418, // 327: v1.HaifyController.RunInspection:input_type -> v1.RunInspectionRequest
-	420, // 328: v1.HaifyController.ListInspections:input_type -> v1.ListInspectionsRequest
-	422, // 329: v1.HaifyController.GetInspection:input_type -> v1.GetInspectionRequest
-	196, // 330: v1.HaifyController.RepairWanProxy:input_type -> v1.RepairWanProxyRequest
-	385, // 331: v1.HaifyController.DRFailback:input_type -> v1.DRFailbackRequest
-	377, // 332: v1.HaifyController.SetWanEndpoint:input_type -> v1.SetWanEndpointRequest
-	379, // 333: v1.HaifyController.SetWanTuning:input_type -> v1.SetWanTuningRequest
-	381, // 334: v1.HaifyController.GetWanSizing:input_type -> v1.GetWanSizingRequest
-	386, // 335: v1.HaifyController.VerifyResource:input_type -> v1.VerifyResourceRequest
-	198, // 336: v1.HaifyController.WatchEvents:input_type -> v1.WatchEventsRequest
-	396, // 337: v1.HaifyController.GetRbacWhoami:input_type -> v1.GetRbacWhoamiRequest
-	398, // 338: v1.HaifyController.ListRbacPolicies:input_type -> v1.ListRbacPoliciesRequest
-	402, // 339: v1.HaifyController.CreateRbacUser:input_type -> v1.CreateRbacUserRequest
-	404, // 340: v1.HaifyController.DeleteRbacUser:input_type -> v1.DeleteRbacUserRequest
-	406, // 341: v1.HaifyController.SetRbacUserRole:input_type -> v1.SetRbacUserRoleRequest
-	409, // 342: v1.HaifyController.ListApprovals:input_type -> v1.ListApprovalsRequest
-	411, // 343: v1.HaifyController.ApproveRequest:input_type -> v1.ApproveRequestRequest
-	413, // 344: v1.HaifyController.RejectRequest:input_type -> v1.RejectRequestRequest
-	425, // 345: v1.HaifyController.CreateApp:input_type -> v1.CreateAppRequest
-	427, // 346: v1.HaifyController.ListApps:input_type -> v1.ListAppsRequest
-	429, // 347: v1.HaifyController.GetAppStatus:input_type -> v1.GetAppStatusRequest
-	431, // 348: v1.HaifyController.DeleteApp:input_type -> v1.DeleteAppRequest
-	433, // 349: v1.HaifyController.FailoverApp:input_type -> v1.FailoverAppRequest
-	435, // 350: v1.HaifyController.SnapshotApp:input_type -> v1.SnapshotAppRequest
-	1,   // 351: v1.HaifyController.CreatePool:output_type -> v1.CreatePoolResponse
-	3,   // 352: v1.HaifyController.DeletePool:output_type -> v1.DeletePoolResponse
-	5,   // 353: v1.HaifyController.GetPool:output_type -> v1.GetPoolResponse
-	7,   // 354: v1.HaifyController.ListPools:output_type -> v1.ListPoolsResponse
-	439, // 355: v1.HaifyController.TrimPools:output_type -> v1.TrimPoolsResponse
-	442, // 356: v1.HaifyController.ListPoolDisks:output_type -> v1.ListPoolDisksResponse
-	445, // 357: v1.HaifyController.ListNodeDisks:output_type -> v1.ListNodeDisksResponse
-	454, // 358: v1.HaifyController.ShipResource:output_type -> v1.StorageJobResponse
-	448, // 359: v1.HaifyController.PrepareShipReceive:output_type -> v1.PrepareShipReceiveResponse
-	450, // 360: v1.HaifyController.FinishShipReceive:output_type -> v1.FinishShipReceiveResponse
-	454, // 361: v1.HaifyController.RemovePoolDisk:output_type -> v1.StorageJobResponse
-	454, // 362: v1.HaifyController.ReplacePoolDisk:output_type -> v1.StorageJobResponse
-	454, // 363: v1.HaifyController.MoveVolume:output_type -> v1.StorageJobResponse
-	457, // 364: v1.HaifyController.ListStorageJobs:output_type -> v1.ListStorageJobsResponse
-	9,   // 365: v1.HaifyController.AddDiskToPool:output_type -> v1.AddDiskToPoolResponse
-	47,  // 366: v1.HaifyController.RegisterNode:output_type -> v1.RegisterNodeResponse
-	46,  // 367: v1.HaifyController.GetNodeAgentState:output_type -> v1.GetNodeAgentStateResponse
-	51,  // 368: v1.HaifyController.UnregisterNode:output_type -> v1.UnregisterNodeResponse
-	49,  // 369: v1.HaifyController.SetNodeLabels:output_type -> v1.SetNodeLabelsResponse
-	367, // 370: v1.HaifyController.SetNodeAddress:output_type -> v1.SetNodeAddressResponse
-	367, // 371: v1.HaifyController.SetNodeReplicationPaths:output_type -> v1.SetNodeAddressResponse
-	53,  // 372: v1.HaifyController.GetNode:output_type -> v1.GetNodeResponse
-	55,  // 373: v1.HaifyController.ListNodes:output_type -> v1.ListNodesResponse
-	58,  // 374: v1.HaifyController.HealthCheck:output_type -> v1.HealthCheckResponse
-	62,  // 375: v1.HaifyController.CreateResource:output_type -> v1.CreateResourceResponse
-	64,  // 376: v1.HaifyController.AdoptResource:output_type -> v1.AdoptResourceResponse
-	66,  // 377: v1.HaifyController.DeleteResource:output_type -> v1.DeleteResourceResponse
-	68,  // 378: v1.HaifyController.GetResource:output_type -> v1.GetResourceResponse
-	70,  // 379: v1.HaifyController.ListResources:output_type -> v1.ListResourcesResponse
-	73,  // 380: v1.HaifyController.CreateResourceProfile:output_type -> v1.CreateResourceProfileResponse
-	75,  // 381: v1.HaifyController.GetResourceProfile:output_type -> v1.GetResourceProfileResponse
-	77,  // 382: v1.HaifyController.ListResourceProfiles:output_type -> v1.ListResourceProfilesResponse
-	79,  // 383: v1.HaifyController.DeleteResourceProfile:output_type -> v1.DeleteResourceProfileResponse
-	370, // 384: v1.HaifyController.SetResourceProfileOptions:output_type -> v1.SetResourceProfileOptionsResponse
-	372, // 385: v1.HaifyController.AdjustResourceProfile:output_type -> v1.AdjustResourceProfileResponse
-	374, // 386: v1.HaifyController.GetResourceProfileMaxSize:output_type -> v1.GetResourceProfileMaxSizeResponse
-	376, // 387: v1.HaifyController.SetResourceProfile:output_type -> v1.SetResourceProfileResponse
-	81,  // 388: v1.HaifyController.AddVolume:output_type -> v1.AddVolumeResponse
-	90,  // 389: v1.HaifyController.RemoveVolume:output_type -> v1.RemoveVolumeResponse
-	92,  // 390: v1.HaifyController.CreateResourceSnapshot:output_type -> v1.CreateResourceSnapshotResponse
-	94,  // 391: v1.HaifyController.ListResourceSnapshots:output_type -> v1.ListResourceSnapshotsResponse
-	97,  // 392: v1.HaifyController.RollbackResourceSnapshot:output_type -> v1.RollbackResourceSnapshotResponse
-	99,  // 393: v1.HaifyController.DeleteResourceSnapshot:output_type -> v1.DeleteResourceSnapshotResponse
-	123, // 394: v1.HaifyController.RenameResource:output_type -> v1.RenameResourceResponse
-	125, // 395: v1.HaifyController.ResizeVolume:output_type -> v1.ResizeVolumeResponse
-	83,  // 396: v1.HaifyController.UpdateResourceOptions:output_type -> v1.UpdateResourceOptionsResponse
-	86,  // 397: v1.HaifyController.GetResourceOptions:output_type -> v1.GetResourceOptionsResponse
-	88,  // 398: v1.HaifyController.RepairResource:output_type -> v1.RepairResourceResponse
-	127, // 399: v1.HaifyController.ResourceStatus:output_type -> v1.ResourceStatusResponse
-	129, // 400: v1.HaifyController.SetPrimary:output_type -> v1.SetPrimaryResponse
-	131, // 401: v1.HaifyController.SetSecondary:output_type -> v1.SetSecondaryResponse
-	135, // 402: v1.HaifyController.SetDualPrimary:output_type -> v1.SetDualPrimaryResponse
-	137, // 403: v1.HaifyController.AttachDisklessClient:output_type -> v1.AttachDisklessClientResponse
-	139, // 404: v1.HaifyController.DetachDisklessClient:output_type -> v1.DetachDisklessClientResponse
-	133, // 405: v1.HaifyController.SetResourceLabels:output_type -> v1.SetResourceLabelsResponse
-	141, // 406: v1.HaifyController.CreateFilesystem:output_type -> v1.CreateFilesystemResponse
-	143, // 407: v1.HaifyController.MountResource:output_type -> v1.MountResourceResponse
-	145, // 408: v1.HaifyController.UnmountResource:output_type -> v1.UnmountResourceResponse
-	159, // 409: v1.HaifyController.MakeHa:output_type -> v1.MakeHaResponse
-	176, // 410: v1.HaifyController.EvictHa:output_type -> v1.EvictHaResponse
-	163, // 411: v1.HaifyController.GetHaMigration:output_type -> v1.GetHaMigrationResponse
-	167, // 412: v1.HaifyController.GetVmDefinition:output_type -> v1.VmDefinitionResponse
-	167, // 413: v1.HaifyController.SyncVmDefinition:output_type -> v1.VmDefinitionResponse
-	101, // 414: v1.HaifyController.SetHaPreferredNodes:output_type -> v1.SetHaPreferredNodesResponse
-	169, // 415: v1.HaifyController.SetTiebreaker:output_type -> v1.SetTiebreakerResponse
-	393, // 416: v1.HaifyController.SetupReplicationTLS:output_type -> v1.ReplicationTLSResponse
-	393, // 417: v1.HaifyController.GetReplicationTLSStatus:output_type -> v1.ReplicationTLSResponse
-	395, // 418: v1.HaifyController.SetResourceTLS:output_type -> v1.SetResourceTLSResponse
-	171, // 419: v1.HaifyController.AddDR:output_type -> v1.AddDRResponse
-	175, // 420: v1.HaifyController.AddReplica:output_type -> v1.AddReplicaResponse
-	174, // 421: v1.HaifyController.RemoveReplica:output_type -> v1.RemoveReplicaResponse
-	341, // 422: v1.HaifyController.DeleteHa:output_type -> v1.DeleteHaResponse
-	343, // 423: v1.HaifyController.GetHa:output_type -> v1.GetHaResponse
-	345, // 424: v1.HaifyController.ListHa:output_type -> v1.ListHaResponse
-	352, // 425: v1.HaifyController.GetHaStatus:output_type -> v1.GetHaStatusResponse
-	151, // 426: v1.HaifyController.ListResourceAgents:output_type -> v1.ListResourceAgentsResponse
-	154, // 427: v1.HaifyController.GetResourceAgentMetadata:output_type -> v1.GetResourceAgentMetadataResponse
-	156, // 428: v1.HaifyController.GetHaToml:output_type -> v1.GetHaTomlResponse
-	158, // 429: v1.HaifyController.SyncHaToml:output_type -> v1.SyncHaTomlResponse
-	178, // 430: v1.HaifyController.EnableSelfHa:output_type -> v1.EnableSelfHaResponse
-	180, // 431: v1.HaifyController.DisableSelfHa:output_type -> v1.DisableSelfHaResponse
-	182, // 432: v1.HaifyController.GetSelfHaStatus:output_type -> v1.GetSelfHaStatusResponse
-	208, // 433: v1.HaifyController.CreateSnapshot:output_type -> v1.CreateSnapshotResponse
-	210, // 434: v1.HaifyController.DeleteSnapshot:output_type -> v1.DeleteSnapshotResponse
-	212, // 435: v1.HaifyController.RestoreSnapshot:output_type -> v1.RestoreSnapshotResponse
-	220, // 436: v1.HaifyController.ListSnapshots:output_type -> v1.ListSnapshotsResponse
-	215, // 437: v1.HaifyController.CreateSnapshotGroup:output_type -> v1.CreateSnapshotGroupResponse
-	218, // 438: v1.HaifyController.PopulateVolume:output_type -> v1.PopulateVolumeResponse
-	229, // 439: v1.HaifyController.CreateSnapshotSchedule:output_type -> v1.CreateSnapshotScheduleResponse
-	231, // 440: v1.HaifyController.ListSnapshotSchedules:output_type -> v1.ListSnapshotSchedulesResponse
-	233, // 441: v1.HaifyController.DeleteSnapshotSchedule:output_type -> v1.DeleteSnapshotScheduleResponse
-	225, // 442: v1.HaifyController.FreezeSnapshotSchedule:output_type -> v1.FreezeSnapshotScheduleResponse
-	227, // 443: v1.HaifyController.UnfreezeSnapshotSchedule:output_type -> v1.UnfreezeSnapshotScheduleResponse
-	236, // 444: v1.HaifyController.AddBackupTarget:output_type -> v1.AddBackupTargetResponse
-	238, // 445: v1.HaifyController.ListBackupTargets:output_type -> v1.ListBackupTargetsResponse
-	240, // 446: v1.HaifyController.DeleteBackupTarget:output_type -> v1.DeleteBackupTargetResponse
-	253, // 447: v1.HaifyController.CreateBackup:output_type -> v1.CreateBackupResponse
-	255, // 448: v1.HaifyController.ListBackups:output_type -> v1.ListBackupsResponse
-	257, // 449: v1.HaifyController.RestoreBackup:output_type -> v1.RestoreBackupResponse
-	259, // 450: v1.HaifyController.DeleteBackup:output_type -> v1.DeleteBackupResponse
-	261, // 451: v1.HaifyController.ImportBackups:output_type -> v1.ImportBackupsResponse
-	264, // 452: v1.HaifyController.CreateBackupSchedule:output_type -> v1.CreateBackupScheduleResponse
-	266, // 453: v1.HaifyController.ListBackupSchedules:output_type -> v1.ListBackupSchedulesResponse
-	268, // 454: v1.HaifyController.DeleteBackupSchedule:output_type -> v1.DeleteBackupScheduleResponse
-	270, // 455: v1.HaifyController.RunBackupSchedule:output_type -> v1.RunBackupScheduleResponse
-	272, // 456: v1.HaifyController.CreateNFSGateway:output_type -> v1.CreateNFSGatewayResponse
-	274, // 457: v1.HaifyController.CreateISCSIGateway:output_type -> v1.CreateISCSIGatewayResponse
-	276, // 458: v1.HaifyController.CreateNVMeGateway:output_type -> v1.CreateNVMeGatewayResponse
-	278, // 459: v1.HaifyController.DeleteGateway:output_type -> v1.DeleteGatewayResponse
-	280, // 460: v1.HaifyController.GetGateway:output_type -> v1.GetGatewayResponse
-	282, // 461: v1.HaifyController.ListGateways:output_type -> v1.ListGatewaysResponse
-	284, // 462: v1.HaifyController.StartGateway:output_type -> v1.StartGatewayResponse
-	286, // 463: v1.HaifyController.StopGateway:output_type -> v1.StopGatewayResponse
-	290, // 464: v1.HaifyController.AddNFSExport:output_type -> v1.AddNFSExportResponse
-	292, // 465: v1.HaifyController.RemoveNFSExport:output_type -> v1.RemoveNFSExportResponse
-	294, // 466: v1.HaifyController.ListNFSExports:output_type -> v1.ListNFSExportsResponse
-	296, // 467: v1.HaifyController.CreateSMBGateway:output_type -> v1.CreateSMBGatewayResponse
-	299, // 468: v1.HaifyController.AddSMBShare:output_type -> v1.AddSMBShareResponse
-	301, // 469: v1.HaifyController.RemoveSMBShare:output_type -> v1.RemoveSMBShareResponse
-	303, // 470: v1.HaifyController.ListSMBShares:output_type -> v1.ListSMBSharesResponse
-	305, // 471: v1.HaifyController.SetSMBUser:output_type -> v1.SetSMBUserResponse
-	307, // 472: v1.HaifyController.RemoveSMBUser:output_type -> v1.RemoveSMBUserResponse
-	309, // 473: v1.HaifyController.ListSMBUsers:output_type -> v1.ListSMBUsersResponse
-	312, // 474: v1.HaifyController.AddISCSILUN:output_type -> v1.AddISCSILUNResponse
-	314, // 475: v1.HaifyController.RemoveISCSILUN:output_type -> v1.RemoveISCSILUNResponse
-	316, // 476: v1.HaifyController.ListISCSILUNs:output_type -> v1.ListISCSILUNsResponse
-	318, // 477: v1.HaifyController.AddISCSIInitiator:output_type -> v1.AddISCSIInitiatorResponse
-	320, // 478: v1.HaifyController.RemoveISCSIInitiator:output_type -> v1.RemoveISCSIInitiatorResponse
-	322, // 479: v1.HaifyController.ListISCSIInitiators:output_type -> v1.ListISCSIInitiatorsResponse
-	324, // 480: v1.HaifyController.SetISCSIChap:output_type -> v1.SetISCSIChapResponse
-	326, // 481: v1.HaifyController.GetISCSIChap:output_type -> v1.GetISCSIChapResponse
-	329, // 482: v1.HaifyController.AddNVMeNamespace:output_type -> v1.AddNVMeNamespaceResponse
-	331, // 483: v1.HaifyController.RemoveNVMeNamespace:output_type -> v1.RemoveNVMeNamespaceResponse
-	333, // 484: v1.HaifyController.ListNVMeNamespaces:output_type -> v1.ListNVMeNamespacesResponse
-	335, // 485: v1.HaifyController.AddNVMeHost:output_type -> v1.AddNVMeHostResponse
-	337, // 486: v1.HaifyController.RemoveNVMeHost:output_type -> v1.RemoveNVMeHostResponse
-	339, // 487: v1.HaifyController.ListNVMeHosts:output_type -> v1.ListNVMeHostsResponse
-	12,  // 488: v1.HaifyController.CreateZFSPool:output_type -> v1.CreateZFSPoolResponse
-	14,  // 489: v1.HaifyController.DeleteZFSPool:output_type -> v1.DeleteZFSPoolResponse
-	16,  // 490: v1.HaifyController.ListZFSpools:output_type -> v1.ListZFSPoolsResponse
-	18,  // 491: v1.HaifyController.CreateZFSDataset:output_type -> v1.CreateZFSDatasetResponse
-	20,  // 492: v1.HaifyController.CreateZFSVolume:output_type -> v1.CreateZFSVolumeResponse
-	22,  // 493: v1.HaifyController.ResizeZFSVolume:output_type -> v1.ResizeZFSVolumeResponse
-	24,  // 494: v1.HaifyController.DeleteZFSDataset:output_type -> v1.DeleteZFSDatasetResponse
-	26,  // 495: v1.HaifyController.CreateZFSSnapshot:output_type -> v1.CreateZFSSnapshotResponse
-	28,  // 496: v1.HaifyController.DeleteZFSSnapshot:output_type -> v1.DeleteZFSSnapshotResponse
-	30,  // 497: v1.HaifyController.ListZFSSnapshots:output_type -> v1.ListZFSSnapshotsResponse
-	32,  // 498: v1.HaifyController.RestoreZFSSnapshot:output_type -> v1.RestoreZFSSnapshotResponse
-	34,  // 499: v1.HaifyController.CloneZFSSnapshot:output_type -> v1.CloneZFSSnapshotResponse
-	36,  // 500: v1.HaifyController.CreateLvmSnapshot:output_type -> v1.CreateLvmSnapshotResponse
-	38,  // 501: v1.HaifyController.DeleteLvmSnapshot:output_type -> v1.DeleteLvmSnapshotResponse
-	40,  // 502: v1.HaifyController.ListLvmSnapshots:output_type -> v1.ListLvmSnapshotsResponse
-	42,  // 503: v1.HaifyController.RestoreLvmSnapshot:output_type -> v1.RestoreLvmSnapshotResponse
-	103, // 504: v1.HaifyController.SetNFSExportQuota:output_type -> v1.SetNFSExportQuotaResponse
-	105, // 505: v1.HaifyController.MoveReplica:output_type -> v1.MoveReplicaResponse
-	108, // 506: v1.HaifyController.PlanRebalance:output_type -> v1.PlanRebalanceResponse
-	110, // 507: v1.HaifyController.GetSelfHealStatus:output_type -> v1.GetSelfHealStatusResponse
-	119, // 508: v1.HaifyController.MarkNodeLost:output_type -> v1.MarkNodeLostResponse
-	121, // 509: v1.HaifyController.RestoreNode:output_type -> v1.RestoreNodeResponse
-	360, // 510: v1.HaifyController.DrainNode:output_type -> v1.DrainNodeResponse
-	363, // 511: v1.HaifyController.UndrainNode:output_type -> v1.UndrainNodeResponse
-	355, // 512: v1.HaifyController.ConvertPoolToThin:output_type -> v1.ConvertPoolToThinResponse
-	357, // 513: v1.HaifyController.AddPoolCache:output_type -> v1.AddPoolCacheResponse
-	359, // 514: v1.HaifyController.RemovePoolCache:output_type -> v1.RemovePoolCacheResponse
-	185, // 515: v1.HaifyController.ListAuditEvents:output_type -> v1.ListAuditEventsResponse
-	188, // 516: v1.HaifyController.ListControllerLogs:output_type -> v1.ListControllerLogsResponse
-	192, // 517: v1.HaifyController.CollectNodeDiagnostics:output_type -> v1.CollectNodeDiagnosticsResponse
-	195, // 518: v1.HaifyController.ListEvents:output_type -> v1.ListEventsResponse
-	459, // 519: v1.HaifyController.GetClusterSummary:output_type -> v1.GetClusterSummaryResponse
-	470, // 520: v1.HaifyController.GetClusterHistory:output_type -> v1.GetClusterHistoryResponse
-	473, // 521: v1.HaifyController.GetClusterStats:output_type -> v1.GetClusterStatsResponse
-	243, // 522: v1.HaifyController.ListNotifyChannels:output_type -> v1.ListNotifyChannelsResponse
-	245, // 523: v1.HaifyController.SaveNotifyChannel:output_type -> v1.SaveNotifyChannelResponse
-	247, // 524: v1.HaifyController.DeleteNotifyChannel:output_type -> v1.DeleteNotifyChannelResponse
-	249, // 525: v1.HaifyController.TestNotifyChannel:output_type -> v1.TestNotifyChannelResponse
-	419, // 526: v1.HaifyController.RunInspection:output_type -> v1.RunInspectionResponse
-	421, // 527: v1.HaifyController.ListInspections:output_type -> v1.ListInspectionsResponse
-	423, // 528: v1.HaifyController.GetInspection:output_type -> v1.GetInspectionResponse
-	197, // 529: v1.HaifyController.RepairWanProxy:output_type -> v1.RepairWanProxyResponse
-	389, // 530: v1.HaifyController.DRFailback:output_type -> v1.DRFailbackResponse
-	378, // 531: v1.HaifyController.SetWanEndpoint:output_type -> v1.SetWanEndpointResponse
-	380, // 532: v1.HaifyController.SetWanTuning:output_type -> v1.SetWanTuningResponse
-	384, // 533: v1.HaifyController.GetWanSizing:output_type -> v1.GetWanSizingResponse
-	388, // 534: v1.HaifyController.VerifyResource:output_type -> v1.VerifyResourceResponse
-	193, // 535: v1.HaifyController.WatchEvents:output_type -> v1.Event
-	397, // 536: v1.HaifyController.GetRbacWhoami:output_type -> v1.GetRbacWhoamiResponse
-	401, // 537: v1.HaifyController.ListRbacPolicies:output_type -> v1.ListRbacPoliciesResponse
-	403, // 538: v1.HaifyController.CreateRbacUser:output_type -> v1.CreateRbacUserResponse
-	405, // 539: v1.HaifyController.DeleteRbacUser:output_type -> v1.DeleteRbacUserResponse
-	407, // 540: v1.HaifyController.SetRbacUserRole:output_type -> v1.SetRbacUserRoleResponse
-	410, // 541: v1.HaifyController.ListApprovals:output_type -> v1.ListApprovalsResponse
-	412, // 542: v1.HaifyController.ApproveRequest:output_type -> v1.ApproveRequestResponse
-	414, // 543: v1.HaifyController.RejectRequest:output_type -> v1.RejectRequestResponse
-	426, // 544: v1.HaifyController.CreateApp:output_type -> v1.CreateAppResponse
-	428, // 545: v1.HaifyController.ListApps:output_type -> v1.ListAppsResponse
-	430, // 546: v1.HaifyController.GetAppStatus:output_type -> v1.GetAppStatusResponse
-	432, // 547: v1.HaifyController.DeleteApp:output_type -> v1.DeleteAppResponse
-	434, // 548: v1.HaifyController.FailoverApp:output_type -> v1.FailoverAppResponse
-	436, // 549: v1.HaifyController.SnapshotApp:output_type -> v1.SnapshotAppResponse
-	351, // [351:550] is the sub-list for method output_type
-	152, // [152:351] is the sub-list for method input_type
+	310, // 275: v1.HaifyController.CreateSyncGateway:input_type -> v1.CreateSyncGatewayRequest
+	312, // 276: v1.HaifyController.AddSyncClient:input_type -> v1.AddSyncClientRequest
+	314, // 277: v1.HaifyController.RemoveSyncClient:input_type -> v1.RemoveSyncClientRequest
+	316, // 278: v1.HaifyController.ListSyncClients:input_type -> v1.ListSyncClientsRequest
+	319, // 279: v1.HaifyController.AddISCSILUN:input_type -> v1.AddISCSILUNRequest
+	321, // 280: v1.HaifyController.RemoveISCSILUN:input_type -> v1.RemoveISCSILUNRequest
+	323, // 281: v1.HaifyController.ListISCSILUNs:input_type -> v1.ListISCSILUNsRequest
+	325, // 282: v1.HaifyController.AddISCSIInitiator:input_type -> v1.AddISCSIInitiatorRequest
+	327, // 283: v1.HaifyController.RemoveISCSIInitiator:input_type -> v1.RemoveISCSIInitiatorRequest
+	329, // 284: v1.HaifyController.ListISCSIInitiators:input_type -> v1.ListISCSIInitiatorsRequest
+	331, // 285: v1.HaifyController.SetISCSIChap:input_type -> v1.SetISCSIChapRequest
+	333, // 286: v1.HaifyController.GetISCSIChap:input_type -> v1.GetISCSIChapRequest
+	336, // 287: v1.HaifyController.AddNVMeNamespace:input_type -> v1.AddNVMeNamespaceRequest
+	338, // 288: v1.HaifyController.RemoveNVMeNamespace:input_type -> v1.RemoveNVMeNamespaceRequest
+	340, // 289: v1.HaifyController.ListNVMeNamespaces:input_type -> v1.ListNVMeNamespacesRequest
+	342, // 290: v1.HaifyController.AddNVMeHost:input_type -> v1.AddNVMeHostRequest
+	344, // 291: v1.HaifyController.RemoveNVMeHost:input_type -> v1.RemoveNVMeHostRequest
+	346, // 292: v1.HaifyController.ListNVMeHosts:input_type -> v1.ListNVMeHostsRequest
+	11,  // 293: v1.HaifyController.CreateZFSPool:input_type -> v1.CreateZFSPoolRequest
+	13,  // 294: v1.HaifyController.DeleteZFSPool:input_type -> v1.DeleteZFSPoolRequest
+	15,  // 295: v1.HaifyController.ListZFSpools:input_type -> v1.ListZFSPoolsRequest
+	17,  // 296: v1.HaifyController.CreateZFSDataset:input_type -> v1.CreateZFSDatasetRequest
+	19,  // 297: v1.HaifyController.CreateZFSVolume:input_type -> v1.CreateZFSVolumeRequest
+	21,  // 298: v1.HaifyController.ResizeZFSVolume:input_type -> v1.ResizeZFSVolumeRequest
+	23,  // 299: v1.HaifyController.DeleteZFSDataset:input_type -> v1.DeleteZFSDatasetRequest
+	25,  // 300: v1.HaifyController.CreateZFSSnapshot:input_type -> v1.CreateZFSSnapshotRequest
+	27,  // 301: v1.HaifyController.DeleteZFSSnapshot:input_type -> v1.DeleteZFSSnapshotRequest
+	29,  // 302: v1.HaifyController.ListZFSSnapshots:input_type -> v1.ListZFSSnapshotsRequest
+	31,  // 303: v1.HaifyController.RestoreZFSSnapshot:input_type -> v1.RestoreZFSSnapshotRequest
+	33,  // 304: v1.HaifyController.CloneZFSSnapshot:input_type -> v1.CloneZFSSnapshotRequest
+	35,  // 305: v1.HaifyController.CreateLvmSnapshot:input_type -> v1.CreateLvmSnapshotRequest
+	37,  // 306: v1.HaifyController.DeleteLvmSnapshot:input_type -> v1.DeleteLvmSnapshotRequest
+	39,  // 307: v1.HaifyController.ListLvmSnapshots:input_type -> v1.ListLvmSnapshotsRequest
+	41,  // 308: v1.HaifyController.RestoreLvmSnapshot:input_type -> v1.RestoreLvmSnapshotRequest
+	102, // 309: v1.HaifyController.SetNFSExportQuota:input_type -> v1.SetNFSExportQuotaRequest
+	104, // 310: v1.HaifyController.MoveReplica:input_type -> v1.MoveReplicaRequest
+	107, // 311: v1.HaifyController.PlanRebalance:input_type -> v1.PlanRebalanceRequest
+	109, // 312: v1.HaifyController.GetSelfHealStatus:input_type -> v1.GetSelfHealStatusRequest
+	118, // 313: v1.HaifyController.MarkNodeLost:input_type -> v1.MarkNodeLostRequest
+	120, // 314: v1.HaifyController.RestoreNode:input_type -> v1.RestoreNodeRequest
+	361, // 315: v1.HaifyController.DrainNode:input_type -> v1.DrainNodeRequest
+	370, // 316: v1.HaifyController.UndrainNode:input_type -> v1.UndrainNodeRequest
+	362, // 317: v1.HaifyController.ConvertPoolToThin:input_type -> v1.ConvertPoolToThinRequest
+	364, // 318: v1.HaifyController.AddPoolCache:input_type -> v1.AddPoolCacheRequest
+	366, // 319: v1.HaifyController.RemovePoolCache:input_type -> v1.RemovePoolCacheRequest
+	184, // 320: v1.HaifyController.ListAuditEvents:input_type -> v1.ListAuditEventsRequest
+	187, // 321: v1.HaifyController.ListControllerLogs:input_type -> v1.ListControllerLogsRequest
+	189, // 322: v1.HaifyController.CollectNodeDiagnostics:input_type -> v1.CollectNodeDiagnosticsRequest
+	194, // 323: v1.HaifyController.ListEvents:input_type -> v1.ListEventsRequest
+	466, // 324: v1.HaifyController.GetClusterSummary:input_type -> v1.GetClusterSummaryRequest
+	477, // 325: v1.HaifyController.GetClusterHistory:input_type -> v1.GetClusterHistoryRequest
+	480, // 326: v1.HaifyController.GetClusterStats:input_type -> v1.GetClusterStatsRequest
+	242, // 327: v1.HaifyController.ListNotifyChannels:input_type -> v1.ListNotifyChannelsRequest
+	244, // 328: v1.HaifyController.SaveNotifyChannel:input_type -> v1.SaveNotifyChannelRequest
+	246, // 329: v1.HaifyController.DeleteNotifyChannel:input_type -> v1.DeleteNotifyChannelRequest
+	248, // 330: v1.HaifyController.TestNotifyChannel:input_type -> v1.TestNotifyChannelRequest
+	426, // 331: v1.HaifyController.RunInspection:input_type -> v1.RunInspectionRequest
+	428, // 332: v1.HaifyController.ListInspections:input_type -> v1.ListInspectionsRequest
+	430, // 333: v1.HaifyController.GetInspection:input_type -> v1.GetInspectionRequest
+	196, // 334: v1.HaifyController.RepairWanProxy:input_type -> v1.RepairWanProxyRequest
+	393, // 335: v1.HaifyController.DRFailback:input_type -> v1.DRFailbackRequest
+	385, // 336: v1.HaifyController.SetWanEndpoint:input_type -> v1.SetWanEndpointRequest
+	387, // 337: v1.HaifyController.SetWanTuning:input_type -> v1.SetWanTuningRequest
+	389, // 338: v1.HaifyController.GetWanSizing:input_type -> v1.GetWanSizingRequest
+	394, // 339: v1.HaifyController.VerifyResource:input_type -> v1.VerifyResourceRequest
+	198, // 340: v1.HaifyController.WatchEvents:input_type -> v1.WatchEventsRequest
+	404, // 341: v1.HaifyController.GetRbacWhoami:input_type -> v1.GetRbacWhoamiRequest
+	406, // 342: v1.HaifyController.ListRbacPolicies:input_type -> v1.ListRbacPoliciesRequest
+	410, // 343: v1.HaifyController.CreateRbacUser:input_type -> v1.CreateRbacUserRequest
+	412, // 344: v1.HaifyController.DeleteRbacUser:input_type -> v1.DeleteRbacUserRequest
+	414, // 345: v1.HaifyController.SetRbacUserRole:input_type -> v1.SetRbacUserRoleRequest
+	417, // 346: v1.HaifyController.ListApprovals:input_type -> v1.ListApprovalsRequest
+	419, // 347: v1.HaifyController.ApproveRequest:input_type -> v1.ApproveRequestRequest
+	421, // 348: v1.HaifyController.RejectRequest:input_type -> v1.RejectRequestRequest
+	433, // 349: v1.HaifyController.CreateApp:input_type -> v1.CreateAppRequest
+	435, // 350: v1.HaifyController.ListApps:input_type -> v1.ListAppsRequest
+	437, // 351: v1.HaifyController.GetAppStatus:input_type -> v1.GetAppStatusRequest
+	439, // 352: v1.HaifyController.DeleteApp:input_type -> v1.DeleteAppRequest
+	441, // 353: v1.HaifyController.FailoverApp:input_type -> v1.FailoverAppRequest
+	443, // 354: v1.HaifyController.SnapshotApp:input_type -> v1.SnapshotAppRequest
+	1,   // 355: v1.HaifyController.CreatePool:output_type -> v1.CreatePoolResponse
+	3,   // 356: v1.HaifyController.DeletePool:output_type -> v1.DeletePoolResponse
+	5,   // 357: v1.HaifyController.GetPool:output_type -> v1.GetPoolResponse
+	7,   // 358: v1.HaifyController.ListPools:output_type -> v1.ListPoolsResponse
+	447, // 359: v1.HaifyController.TrimPools:output_type -> v1.TrimPoolsResponse
+	450, // 360: v1.HaifyController.ListPoolDisks:output_type -> v1.ListPoolDisksResponse
+	453, // 361: v1.HaifyController.ListNodeDisks:output_type -> v1.ListNodeDisksResponse
+	462, // 362: v1.HaifyController.ShipResource:output_type -> v1.StorageJobResponse
+	456, // 363: v1.HaifyController.PrepareShipReceive:output_type -> v1.PrepareShipReceiveResponse
+	458, // 364: v1.HaifyController.FinishShipReceive:output_type -> v1.FinishShipReceiveResponse
+	462, // 365: v1.HaifyController.RemovePoolDisk:output_type -> v1.StorageJobResponse
+	462, // 366: v1.HaifyController.ReplacePoolDisk:output_type -> v1.StorageJobResponse
+	462, // 367: v1.HaifyController.MoveVolume:output_type -> v1.StorageJobResponse
+	465, // 368: v1.HaifyController.ListStorageJobs:output_type -> v1.ListStorageJobsResponse
+	9,   // 369: v1.HaifyController.AddDiskToPool:output_type -> v1.AddDiskToPoolResponse
+	47,  // 370: v1.HaifyController.RegisterNode:output_type -> v1.RegisterNodeResponse
+	46,  // 371: v1.HaifyController.GetNodeAgentState:output_type -> v1.GetNodeAgentStateResponse
+	51,  // 372: v1.HaifyController.UnregisterNode:output_type -> v1.UnregisterNodeResponse
+	49,  // 373: v1.HaifyController.SetNodeLabels:output_type -> v1.SetNodeLabelsResponse
+	375, // 374: v1.HaifyController.SetNodeAddress:output_type -> v1.SetNodeAddressResponse
+	375, // 375: v1.HaifyController.SetNodeReplicationPaths:output_type -> v1.SetNodeAddressResponse
+	53,  // 376: v1.HaifyController.GetNode:output_type -> v1.GetNodeResponse
+	55,  // 377: v1.HaifyController.ListNodes:output_type -> v1.ListNodesResponse
+	58,  // 378: v1.HaifyController.HealthCheck:output_type -> v1.HealthCheckResponse
+	62,  // 379: v1.HaifyController.CreateResource:output_type -> v1.CreateResourceResponse
+	64,  // 380: v1.HaifyController.AdoptResource:output_type -> v1.AdoptResourceResponse
+	66,  // 381: v1.HaifyController.DeleteResource:output_type -> v1.DeleteResourceResponse
+	68,  // 382: v1.HaifyController.GetResource:output_type -> v1.GetResourceResponse
+	70,  // 383: v1.HaifyController.ListResources:output_type -> v1.ListResourcesResponse
+	73,  // 384: v1.HaifyController.CreateResourceProfile:output_type -> v1.CreateResourceProfileResponse
+	75,  // 385: v1.HaifyController.GetResourceProfile:output_type -> v1.GetResourceProfileResponse
+	77,  // 386: v1.HaifyController.ListResourceProfiles:output_type -> v1.ListResourceProfilesResponse
+	79,  // 387: v1.HaifyController.DeleteResourceProfile:output_type -> v1.DeleteResourceProfileResponse
+	378, // 388: v1.HaifyController.SetResourceProfileOptions:output_type -> v1.SetResourceProfileOptionsResponse
+	380, // 389: v1.HaifyController.AdjustResourceProfile:output_type -> v1.AdjustResourceProfileResponse
+	382, // 390: v1.HaifyController.GetResourceProfileMaxSize:output_type -> v1.GetResourceProfileMaxSizeResponse
+	384, // 391: v1.HaifyController.SetResourceProfile:output_type -> v1.SetResourceProfileResponse
+	81,  // 392: v1.HaifyController.AddVolume:output_type -> v1.AddVolumeResponse
+	90,  // 393: v1.HaifyController.RemoveVolume:output_type -> v1.RemoveVolumeResponse
+	92,  // 394: v1.HaifyController.CreateResourceSnapshot:output_type -> v1.CreateResourceSnapshotResponse
+	94,  // 395: v1.HaifyController.ListResourceSnapshots:output_type -> v1.ListResourceSnapshotsResponse
+	97,  // 396: v1.HaifyController.RollbackResourceSnapshot:output_type -> v1.RollbackResourceSnapshotResponse
+	99,  // 397: v1.HaifyController.DeleteResourceSnapshot:output_type -> v1.DeleteResourceSnapshotResponse
+	123, // 398: v1.HaifyController.RenameResource:output_type -> v1.RenameResourceResponse
+	125, // 399: v1.HaifyController.ResizeVolume:output_type -> v1.ResizeVolumeResponse
+	83,  // 400: v1.HaifyController.UpdateResourceOptions:output_type -> v1.UpdateResourceOptionsResponse
+	86,  // 401: v1.HaifyController.GetResourceOptions:output_type -> v1.GetResourceOptionsResponse
+	88,  // 402: v1.HaifyController.RepairResource:output_type -> v1.RepairResourceResponse
+	127, // 403: v1.HaifyController.ResourceStatus:output_type -> v1.ResourceStatusResponse
+	129, // 404: v1.HaifyController.SetPrimary:output_type -> v1.SetPrimaryResponse
+	131, // 405: v1.HaifyController.SetSecondary:output_type -> v1.SetSecondaryResponse
+	135, // 406: v1.HaifyController.SetDualPrimary:output_type -> v1.SetDualPrimaryResponse
+	137, // 407: v1.HaifyController.AttachDisklessClient:output_type -> v1.AttachDisklessClientResponse
+	139, // 408: v1.HaifyController.DetachDisklessClient:output_type -> v1.DetachDisklessClientResponse
+	133, // 409: v1.HaifyController.SetResourceLabels:output_type -> v1.SetResourceLabelsResponse
+	141, // 410: v1.HaifyController.CreateFilesystem:output_type -> v1.CreateFilesystemResponse
+	143, // 411: v1.HaifyController.MountResource:output_type -> v1.MountResourceResponse
+	145, // 412: v1.HaifyController.UnmountResource:output_type -> v1.UnmountResourceResponse
+	159, // 413: v1.HaifyController.MakeHa:output_type -> v1.MakeHaResponse
+	176, // 414: v1.HaifyController.EvictHa:output_type -> v1.EvictHaResponse
+	163, // 415: v1.HaifyController.GetHaMigration:output_type -> v1.GetHaMigrationResponse
+	167, // 416: v1.HaifyController.GetVmDefinition:output_type -> v1.VmDefinitionResponse
+	167, // 417: v1.HaifyController.SyncVmDefinition:output_type -> v1.VmDefinitionResponse
+	101, // 418: v1.HaifyController.SetHaPreferredNodes:output_type -> v1.SetHaPreferredNodesResponse
+	169, // 419: v1.HaifyController.SetTiebreaker:output_type -> v1.SetTiebreakerResponse
+	401, // 420: v1.HaifyController.SetupReplicationTLS:output_type -> v1.ReplicationTLSResponse
+	401, // 421: v1.HaifyController.GetReplicationTLSStatus:output_type -> v1.ReplicationTLSResponse
+	403, // 422: v1.HaifyController.SetResourceTLS:output_type -> v1.SetResourceTLSResponse
+	171, // 423: v1.HaifyController.AddDR:output_type -> v1.AddDRResponse
+	175, // 424: v1.HaifyController.AddReplica:output_type -> v1.AddReplicaResponse
+	174, // 425: v1.HaifyController.RemoveReplica:output_type -> v1.RemoveReplicaResponse
+	349, // 426: v1.HaifyController.DeleteHa:output_type -> v1.DeleteHaResponse
+	351, // 427: v1.HaifyController.GetHa:output_type -> v1.GetHaResponse
+	353, // 428: v1.HaifyController.ListHa:output_type -> v1.ListHaResponse
+	360, // 429: v1.HaifyController.GetHaStatus:output_type -> v1.GetHaStatusResponse
+	151, // 430: v1.HaifyController.ListResourceAgents:output_type -> v1.ListResourceAgentsResponse
+	154, // 431: v1.HaifyController.GetResourceAgentMetadata:output_type -> v1.GetResourceAgentMetadataResponse
+	156, // 432: v1.HaifyController.GetHaToml:output_type -> v1.GetHaTomlResponse
+	158, // 433: v1.HaifyController.SyncHaToml:output_type -> v1.SyncHaTomlResponse
+	178, // 434: v1.HaifyController.EnableSelfHa:output_type -> v1.EnableSelfHaResponse
+	180, // 435: v1.HaifyController.DisableSelfHa:output_type -> v1.DisableSelfHaResponse
+	182, // 436: v1.HaifyController.GetSelfHaStatus:output_type -> v1.GetSelfHaStatusResponse
+	208, // 437: v1.HaifyController.CreateSnapshot:output_type -> v1.CreateSnapshotResponse
+	210, // 438: v1.HaifyController.DeleteSnapshot:output_type -> v1.DeleteSnapshotResponse
+	212, // 439: v1.HaifyController.RestoreSnapshot:output_type -> v1.RestoreSnapshotResponse
+	220, // 440: v1.HaifyController.ListSnapshots:output_type -> v1.ListSnapshotsResponse
+	215, // 441: v1.HaifyController.CreateSnapshotGroup:output_type -> v1.CreateSnapshotGroupResponse
+	218, // 442: v1.HaifyController.PopulateVolume:output_type -> v1.PopulateVolumeResponse
+	229, // 443: v1.HaifyController.CreateSnapshotSchedule:output_type -> v1.CreateSnapshotScheduleResponse
+	231, // 444: v1.HaifyController.ListSnapshotSchedules:output_type -> v1.ListSnapshotSchedulesResponse
+	233, // 445: v1.HaifyController.DeleteSnapshotSchedule:output_type -> v1.DeleteSnapshotScheduleResponse
+	225, // 446: v1.HaifyController.FreezeSnapshotSchedule:output_type -> v1.FreezeSnapshotScheduleResponse
+	227, // 447: v1.HaifyController.UnfreezeSnapshotSchedule:output_type -> v1.UnfreezeSnapshotScheduleResponse
+	236, // 448: v1.HaifyController.AddBackupTarget:output_type -> v1.AddBackupTargetResponse
+	238, // 449: v1.HaifyController.ListBackupTargets:output_type -> v1.ListBackupTargetsResponse
+	240, // 450: v1.HaifyController.DeleteBackupTarget:output_type -> v1.DeleteBackupTargetResponse
+	253, // 451: v1.HaifyController.CreateBackup:output_type -> v1.CreateBackupResponse
+	255, // 452: v1.HaifyController.ListBackups:output_type -> v1.ListBackupsResponse
+	257, // 453: v1.HaifyController.RestoreBackup:output_type -> v1.RestoreBackupResponse
+	259, // 454: v1.HaifyController.DeleteBackup:output_type -> v1.DeleteBackupResponse
+	261, // 455: v1.HaifyController.ImportBackups:output_type -> v1.ImportBackupsResponse
+	264, // 456: v1.HaifyController.CreateBackupSchedule:output_type -> v1.CreateBackupScheduleResponse
+	266, // 457: v1.HaifyController.ListBackupSchedules:output_type -> v1.ListBackupSchedulesResponse
+	268, // 458: v1.HaifyController.DeleteBackupSchedule:output_type -> v1.DeleteBackupScheduleResponse
+	270, // 459: v1.HaifyController.RunBackupSchedule:output_type -> v1.RunBackupScheduleResponse
+	272, // 460: v1.HaifyController.CreateNFSGateway:output_type -> v1.CreateNFSGatewayResponse
+	274, // 461: v1.HaifyController.CreateISCSIGateway:output_type -> v1.CreateISCSIGatewayResponse
+	276, // 462: v1.HaifyController.CreateNVMeGateway:output_type -> v1.CreateNVMeGatewayResponse
+	278, // 463: v1.HaifyController.DeleteGateway:output_type -> v1.DeleteGatewayResponse
+	280, // 464: v1.HaifyController.GetGateway:output_type -> v1.GetGatewayResponse
+	282, // 465: v1.HaifyController.ListGateways:output_type -> v1.ListGatewaysResponse
+	284, // 466: v1.HaifyController.StartGateway:output_type -> v1.StartGatewayResponse
+	286, // 467: v1.HaifyController.StopGateway:output_type -> v1.StopGatewayResponse
+	290, // 468: v1.HaifyController.AddNFSExport:output_type -> v1.AddNFSExportResponse
+	292, // 469: v1.HaifyController.RemoveNFSExport:output_type -> v1.RemoveNFSExportResponse
+	294, // 470: v1.HaifyController.ListNFSExports:output_type -> v1.ListNFSExportsResponse
+	296, // 471: v1.HaifyController.CreateSMBGateway:output_type -> v1.CreateSMBGatewayResponse
+	299, // 472: v1.HaifyController.AddSMBShare:output_type -> v1.AddSMBShareResponse
+	301, // 473: v1.HaifyController.RemoveSMBShare:output_type -> v1.RemoveSMBShareResponse
+	303, // 474: v1.HaifyController.ListSMBShares:output_type -> v1.ListSMBSharesResponse
+	305, // 475: v1.HaifyController.SetSMBUser:output_type -> v1.SetSMBUserResponse
+	307, // 476: v1.HaifyController.RemoveSMBUser:output_type -> v1.RemoveSMBUserResponse
+	309, // 477: v1.HaifyController.ListSMBUsers:output_type -> v1.ListSMBUsersResponse
+	311, // 478: v1.HaifyController.CreateSyncGateway:output_type -> v1.CreateSyncGatewayResponse
+	313, // 479: v1.HaifyController.AddSyncClient:output_type -> v1.AddSyncClientResponse
+	315, // 480: v1.HaifyController.RemoveSyncClient:output_type -> v1.RemoveSyncClientResponse
+	317, // 481: v1.HaifyController.ListSyncClients:output_type -> v1.ListSyncClientsResponse
+	320, // 482: v1.HaifyController.AddISCSILUN:output_type -> v1.AddISCSILUNResponse
+	322, // 483: v1.HaifyController.RemoveISCSILUN:output_type -> v1.RemoveISCSILUNResponse
+	324, // 484: v1.HaifyController.ListISCSILUNs:output_type -> v1.ListISCSILUNsResponse
+	326, // 485: v1.HaifyController.AddISCSIInitiator:output_type -> v1.AddISCSIInitiatorResponse
+	328, // 486: v1.HaifyController.RemoveISCSIInitiator:output_type -> v1.RemoveISCSIInitiatorResponse
+	330, // 487: v1.HaifyController.ListISCSIInitiators:output_type -> v1.ListISCSIInitiatorsResponse
+	332, // 488: v1.HaifyController.SetISCSIChap:output_type -> v1.SetISCSIChapResponse
+	334, // 489: v1.HaifyController.GetISCSIChap:output_type -> v1.GetISCSIChapResponse
+	337, // 490: v1.HaifyController.AddNVMeNamespace:output_type -> v1.AddNVMeNamespaceResponse
+	339, // 491: v1.HaifyController.RemoveNVMeNamespace:output_type -> v1.RemoveNVMeNamespaceResponse
+	341, // 492: v1.HaifyController.ListNVMeNamespaces:output_type -> v1.ListNVMeNamespacesResponse
+	343, // 493: v1.HaifyController.AddNVMeHost:output_type -> v1.AddNVMeHostResponse
+	345, // 494: v1.HaifyController.RemoveNVMeHost:output_type -> v1.RemoveNVMeHostResponse
+	347, // 495: v1.HaifyController.ListNVMeHosts:output_type -> v1.ListNVMeHostsResponse
+	12,  // 496: v1.HaifyController.CreateZFSPool:output_type -> v1.CreateZFSPoolResponse
+	14,  // 497: v1.HaifyController.DeleteZFSPool:output_type -> v1.DeleteZFSPoolResponse
+	16,  // 498: v1.HaifyController.ListZFSpools:output_type -> v1.ListZFSPoolsResponse
+	18,  // 499: v1.HaifyController.CreateZFSDataset:output_type -> v1.CreateZFSDatasetResponse
+	20,  // 500: v1.HaifyController.CreateZFSVolume:output_type -> v1.CreateZFSVolumeResponse
+	22,  // 501: v1.HaifyController.ResizeZFSVolume:output_type -> v1.ResizeZFSVolumeResponse
+	24,  // 502: v1.HaifyController.DeleteZFSDataset:output_type -> v1.DeleteZFSDatasetResponse
+	26,  // 503: v1.HaifyController.CreateZFSSnapshot:output_type -> v1.CreateZFSSnapshotResponse
+	28,  // 504: v1.HaifyController.DeleteZFSSnapshot:output_type -> v1.DeleteZFSSnapshotResponse
+	30,  // 505: v1.HaifyController.ListZFSSnapshots:output_type -> v1.ListZFSSnapshotsResponse
+	32,  // 506: v1.HaifyController.RestoreZFSSnapshot:output_type -> v1.RestoreZFSSnapshotResponse
+	34,  // 507: v1.HaifyController.CloneZFSSnapshot:output_type -> v1.CloneZFSSnapshotResponse
+	36,  // 508: v1.HaifyController.CreateLvmSnapshot:output_type -> v1.CreateLvmSnapshotResponse
+	38,  // 509: v1.HaifyController.DeleteLvmSnapshot:output_type -> v1.DeleteLvmSnapshotResponse
+	40,  // 510: v1.HaifyController.ListLvmSnapshots:output_type -> v1.ListLvmSnapshotsResponse
+	42,  // 511: v1.HaifyController.RestoreLvmSnapshot:output_type -> v1.RestoreLvmSnapshotResponse
+	103, // 512: v1.HaifyController.SetNFSExportQuota:output_type -> v1.SetNFSExportQuotaResponse
+	105, // 513: v1.HaifyController.MoveReplica:output_type -> v1.MoveReplicaResponse
+	108, // 514: v1.HaifyController.PlanRebalance:output_type -> v1.PlanRebalanceResponse
+	110, // 515: v1.HaifyController.GetSelfHealStatus:output_type -> v1.GetSelfHealStatusResponse
+	119, // 516: v1.HaifyController.MarkNodeLost:output_type -> v1.MarkNodeLostResponse
+	121, // 517: v1.HaifyController.RestoreNode:output_type -> v1.RestoreNodeResponse
+	368, // 518: v1.HaifyController.DrainNode:output_type -> v1.DrainNodeResponse
+	371, // 519: v1.HaifyController.UndrainNode:output_type -> v1.UndrainNodeResponse
+	363, // 520: v1.HaifyController.ConvertPoolToThin:output_type -> v1.ConvertPoolToThinResponse
+	365, // 521: v1.HaifyController.AddPoolCache:output_type -> v1.AddPoolCacheResponse
+	367, // 522: v1.HaifyController.RemovePoolCache:output_type -> v1.RemovePoolCacheResponse
+	185, // 523: v1.HaifyController.ListAuditEvents:output_type -> v1.ListAuditEventsResponse
+	188, // 524: v1.HaifyController.ListControllerLogs:output_type -> v1.ListControllerLogsResponse
+	192, // 525: v1.HaifyController.CollectNodeDiagnostics:output_type -> v1.CollectNodeDiagnosticsResponse
+	195, // 526: v1.HaifyController.ListEvents:output_type -> v1.ListEventsResponse
+	467, // 527: v1.HaifyController.GetClusterSummary:output_type -> v1.GetClusterSummaryResponse
+	478, // 528: v1.HaifyController.GetClusterHistory:output_type -> v1.GetClusterHistoryResponse
+	481, // 529: v1.HaifyController.GetClusterStats:output_type -> v1.GetClusterStatsResponse
+	243, // 530: v1.HaifyController.ListNotifyChannels:output_type -> v1.ListNotifyChannelsResponse
+	245, // 531: v1.HaifyController.SaveNotifyChannel:output_type -> v1.SaveNotifyChannelResponse
+	247, // 532: v1.HaifyController.DeleteNotifyChannel:output_type -> v1.DeleteNotifyChannelResponse
+	249, // 533: v1.HaifyController.TestNotifyChannel:output_type -> v1.TestNotifyChannelResponse
+	427, // 534: v1.HaifyController.RunInspection:output_type -> v1.RunInspectionResponse
+	429, // 535: v1.HaifyController.ListInspections:output_type -> v1.ListInspectionsResponse
+	431, // 536: v1.HaifyController.GetInspection:output_type -> v1.GetInspectionResponse
+	197, // 537: v1.HaifyController.RepairWanProxy:output_type -> v1.RepairWanProxyResponse
+	397, // 538: v1.HaifyController.DRFailback:output_type -> v1.DRFailbackResponse
+	386, // 539: v1.HaifyController.SetWanEndpoint:output_type -> v1.SetWanEndpointResponse
+	388, // 540: v1.HaifyController.SetWanTuning:output_type -> v1.SetWanTuningResponse
+	392, // 541: v1.HaifyController.GetWanSizing:output_type -> v1.GetWanSizingResponse
+	396, // 542: v1.HaifyController.VerifyResource:output_type -> v1.VerifyResourceResponse
+	193, // 543: v1.HaifyController.WatchEvents:output_type -> v1.Event
+	405, // 544: v1.HaifyController.GetRbacWhoami:output_type -> v1.GetRbacWhoamiResponse
+	409, // 545: v1.HaifyController.ListRbacPolicies:output_type -> v1.ListRbacPoliciesResponse
+	411, // 546: v1.HaifyController.CreateRbacUser:output_type -> v1.CreateRbacUserResponse
+	413, // 547: v1.HaifyController.DeleteRbacUser:output_type -> v1.DeleteRbacUserResponse
+	415, // 548: v1.HaifyController.SetRbacUserRole:output_type -> v1.SetRbacUserRoleResponse
+	418, // 549: v1.HaifyController.ListApprovals:output_type -> v1.ListApprovalsResponse
+	420, // 550: v1.HaifyController.ApproveRequest:output_type -> v1.ApproveRequestResponse
+	422, // 551: v1.HaifyController.RejectRequest:output_type -> v1.RejectRequestResponse
+	434, // 552: v1.HaifyController.CreateApp:output_type -> v1.CreateAppResponse
+	436, // 553: v1.HaifyController.ListApps:output_type -> v1.ListAppsResponse
+	438, // 554: v1.HaifyController.GetAppStatus:output_type -> v1.GetAppStatusResponse
+	440, // 555: v1.HaifyController.DeleteApp:output_type -> v1.DeleteAppResponse
+	442, // 556: v1.HaifyController.FailoverApp:output_type -> v1.FailoverAppResponse
+	444, // 557: v1.HaifyController.SnapshotApp:output_type -> v1.SnapshotAppResponse
+	355, // [355:558] is the sub-list for method output_type
+	152, // [152:355] is the sub-list for method input_type
 	152, // [152:152] is the sub-list for extension type_name
 	152, // [152:152] is the sub-list for extension extendee
 	0,   // [0:152] is the sub-list for field type_name
@@ -35394,14 +35944,14 @@ func file_api_proto_v1_haify_proto_init() {
 	file_api_proto_v1_haify_proto_msgTypes[204].OneofWrappers = []any{}
 	file_api_proto_v1_haify_proto_msgTypes[205].OneofWrappers = []any{}
 	file_api_proto_v1_haify_proto_msgTypes[228].OneofWrappers = []any{}
-	file_api_proto_v1_haify_proto_msgTypes[464].OneofWrappers = []any{}
+	file_api_proto_v1_haify_proto_msgTypes[472].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_api_proto_v1_haify_proto_rawDesc), len(file_api_proto_v1_haify_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   502,
+			NumMessages:   510,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

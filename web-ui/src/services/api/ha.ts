@@ -74,6 +74,7 @@ export type HaUnitKind =
   | 'iscsi'
   | 'nvmeof'
   | 'smb'
+  | 'sync'
   | 'database'
   | 'vm'
   | 'haify'

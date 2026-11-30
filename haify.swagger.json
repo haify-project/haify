@@ -1965,6 +1965,136 @@
         ]
       }
     },
+    "/v1/gateways/sync": {
+      "post": {
+        "summary": "Sync gateway: a directory that Mac, Windows and Linux machines keep as a\nfull local replica with haify-sync, served over HTTPS from the service IP.",
+        "operationId": "HaifyController_CreateSyncGateway",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1CreateSyncGatewayResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "description": "Sync gateway messages.",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/v1CreateSyncGatewayRequest"
+            }
+          }
+        ],
+        "tags": [
+          "HaifyController"
+        ]
+      }
+    },
+    "/v1/gateways/sync/clients:add": {
+      "post": {
+        "operationId": "HaifyController_AddSyncClient",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1AddSyncClientResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/v1AddSyncClientRequest"
+            }
+          }
+        ],
+        "tags": [
+          "HaifyController"
+        ]
+      }
+    },
+    "/v1/gateways/sync/clients:list": {
+      "post": {
+        "operationId": "HaifyController_ListSyncClients",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1ListSyncClientsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/v1ListSyncClientsRequest"
+            }
+          }
+        ],
+        "tags": [
+          "HaifyController"
+        ]
+      }
+    },
+    "/v1/gateways/sync/clients:remove": {
+      "post": {
+        "operationId": "HaifyController_RemoveSyncClient",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1RemoveSyncClientResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/v1RemoveSyncClientRequest"
+            }
+          }
+        ],
+        "tags": [
+          "HaifyController"
+        ]
+      }
+    },
     "/v1/gateways/{id}": {
       "get": {
         "operationId": "HaifyController_GetGateway",
@@ -8310,6 +8440,39 @@
         }
       }
     },
+    "v1AddSyncClientRequest": {
+      "type": "object",
+      "properties": {
+        "resource": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string",
+          "description": "Names the machine: letters, digits, '-', '_' and '.'."
+        }
+      }
+    },
+    "v1AddSyncClientResponse": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        },
+        "message": {
+          "type": "string"
+        },
+        "token": {
+          "type": "string",
+          "description": "Shown once; the gateway keeps only its hash."
+        },
+        "url": {
+          "type": "string"
+        },
+        "fingerprint": {
+          "type": "string"
+        }
+      }
+    },
     "v1AddVolumeResponse": {
       "type": "object",
       "properties": {
@@ -9773,6 +9936,46 @@
         },
         "message": {
           "type": "string"
+        }
+      }
+    },
+    "v1CreateSyncGatewayRequest": {
+      "type": "object",
+      "properties": {
+        "resource": {
+          "type": "string"
+        },
+        "serviceIp": {
+          "type": "string",
+          "description": "CIDR, e.g. 192.168.1.220/24."
+        },
+        "port": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Defaults to 3378."
+        }
+      },
+      "description": "Sync gateway messages."
+    },
+    "v1CreateSyncGatewayResponse": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        },
+        "message": {
+          "type": "string"
+        },
+        "configPath": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "description": "What clients join: https://\u003cservice-ip\u003e:\u003cport\u003e."
+        },
+        "fingerprint": {
+          "type": "string",
+          "description": "The gateway certificate's fingerprint, sha256:\u003chex\u003e, for clients to pin."
         }
       }
     },
@@ -12110,6 +12313,37 @@
         }
       }
     },
+    "v1ListSyncClientsRequest": {
+      "type": "object",
+      "properties": {
+        "resource": {
+          "type": "string"
+        }
+      }
+    },
+    "v1ListSyncClientsResponse": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        },
+        "message": {
+          "type": "string"
+        },
+        "clients": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "url": {
+          "type": "string"
+        },
+        "fingerprint": {
+          "type": "string"
+        }
+      }
+    },
     "v1ListZFSPoolsResponse": {
       "type": "object",
       "properties": {
@@ -13261,6 +13495,28 @@
       }
     },
     "v1RemoveSMBUserResponse": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    },
+    "v1RemoveSyncClientRequest": {
+      "type": "object",
+      "properties": {
+        "resource": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "v1RemoveSyncClientResponse": {
       "type": "object",
       "properties": {
         "success": {

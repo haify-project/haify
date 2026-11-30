@@ -142,6 +142,10 @@ const (
 	HaifyController_SetSMBUser_FullMethodName                = "/v1.HaifyController/SetSMBUser"
 	HaifyController_RemoveSMBUser_FullMethodName             = "/v1.HaifyController/RemoveSMBUser"
 	HaifyController_ListSMBUsers_FullMethodName              = "/v1.HaifyController/ListSMBUsers"
+	HaifyController_CreateSyncGateway_FullMethodName         = "/v1.HaifyController/CreateSyncGateway"
+	HaifyController_AddSyncClient_FullMethodName             = "/v1.HaifyController/AddSyncClient"
+	HaifyController_RemoveSyncClient_FullMethodName          = "/v1.HaifyController/RemoveSyncClient"
+	HaifyController_ListSyncClients_FullMethodName           = "/v1.HaifyController/ListSyncClients"
 	HaifyController_AddISCSILUN_FullMethodName               = "/v1.HaifyController/AddISCSILUN"
 	HaifyController_RemoveISCSILUN_FullMethodName            = "/v1.HaifyController/RemoveISCSILUN"
 	HaifyController_ListISCSILUNs_FullMethodName             = "/v1.HaifyController/ListISCSILUNs"
@@ -429,6 +433,12 @@ type HaifyControllerClient interface {
 	SetSMBUser(ctx context.Context, in *SetSMBUserRequest, opts ...grpc.CallOption) (*SetSMBUserResponse, error)
 	RemoveSMBUser(ctx context.Context, in *RemoveSMBUserRequest, opts ...grpc.CallOption) (*RemoveSMBUserResponse, error)
 	ListSMBUsers(ctx context.Context, in *ListSMBUsersRequest, opts ...grpc.CallOption) (*ListSMBUsersResponse, error)
+	// Sync gateway: a directory that Mac, Windows and Linux machines keep as a
+	// full local replica with haify-sync, served over HTTPS from the service IP.
+	CreateSyncGateway(ctx context.Context, in *CreateSyncGatewayRequest, opts ...grpc.CallOption) (*CreateSyncGatewayResponse, error)
+	AddSyncClient(ctx context.Context, in *AddSyncClientRequest, opts ...grpc.CallOption) (*AddSyncClientResponse, error)
+	RemoveSyncClient(ctx context.Context, in *RemoveSyncClientRequest, opts ...grpc.CallOption) (*RemoveSyncClientResponse, error)
+	ListSyncClients(ctx context.Context, in *ListSyncClientsRequest, opts ...grpc.CallOption) (*ListSyncClientsResponse, error)
 	AddISCSILUN(ctx context.Context, in *AddISCSILUNRequest, opts ...grpc.CallOption) (*AddISCSILUNResponse, error)
 	RemoveISCSILUN(ctx context.Context, in *RemoveISCSILUNRequest, opts ...grpc.CallOption) (*RemoveISCSILUNResponse, error)
 	ListISCSILUNs(ctx context.Context, in *ListISCSILUNsRequest, opts ...grpc.CallOption) (*ListISCSILUNsResponse, error)
@@ -1862,6 +1872,46 @@ func (c *haifyControllerClient) ListSMBUsers(ctx context.Context, in *ListSMBUse
 	return out, nil
 }
 
+func (c *haifyControllerClient) CreateSyncGateway(ctx context.Context, in *CreateSyncGatewayRequest, opts ...grpc.CallOption) (*CreateSyncGatewayResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreateSyncGatewayResponse)
+	err := c.cc.Invoke(ctx, HaifyController_CreateSyncGateway_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *haifyControllerClient) AddSyncClient(ctx context.Context, in *AddSyncClientRequest, opts ...grpc.CallOption) (*AddSyncClientResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AddSyncClientResponse)
+	err := c.cc.Invoke(ctx, HaifyController_AddSyncClient_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *haifyControllerClient) RemoveSyncClient(ctx context.Context, in *RemoveSyncClientRequest, opts ...grpc.CallOption) (*RemoveSyncClientResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RemoveSyncClientResponse)
+	err := c.cc.Invoke(ctx, HaifyController_RemoveSyncClient_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *haifyControllerClient) ListSyncClients(ctx context.Context, in *ListSyncClientsRequest, opts ...grpc.CallOption) (*ListSyncClientsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListSyncClientsResponse)
+	err := c.cc.Invoke(ctx, HaifyController_ListSyncClients_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *haifyControllerClient) AddISCSILUN(ctx context.Context, in *AddISCSILUNRequest, opts ...grpc.CallOption) (*AddISCSILUNResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AddISCSILUNResponse)
@@ -2840,6 +2890,12 @@ type HaifyControllerServer interface {
 	SetSMBUser(context.Context, *SetSMBUserRequest) (*SetSMBUserResponse, error)
 	RemoveSMBUser(context.Context, *RemoveSMBUserRequest) (*RemoveSMBUserResponse, error)
 	ListSMBUsers(context.Context, *ListSMBUsersRequest) (*ListSMBUsersResponse, error)
+	// Sync gateway: a directory that Mac, Windows and Linux machines keep as a
+	// full local replica with haify-sync, served over HTTPS from the service IP.
+	CreateSyncGateway(context.Context, *CreateSyncGatewayRequest) (*CreateSyncGatewayResponse, error)
+	AddSyncClient(context.Context, *AddSyncClientRequest) (*AddSyncClientResponse, error)
+	RemoveSyncClient(context.Context, *RemoveSyncClientRequest) (*RemoveSyncClientResponse, error)
+	ListSyncClients(context.Context, *ListSyncClientsRequest) (*ListSyncClientsResponse, error)
 	AddISCSILUN(context.Context, *AddISCSILUNRequest) (*AddISCSILUNResponse, error)
 	RemoveISCSILUN(context.Context, *RemoveISCSILUNRequest) (*RemoveISCSILUNResponse, error)
 	ListISCSILUNs(context.Context, *ListISCSILUNsRequest) (*ListISCSILUNsResponse, error)
@@ -3411,6 +3467,18 @@ func (UnimplementedHaifyControllerServer) RemoveSMBUser(context.Context, *Remove
 }
 func (UnimplementedHaifyControllerServer) ListSMBUsers(context.Context, *ListSMBUsersRequest) (*ListSMBUsersResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListSMBUsers not implemented")
+}
+func (UnimplementedHaifyControllerServer) CreateSyncGateway(context.Context, *CreateSyncGatewayRequest) (*CreateSyncGatewayResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateSyncGateway not implemented")
+}
+func (UnimplementedHaifyControllerServer) AddSyncClient(context.Context, *AddSyncClientRequest) (*AddSyncClientResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method AddSyncClient not implemented")
+}
+func (UnimplementedHaifyControllerServer) RemoveSyncClient(context.Context, *RemoveSyncClientRequest) (*RemoveSyncClientResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method RemoveSyncClient not implemented")
+}
+func (UnimplementedHaifyControllerServer) ListSyncClients(context.Context, *ListSyncClientsRequest) (*ListSyncClientsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListSyncClients not implemented")
 }
 func (UnimplementedHaifyControllerServer) AddISCSILUN(context.Context, *AddISCSILUNRequest) (*AddISCSILUNResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method AddISCSILUN not implemented")
@@ -5875,6 +5943,78 @@ func _HaifyController_ListSMBUsers_Handler(srv interface{}, ctx context.Context,
 	return interceptor(ctx, in, info, handler)
 }
 
+func _HaifyController_CreateSyncGateway_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateSyncGatewayRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(HaifyControllerServer).CreateSyncGateway(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: HaifyController_CreateSyncGateway_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(HaifyControllerServer).CreateSyncGateway(ctx, req.(*CreateSyncGatewayRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _HaifyController_AddSyncClient_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddSyncClientRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(HaifyControllerServer).AddSyncClient(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: HaifyController_AddSyncClient_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(HaifyControllerServer).AddSyncClient(ctx, req.(*AddSyncClientRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _HaifyController_RemoveSyncClient_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RemoveSyncClientRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(HaifyControllerServer).RemoveSyncClient(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: HaifyController_RemoveSyncClient_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(HaifyControllerServer).RemoveSyncClient(ctx, req.(*RemoveSyncClientRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _HaifyController_ListSyncClients_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListSyncClientsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(HaifyControllerServer).ListSyncClients(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: HaifyController_ListSyncClients_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(HaifyControllerServer).ListSyncClients(ctx, req.(*ListSyncClientsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _HaifyController_AddISCSILUN_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(AddISCSILUNRequest)
 	if err := dec(in); err != nil {
@@ -7734,6 +7874,22 @@ var HaifyController_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListSMBUsers",
 			Handler:    _HaifyController_ListSMBUsers_Handler,
+		},
+		{
+			MethodName: "CreateSyncGateway",
+			Handler:    _HaifyController_CreateSyncGateway_Handler,
+		},
+		{
+			MethodName: "AddSyncClient",
+			Handler:    _HaifyController_AddSyncClient_Handler,
+		},
+		{
+			MethodName: "RemoveSyncClient",
+			Handler:    _HaifyController_RemoveSyncClient_Handler,
+		},
+		{
+			MethodName: "ListSyncClients",
+			Handler:    _HaifyController_ListSyncClients_Handler,
 		},
 		{
 			MethodName: "AddISCSILUN",

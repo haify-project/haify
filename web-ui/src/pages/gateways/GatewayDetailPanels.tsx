@@ -306,6 +306,13 @@ export function StartChainPanel({
       'ocf:heartbeat:IPaddr2 service_ip',
       'haify-smbd@<resource>.service',
     ];
+  } else if (kind === 'sync') {
+    chain = [
+      'ocf:heartbeat:Filesystem fs_cluster_private',
+      'ocf:heartbeat:Filesystem fs_sync',
+      'ocf:heartbeat:IPaddr2 service_ip',
+      'haify-syncd@<resource>.service',
+    ];
   } else {
     const namespaces = detail.namespaces.data?.namespaces ?? [];
     chain = [

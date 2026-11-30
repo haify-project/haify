@@ -139,6 +139,10 @@ install_from_binaries() {
 	install_file_if_changed "$node" "$BIN_DIR/haify-controller" /opt/haify/bin/haify-controller 0755
 	install_file_if_changed "$node" "$BIN_DIR/service-ip" /opt/haify/bin/service-ip 0755
 	install_file_if_changed "$node" "$BIN_DIR/service-ip" /usr/local/bin/service-ip 0755
+	# The sync gateway's server; bundles from before it have none.
+	if [ -x "$BIN_DIR/haify-sync" ]; then
+		install_file_if_changed "$node" "$BIN_DIR/haify-sync" /opt/haify/bin/haify-sync 0755
+	fi
 	install_file_if_changed "$node" "$BIN_DIR/haify" /usr/local/bin/haify 0755
 	if ! check_on "$node" "test -L /usr/local/bin/haify-cli" >/dev/null; then
 		# Older scripts call the CLI by its former name.

@@ -43,7 +43,12 @@ func startPair(t *testing.T, maxRole mcpauth.Role) *listenerPair {
 			Listen: capped, AdminListen: admin, Tokens: store, MaxRole: maxRole, PublicURL: "https://mcp.example.com",
 		})
 	}()
-	t.Cleanup(func() { cancel(); <-done })
+	t.Cleanup(func() {
+		cancel()
+		if err := <-done; err != nil {
+			t.Logf("server stopped: %v", err)
+		}
+	})
 	// Under the race detector with the whole suite running, startup can take
 	// seconds; a server that exits early says why instead of timing out.
 	deadline := time.Now().Add(20 * time.Second)

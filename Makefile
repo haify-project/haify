@@ -1,4 +1,4 @@
-.PHONY: bundle kb build test clean install-controller install-cli install-mcp run-controller run-cli proto web-ui web-ui-dev web-ui-build ui-sync ui-ensure hooks ci deb deb-pve-plugin
+.PHONY: bundle kb build sync-clients test clean install-controller install-cli install-mcp run-controller run-cli proto web-ui web-ui-dev web-ui-build ui-sync ui-ensure hooks ci deb deb-pve-plugin
 
 # Sync the freshly built web UI into ui/dist for go:embed. The directory is
 # gitignored and intentionally kept around after builds so plain `go build`
@@ -46,10 +46,16 @@ build: ui-sync
 	go build -o bin/haify-csi ./cmd/haify-csi
 	go build -o bin/haify-docker ./cmd/haify-docker
 	go build -o bin/haify-opennebula ./cmd/haify-opennebula
+	go build -o bin/haify-sync ./cmd/haify-sync
 ifeq ($(AI),1)
 	@echo "Building haify-ai..."
 	cd cmd/haify-ai && go build -o ../../bin/haify-ai .
 endif
+
+# haify-sync for the machines that sync a directory with a sync gateway:
+# macOS, Windows and Linux, amd64 and arm64, in bin/sync-clients.
+sync-clients:
+	./scripts/build-sync-clients.sh bin/sync-clients
 
 # Run tests
 test: ui-ensure

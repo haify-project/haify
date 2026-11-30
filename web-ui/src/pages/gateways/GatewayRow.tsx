@@ -19,6 +19,7 @@ import {
   plural,
 } from './protocol';
 import { useGatewayDetail, type GatewayDetail } from './useGatewayDetail';
+import { SyncDetailPanel } from './SyncGateway';
 import {
   NFSDetailPanel,
   ISCSIDetailPanel,
@@ -67,8 +68,11 @@ export function GatewayRow({
       ? detail.exports.data?.exports
       : kind === 'iscsi'
         ? detail.luns.data?.luns
-        : detail.namespaces.data?.namespaces;
-  const itemLabel = kind === 'nfs' ? 'export' : kind === 'iscsi' ? 'LUN' : 'namespace';
+        : kind === 'sync'
+          ? detail.syncClients.data?.clients
+          : detail.namespaces.data?.namespaces;
+  const itemLabel =
+    kind === 'nfs' ? 'export' : kind === 'iscsi' ? 'LUN' : kind === 'sync' ? 'client' : 'namespace';
   const subtitle = [
     proto.label,
     `port ${proto.port}`,
@@ -172,6 +176,8 @@ export function GatewayRow({
                   <NFSDetailPanel detail={detail} onManage={onManage} />
                 ) : kind === 'iscsi' ? (
                   <ISCSIDetailPanel detail={detail} onManage={onManage} />
+                ) : kind === 'sync' ? (
+                  <SyncDetailPanel detail={detail} onManage={onManage} />
                 ) : (
                   <NVMeDetailPanel detail={detail} onManage={onManage} />
                 )}
@@ -192,7 +198,12 @@ export function GatewayRow({
                             ['Target IQN', opt('iqn')],
                             ['Implementation', opt('implementation')],
                           ]
-                        : [
+                        : kind === 'sync'
+                          ? [
+                              ['URL', detail.syncClients.data?.url ?? ''],
+                              ['Certificate', detail.syncClients.data?.fingerprint ?? ''],
+                            ]
+                          : [
                             ['Subsystem NQN', opt('nqn')],
                             ['Transport', opt('transport_type')],
                           ]
@@ -246,6 +257,14 @@ function ClientsSummary({ kind, detail }: { kind: GwKind; detail: GatewayDetail 
     if (s.error || !s.data) return <span>—</span>;
     const names = (s.data.shares ?? []).map((sh) => sh.name);
     return <span title={names.join(', ') || undefined}>{plural(names.length, 'share')}</span>;
+  }
+
+  if (kind === 'sync') {
+    const s = detail.syncClients;
+    if (s.isLoading) return <span>…</span>;
+    if (s.error || !s.data) return <span>—</span>;
+    const names = s.data.clients ?? [];
+    return <span title={names.join(', ') || undefined}>{plural(names.length, 'client')}</span>;
   }
 
   const q = detail.hosts;

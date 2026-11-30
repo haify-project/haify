@@ -15,6 +15,7 @@ export function useGatewayDetail(kind: GwKind, resource: string) {
   const iscsi = kind === 'iscsi';
   const nvme = kind === 'nvme';
   const smb = kind === 'smb';
+  const sync = kind === 'sync';
   const exports = useQuery({
     queryKey: ['nfs-exports', resource],
     queryFn: () => api.listNFSExports(resource),
@@ -57,7 +58,13 @@ export function useGatewayDetail(kind: GwKind, resource: string) {
     enabled: smb,
     retry: false,
   });
-  return { exports, luns, initiators, chap, namespaces, hosts, shares };
+  const syncClients = useQuery({
+    queryKey: ['sync-clients', resource],
+    queryFn: () => api.listSyncClients(resource),
+    enabled: sync,
+    retry: false,
+  });
+  return { exports, luns, initiators, chap, namespaces, hosts, shares, syncClients };
 }
 
 export type GatewayDetail = ReturnType<typeof useGatewayDetail>;

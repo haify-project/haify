@@ -29,6 +29,7 @@ var gatewayKinds = []struct {
 	{"haify-iscsi-", iscsiPrereqs},
 	{"haify-nvmeof-", nvmePrereqs},
 	{"haify-smb-", smbPrereqs},
+	{"haify-sync-", syncPrereqs},
 }
 
 // SyncPlacement makes resource's gateway promoter config present on every
@@ -140,6 +141,12 @@ func (m *Manager) placeConfig(ctx context.Context, pluginID string, byHost map[s
 	if strings.HasPrefix(pluginID, "haify-smb-") {
 		if err := m.prepareSMBNode(ctx, missing); err != nil {
 			log.Debug("placeConfig: preparing SMB nodes failed", zap.Strings("hosts", missing), zap.Error(err))
+			return err
+		}
+	}
+	if strings.HasPrefix(pluginID, "haify-sync-") {
+		if err := m.prepareSyncNode(ctx, missing); err != nil {
+			log.Debug("placeConfig: preparing sync nodes failed", zap.Strings("hosts", missing), zap.Error(err))
 			return err
 		}
 	}

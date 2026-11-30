@@ -7,7 +7,6 @@ import (
 	"path"
 	"regexp"
 	"strings"
-	"time"
 
 	"go.uber.org/zap"
 )
@@ -151,56 +150,10 @@ func parseSMBShares(resource, content string) []SMBShare {
 	return out
 }
 
-// servingNode returns the node serving resource's gateway, and every node
-// that may serve it.
+// servingNode returns the node serving resource's SMB gateway, and every
+// node that may serve it.
 func (s *SMBManager) servingNode(ctx context.Context, resource string) (string, []string, error) {
-	log := s.log()
-	log.Debug("SMBManager.servingNode: start", zap.String("resource", resource))
-	res, err := s.resources.GetResource(ctx, resource)
-	if err != nil || res == nil {
-		log.Debug("SMBManager.servingNode: resource lookup failed", zap.String("resource", resource), zap.Error(err))
-		return "", nil, fmt.Errorf("look up %s: %v", resource, err)
-	}
-	hosts := gatewayNodes(res)
-	states, err := s.gatewayTargetStates(ctx, hosts, resource)
-	if err != nil {
-		log.Debug("SMBManager.servingNode: target states unknown", zap.String("resource", resource), zap.Error(err))
-		return "", nil, err
-	}
-	host, err := runningGatewayHost(hosts, states, resource)
-	if err != nil {
-		log.Debug("SMBManager.servingNode: serving node unclear", zap.String("resource", resource), zap.Error(err))
-		return "", nil, err
-	}
-	if host == "" {
-		log.Debug("SMBManager.servingNode: gateway not running", zap.String("resource", resource))
-		return "", nil, fmt.Errorf("SMB gateway %s is not running; start it first: its shares and users live on its state volume, which only the serving node has mounted", resource)
-	}
-	log.Debug("SMBManager.servingNode: found", zap.String("resource", resource), zap.String("host", host), zap.Strings("hosts", hosts))
-	return host, hosts, nil
-}
-
-// readOn returns what cmd prints on host.
-func (s *SMBManager) readOn(ctx context.Context, host, cmd string) (string, error) {
-	log := s.log()
-	reader, ok := s.deployment.(HostOutputReader)
-	if !ok {
-		log.Debug("SMBManager.readOn: deployment client cannot return output")
-		return "", fmt.Errorf("deployment client cannot read node output")
-	}
-	start := time.Now()
-	out, err := reader.ExecOutput(ctx, []string{host}, scriptCmd(cmd))
-	if err != nil {
-		log.Debug("SMBManager.readOn: exec failed", zap.String("host", host), zap.Duration("took", time.Since(start)), zap.Error(err))
-		return "", err
-	}
-	text, ok := out[host]
-	if !ok {
-		log.Debug("SMBManager.readOn: host did not answer", zap.String("host", host), zap.Duration("took", time.Since(start)))
-		return "", fmt.Errorf("%s did not answer", host)
-	}
-	log.Debug("SMBManager.readOn: read", zap.String("host", host), zap.Int("output_len", len(text)), zap.Duration("took", time.Since(start)))
-	return text, nil
+	return s.gatewayServingNode(ctx, resource, "SMB gateway", "its shares and users")
 }
 
 // ListSMBShares lists the shares of a running SMB gateway.

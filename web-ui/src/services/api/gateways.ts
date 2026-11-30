@@ -145,6 +145,32 @@ export const gatewaysApi = (request: RequestFn) => ({
       body: JSON.stringify({ resource, user }),
     }),
 
+  // Sync gateway. Clients can only be read or changed while the gateway
+  // runs: their token hashes live on its state volume.
+  createSyncGateway: (data: { resource: string; serviceIp: string; port?: number }) =>
+    request<ApiResponse & { configPath: string; url: string; fingerprint: string }>('/gateways/sync', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    }),
+
+  listSyncClients: (resource: string) =>
+    request<ApiResponse & { clients?: string[]; url?: string; fingerprint?: string }>(
+      '/gateways/sync/clients:list',
+      { method: 'POST', body: JSON.stringify({ resource }) },
+    ),
+
+  addSyncClient: (resource: string, name: string) =>
+    request<ApiResponse & { token: string; url: string; fingerprint: string }>(
+      '/gateways/sync/clients:add',
+      { method: 'POST', body: JSON.stringify({ resource, name }) },
+    ),
+
+  removeSyncClient: (resource: string, name: string) =>
+    request<ApiResponse>('/gateways/sync/clients:remove', {
+      method: 'POST',
+      body: JSON.stringify({ resource, name }),
+    }),
+
   deleteGateway: (id: string) =>
     request<ApiResponse>(`/gateways/${id}`, { method: 'DELETE' }),
 

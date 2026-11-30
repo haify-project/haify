@@ -102,7 +102,7 @@ export function GatewaysPage() {
 
   const list = useMemo(() => gateways?.gateways ?? [], [gateways]);
   const counts = useMemo(() => {
-    const c: Record<GwKind, number> = { nfs: 0, iscsi: 0, nvme: 0, smb: 0 };
+    const c: Record<GwKind, number> = { nfs: 0, iscsi: 0, nvme: 0, smb: 0, sync: 0 };
     for (const g of list) c[gwKind(g.type)] += 1;
     return c;
   }, [list]);
@@ -154,6 +154,9 @@ export function GatewaysPage() {
                 <DropdownMenuItem onSelect={() => openCreate('smb')}>
                   SMB share
                 </DropdownMenuItem>
+                <DropdownMenuItem onSelect={() => openCreate('sync')}>
+                  Directory sync
+                </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </>
@@ -171,6 +174,7 @@ export function GatewaysPage() {
           { value: 'iscsi', label: 'iSCSI', count: counts.iscsi },
           { value: 'nvme', label: 'NVMe-oF', count: counts.nvme },
           { value: 'smb', label: 'SMB', count: counts.smb },
+          { value: 'sync', label: 'Sync', count: counts.sync },
         ]}
       />
       <div className="mt-4 mb-3">

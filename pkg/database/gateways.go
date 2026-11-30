@@ -20,6 +20,7 @@ const (
 	GatewayTypeISCSI  GatewayType = "iscsi"
 	GatewayTypeNVMEOF GatewayType = "nvmeof"
 	GatewayTypeSMB    GatewayType = "smb"
+	GatewayTypeSync   GatewayType = "sync"
 )
 
 // Gateway represents a storage gateway

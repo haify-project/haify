@@ -56,7 +56,12 @@ func startRemote(t *testing.T, maxRole mcpauth.Role, public string) *remoteEnv {
 		done <- ServeHTTP(ctx, mock, zap.NewNop(), Options{Version: "test"},
 			HTTPOptions{Listen: addr, Tokens: store, MaxRole: maxRole, PublicURL: public})
 	}()
-	t.Cleanup(func() { cancel(); <-done })
+	t.Cleanup(func() {
+		cancel()
+		if err := <-done; err != nil {
+			t.Logf("server stopped: %v", err)
+		}
+	})
 	// Startup can take seconds under the race detector with the suite running.
 	for deadline := time.Now().Add(20 * time.Second); time.Now().Before(deadline); {
 		if resp, err := http.Get("http://" + addr + "/healthz"); err == nil {

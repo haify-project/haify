@@ -1597,7 +1597,9 @@ loaded on the nodes at creation and added to
 **What clients need.** Windows has a built-in iSCSI initiator and a limited
 NFSv3 client. macOS has a built-in NFS client and no iSCSI initiator. Both
 have SMB built in (see [SMB](#smb-gateways) below). Pick the protocol by what
-the client can mount.
+the client can mount. A machine that should keep working while it cannot
+reach the cluster (a laptop, a branch office over a flaky link) needs a
+[sync gateway](#sync-gateways) instead.
 
 **What creation checks.** Every gateway needs the OCF agents from
 `resource-agents-extra` (Ubuntu) or `resource-agents` (Debian, EL). Each type
@@ -1609,6 +1611,7 @@ also needs:
 | iSCSI | `targetcli` | `targetcli-fb` (Debian/Ubuntu), `targetcli` (EL) |
 | NVMe-oF | kernel modules, loaded at creation | `linux-modules-extra` on Ubuntu cloud kernels |
 | SMB | `smbd`, `smbpasswd`, `smbcontrol`, `pdbedit`; the distribution's `smbd` not running | `samba` |
+| Sync | `/opt/haify/bin/haify-sync` | `scripts/deploy-all.sh` and the installer put it there |
 
 If anything is missing, creation fails and lists what is missing and what to
 install. No config is written.
@@ -1673,6 +1676,90 @@ How it is built, and what that means:
   conversation is stored in its transcript. Use the CLI or the web UI. The
   password crosses the API the way a CHAP secret does, so use `[tls]`.
 - Removing a share keeps its data; deleting the gateway keeps the volume.
+
+### Sync gateways
+
+A directory that Mac, Windows and Linux machines keep a complete copy of on
+their own disk with `haify-sync`. Each machine reads and writes its copy at
+local speed, keeps working while it cannot reach the cluster, and exchanges
+what changed on either side when it can. The cluster's copy fails over with
+the resource like any other gateway.
+
+On the cluster:
+
+```bash
+haify gateway sync create --resource docs --service-ip 192.0.2.220/24 [--port 3378]
+haify gateway sync client add macbook --resource docs    # prints the join command, token shown once
+haify gateway sync client list --resource docs
+haify gateway sync client remove macbook --resource docs
+```
+
+On each machine, with the `haify-sync` binary for it (`make sync-clients`
+builds macOS, Windows and Linux, amd64 and arm64; releases carry them as
+`haify-sync-<os>-<arch>`):
+
+```bash
+haify-sync join ~/Docs --server https://192.0.2.220:3378 \
+    --fingerprint sha256:… --token hs_…
+haify-sync install ~/Docs     # background: launchd agent, systemd --user unit, or Windows service
+haify-sync status ~/Docs
+haify-sync uninstall ~/Docs   # stops syncing; the files stay
+```
+
+`join` pins the gateway's certificate by the fingerprint `client add` prints.
+Without `--fingerprint` it pins the certificate it is shown and prints it to
+compare. A directory that already holds files is merged: identical files are
+matched, different ones become conflict copies. On Windows, `install` needs an
+administrator prompt and the service logs to `<dir>\.haify-sync\haify-sync.log`.
+On Linux, `loginctl enable-linger <user>` keeps the unit running while the user
+is logged out.
+
+How changes meet:
+
+- **Every change on the gateway gets a version.** A machine sends the version
+  it last saw with each upload and delete. The gateway refuses a change made
+  against an older version, so two machines cannot overwrite each other unseen.
+- **Edited in two places: both are kept.** The machine that reaches the
+  gateway second keeps its version as
+  `report (conflict <machine> 2026-11-30 150405).txt` next to the other and
+  uploads it; every machine ends up with both. `haify-sync status` lists the
+  conflict copies that still exist.
+- **Edited in one place, deleted in another: the edit wins**, and the file
+  comes back where it was deleted.
+- **Files deleted because another machine deleted them** go to
+  `<dir>/.haify-sync/trash/<date>/` for 30 days first.
+- **A directory deleted while another machine added to it** stays, with the
+  new files.
+- **Names every platform can hold.** The gateway refuses paths Windows cannot
+  create (`<>:"|?*`, a trailing dot or space, `CON`, `NUL`, `COM1`…), and a
+  second path that differs from an existing one only in case, which macOS and
+  Windows could not keep apart. Names are stored in Unicode NFC, so a name
+  typed on a Mac is the same name on Windows. A machine reports the files it
+  cannot sync with `haify-sync run <dir> --once`; symlinks are not synced.
+- **Not synced:** `.DS_Store`, `Thumbs.db`, `desktop.ini`, `._*` and office
+  lock files (`~$*`, `.~lock.*`). The execute bit is carried from macOS and
+  Linux; Windows keeps the one the gateway has.
+
+How it is built:
+
+- **One server per gateway**, `haify-syncd@<resource>.service` (`haify-sync
+  serve`), bound to the service IP over HTTPS. The service IP comes up before
+  it, as for SMB.
+- **Its state is on the gateway's state volume**: the index of every path and
+  version, the machines' token hashes and the TLS certificate. The node that
+  takes over serves the same versions under the same certificate. Machines see
+  the gateway disappear for the length of the failover, keep working locally,
+  and catch up when it answers; nothing they wrote in between is lost.
+- **The files are plain files** on the data volume, under
+  `/srv/gateway-exports/<resource>` on the serving node. At every start the
+  server compares the directory with its index and records what changed there
+  by other means, such as a snapshot restore.
+- **Tokens are kept as hashes.** The token itself is shown once, by
+  `client add`. Adding or removing a machine applies without a restart.
+  Removing one leaves its copy where it is, no longer synced.
+- Client changes are picked up from filesystem notifications within about two
+  seconds, and changes on the gateway reach clients through a long poll. A full
+  pass runs at least every five minutes.
 
 
 ---

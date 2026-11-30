@@ -12,13 +12,14 @@ import (
 func gatewayCommand() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "gateway",
-		Short: "Gateway management (iSCSI, NFS, NVMe-oF)",
+		Short: "Gateway management (NFS, iSCSI, NVMe-oF, SMB, directory sync)",
 	}
 
 	cmd.AddCommand(gatewayISCSI())
 	cmd.AddCommand(gatewayNFS())
 	cmd.AddCommand(gatewayNVMe())
 	cmd.AddCommand(gatewaySMB())
+	cmd.AddCommand(gatewaySync())
 	cmd.AddCommand(gatewayList())
 	cmd.AddCommand(gatewayGet())
 	cmd.AddCommand(gatewayStatus())

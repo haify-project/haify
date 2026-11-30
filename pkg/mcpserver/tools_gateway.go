@@ -167,6 +167,7 @@ func (s *Server) registerGatewayTools(srv *mcp.Server) {
 	s.registerISCSIConfig(srv)
 	s.registerNVMeConfig(srv)
 	s.registerSMB(srv)
+	s.registerSync(srv)
 }
 
 func (s *Server) registerGatewayLifecycle(srv *mcp.Server) {

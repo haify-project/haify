@@ -63,6 +63,9 @@ jobs:
       - name: Installer bundle
         run: ./scripts/build-bundle.sh dist "${GITHUB_REF#refs/tags/}"
 
+      - name: haify-sync clients
+        run: ./scripts/build-sync-clients.sh dist
+
       - name: Release
         uses: softprops/action-gh-release@v2
         with:
@@ -72,3 +75,4 @@ jobs:
             dist/haify-bundle-linux-amd64.tar.gz
             dist/haify-bundle-linux-amd64.tar.gz.sha256
             dist/install.sh
+            dist/haify-sync-*

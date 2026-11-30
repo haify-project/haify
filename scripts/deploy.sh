@@ -118,7 +118,7 @@ if [ "$BUILD" = true ]; then
         log_step "Building binaries for ${TARGET_OS}/${arch}..."
         GOOS="$TARGET_OS" GOARCH="$arch" CGO_ENABLED=0 make build AI="$AI" 2>&1 | tail -3
         mkdir -p "bin/${TARGET_OS}-${arch}"
-        cp bin/haify-controller bin/haify "bin/${TARGET_OS}-${arch}/"
+        cp bin/haify-controller bin/haify bin/haify-sync "bin/${TARGET_OS}-${arch}/"
         if [ "$AI" = 1 ]; then cp bin/haify-ai bin/haify-mcp "bin/${TARGET_OS}-${arch}/"; fi
     done
 fi
@@ -164,6 +164,12 @@ for host in ${HOSTS//,/ }; do
             ssh "$host" "sudo install -m755 /tmp/haify-controller $unit_bin"
         fi
         ssh "$host" "rm -f /tmp/haify-controller"
+        # The sync gateway's server. A running one keeps its old binary until
+        # the gateway next starts (a move or a stop/start).
+        if [ -f "$(bin_dir "$host")/haify-sync" ]; then
+            scp -q "$(bin_dir "$host")/haify-sync" "$host:/tmp/haify-sync"
+            ssh "$host" "sudo install -m755 /tmp/haify-sync /opt/haify/bin/haify-sync && rm -f /tmp/haify-sync"
+        fi
     fi
 
     if [ "$AI" = 1 ] && [ "$CLI_ONLY" = false ]; then

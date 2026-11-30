@@ -24,6 +24,7 @@ import {
 } from '@/components/ui/select';
 import { type GwKind } from './protocol';
 import { CreateSMBForm } from './CreateSMBForm';
+import { CreateSyncForm } from './SyncGateway';
 
 // ==================== Create Dialog ====================
 
@@ -44,18 +45,19 @@ export function CreateGatewayDialog({
         <DialogHeader>
           <DialogTitle>Create Gateway</DialogTitle>
           <DialogDescription>
-            Expose a DRBD resource via NFS, iSCSI, NVMe-oF or SMB.
+            Expose a DRBD resource via NFS, iSCSI, NVMe-oF, SMB or directory sync.
           </DialogDescription>
         </DialogHeader>
         <Tabs
           value={type ?? 'nfs'}
           onValueChange={(v) => onTypeChange(v as GwKind)}
         >
-          <TabsList className="grid w-full grid-cols-4">
+          <TabsList className="grid w-full grid-cols-5">
             <TabsTrigger value="nfs">NFS</TabsTrigger>
             <TabsTrigger value="iscsi">iSCSI</TabsTrigger>
             <TabsTrigger value="nvme">NVMe</TabsTrigger>
             <TabsTrigger value="smb">SMB</TabsTrigger>
+            <TabsTrigger value="sync">Sync</TabsTrigger>
           </TabsList>
           <TabsContent value="nfs">
             <CreateNFSForm resources={resources} onCreated={onCreated} />
@@ -68,6 +70,9 @@ export function CreateGatewayDialog({
           </TabsContent>
           <TabsContent value="smb">
             <CreateSMBForm resources={resources} onCreated={onCreated} />
+          </TabsContent>
+          <TabsContent value="sync">
+            <CreateSyncForm resources={resources} onCreated={onCreated} />
           </TabsContent>
         </Tabs>
       </DialogContent>

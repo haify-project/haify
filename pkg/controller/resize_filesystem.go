@@ -19,8 +19,8 @@ import (
 // Growing a volume grows the backing volumes and the DRBD device. A
 // filesystem on that device keeps its size until it is grown too, and who
 // does that depends on who mounted it. A Pod's node, a hypervisor or a client
-// of an iSCSI target grows its own. The filesystem of an NFS or SMB gateway
-// is mounted by the gateway's promoter on a storage node, where nobody else
+// of an iSCSI target grows its own. The filesystem of an NFS, SMB or sync
+// gateway is mounted by the gateway's promoter on a storage node, where nobody else
 // reaches it: the export would go on showing the old size for ever. So for a
 // resource with such a gateway the resize grows the filesystem as well, online,
 // on the node that has it mounted — the one where the resource is Primary. A
@@ -69,7 +69,7 @@ want=@WANT@
 force=@FORCE@
 say() { echo "fs=$1"; [ -z "$2" ] || echo "detail=$(echo "$2" | tr '\n' ' ')"; exit 0; }
 gw=none
-for t in nfs smb; do
+for t in nfs smb sync; do
   if ls /etc/drbd-reactor.d/haify-$t-$res.toml* >/dev/null 2>&1; then gw=$t; break; fi
 done
 echo "gateway=$gw"
@@ -253,7 +253,7 @@ func resizeIncomplete(resource string, err error) string {
 		resource, err)
 }
 
-// fileGatewayRecorded reports whether the controller has an NFS or SMB
+// fileGatewayRecorded reports whether the controller has an NFS, SMB or sync
 // gateway on record for resource. The nodes' promoter configs are what
 // decides; the record only stands in for a node that did not answer.
 func (rm *ResourceManager) fileGatewayRecorded(ctx context.Context, resource string) bool {
@@ -261,7 +261,7 @@ func (rm *ResourceManager) fileGatewayRecorded(ctx context.Context, resource str
 		return false
 	}
 	gw, err := rm.controller.db.GetGatewayByResource(ctx, resource)
-	recorded := err == nil && gw != nil && (gw.Type == database.GatewayTypeNFS || gw.Type == database.GatewayTypeSMB)
+	recorded := err == nil && gw != nil && (gw.Type == database.GatewayTypeNFS || gw.Type == database.GatewayTypeSMB || gw.Type == database.GatewayTypeSync)
 	rm.resourcesLog().Debug("fileGatewayRecorded: read record", zap.String("resource", resource), zap.Bool("recorded", recorded), zap.Error(err))
 	return recorded
 }

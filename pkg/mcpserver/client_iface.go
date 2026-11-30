@@ -85,6 +85,8 @@ type ControllerClient interface {
 	AddSMBShare(ctx context.Context, resource string, share *haifypb.SMBShareInfo) error
 	RemoveSMBShare(ctx context.Context, resource, name string) error
 	ListSMBUsers(ctx context.Context, resource string) ([]string, error)
+	CreateSyncGateway(ctx context.Context, req *haifypb.CreateSyncGatewayRequest) (*haifypb.CreateSyncGatewayResponse, error)
+	ListSyncClients(ctx context.Context, resource string) (*haifypb.ListSyncClientsResponse, error)
 	StartGateway(ctx context.Context, id string) error
 	StopGateway(ctx context.Context, id string) error
 	DeleteGateway(ctx context.Context, id string) error
