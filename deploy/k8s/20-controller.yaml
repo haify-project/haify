@@ -108,7 +108,7 @@ spec:
           volumeMounts:
             - { name: socket-dir, mountPath: /csi }
         - name: plugin
-          image: haify-csi:latest
+          image: ghcr.io/haify-project/haify-csi:latest
           imagePullPolicy: IfNotPresent
           command: ["/usr/local/bin/haify-csi", "controller"]
           args:

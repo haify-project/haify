@@ -141,9 +141,8 @@ EOF
 		return 0
 	fi
 	note "wrote $out/values.yaml. Kubernetes node names must equal the Haify node names. Then:"
-	note "  docker build -f Dockerfile.csi -t <registry>/haify-csi:<tag> .   # in the Haify source tree; push it"
-	note "  helm install haify-csi $DEPLOY_DIR/helm/haify-csi -n kube-system -f $out/values.yaml \\"
-	note "    --set image.repository=<registry>/haify-csi --set image.tag=<tag>"
+	note "  helm install haify-csi $DEPLOY_DIR/helm/haify-csi -n kube-system -f $out/values.yaml"
+	note "  # defaults to ghcr.io/haify-project/haify-csi:latest (override with --set image.repository=... --set image.tag=...)"
 }
 
 integrate_nomad() {

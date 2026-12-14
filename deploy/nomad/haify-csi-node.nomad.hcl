@@ -11,7 +11,7 @@ job "haify-csi-node" {
       driver = "docker"
 
       config {
-        image      = "haify-csi:latest"
+        image      = "ghcr.io/haify-project/haify-csi:latest"
         command    = "/usr/local/bin/haify-csi"
         privileged = true
         args = [

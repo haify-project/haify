@@ -41,14 +41,18 @@ namespace `haify-ai`).
 - The Haify pool named in the StorageClass exists on at least as many of those
   nodes as the StorageClass asks for `replicas` (`haify pool create --name vg0 ...`).
 
-## Build the image
+## Image
 
-Both plugin containers use `haify-csi:latest` with `imagePullPolicy: IfNotPresent`,
-so the image must already be on every node. Or push it to a registry and use
-that image name in `20-controller.yaml` / `30-node.yaml`:
+Both plugin containers pull the published multi-arch (`linux/amd64` and
+`linux/arm64`) image `ghcr.io/haify-project/haify-csi:latest` (versioned tags
+such as `:v1.20.1` are published alongside each release).
 
-    docker build -f Dockerfile.csi -t haify-csi:latest .
-    docker save haify-csi:latest | sudo k3s ctr images import -    # on each k3s node
+For air-gapped clusters or custom builds, build locally from `Dockerfile.csi`
+and import onto each node (or push to an internal registry and update the
+image in `20-controller.yaml` / `30-node.yaml`):
+
+    docker build -f Dockerfile.csi -t ghcr.io/haify-project/haify-csi:latest .
+    docker save ghcr.io/haify-project/haify-csi:latest | sudo k3s ctr images import -    # on each k3s node
 
 `Dockerfile.csi` cross-compiles for `--platform`, so `docker buildx build
 --platform linux/amd64,linux/arm64 ...` works from either architecture.

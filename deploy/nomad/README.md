@@ -34,12 +34,13 @@ another one with the data.
   allocations so the job can claim the volume elsewhere; with ACLs off, Nomad
   2.0 servers refuse their own release request ("Permission denied" in the
   server log) and the job waits on its volume until the lost client returns.
-- The image on every client. Build it from the repository's `Dockerfile.csi`
-  and load it, or push it to a registry the clients use:
+- The plugin image `ghcr.io/haify-project/haify-csi:latest` (`linux/amd64` and
+  `linux/arm64`) is pulled automatically by default. For offline clusters, build
+  from `Dockerfile.csi` and load it onto each client:
 
   ```bash
-  docker build -f Dockerfile.csi -t haify-csi:latest .
-  docker save haify-csi:latest | ssh client1 docker load
+  docker build -f Dockerfile.csi -t ghcr.io/haify-project/haify-csi:latest .
+  docker save ghcr.io/haify-project/haify-csi:latest | ssh client1 docker load
   ```
 
 ## Install

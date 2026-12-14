@@ -15,8 +15,9 @@ is in use.
   [DRBD on Kubernetes nodes](../../../docs/kubernetes-drbd.md)). When the
   StorageClass sets `allowRemoteVolumeAccess: "true"`, a node with no replica
   of its own can still use a volume; it reads and writes over the network.
-- The `haify-csi` image on every node, or in a registry (`image.repository`).
-  `deploy/k8s/README.md` shows how to build it.
+- Nodes can pull `ghcr.io/haify-project/haify-csi` (`linux/amd64` and
+  `linux/arm64`), or have the image preloaded / mirrored (`image.repository`).
+  `deploy/k8s/README.md` shows how to build it locally for air-gapped clusters.
 - For shared filesystems (`ReadWriteMany`): a range of free addresses in a
   network the storage nodes are attached to and every Kubernetes node can
   reach, and the NFS server on the storage nodes. See
@@ -53,7 +54,7 @@ entry loses its name and every other field.
 | `controller.address` | (required) | The Haify controller's IP |
 | `controller.port` | `3374` | Its gRPC port |
 | `token.existingSecret` / `token.value` | | API token, when the controller requires one |
-| `image.repository`, `image.tag`, `image.pullPolicy` | `haify-csi`, `latest`, `IfNotPresent` | The plugin image |
+| `image.repository`, `image.tag`, `image.pullPolicy` | `ghcr.io/haify-project/haify-csi`, `latest`, `IfNotPresent` | The plugin image (`amd64` and `arm64`) |
 | `storageClasses` | one class `haify` on pool `vg0`, 2 replicas | `name`, `pool`, `replicas`, `default`, `reclaimPolicy`, `volumeBindingMode`, `allowVolumeExpansion`, and any other driver `parameters` |
 | `volumeAttributesClasses` | none | VolumeAttributesClasses to create, each a `name` and `parameters` (`replicas`, `resourceProfile`, `readIOPS`, `writeIOPS`, `readBytesPerSecond`, `writeBytesPerSecond`). Needs Kubernetes 1.34+ |
 | `nodePlugin.qosInterval` | `30s` | How often the node plugin re-reads the I/O limits of published volumes, so a changed class reaches running Pods. `0s` applies limits only at publish |

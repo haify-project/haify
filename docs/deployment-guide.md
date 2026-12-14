@@ -537,10 +537,12 @@ The Kubernetes nodes must be the DRBD storage nodes (the node plugin promotes
 and mounts DRBD on the host). The controller runs outside Kubernetes and is
 reached at an IP or VIP on port 3374.
 
-1. Build the image for the node architecture and import it on every node:
+1. The CSI manifests and Helm chart pull the published multi-arch image
+   `ghcr.io/haify-project/haify-csi:latest` (`linux/amd64` and `linux/arm64`)
+   automatically. For air-gapped clusters, build and import it on every node:
    ```bash
-   docker build -f Dockerfile.csi --platform linux/<arch> -t haify-csi:latest .
-   docker save haify-csi:latest -o haify-csi.tar
+   docker build -f Dockerfile.csi --platform linux/<arch> -t ghcr.io/haify-project/haify-csi:latest .
+   docker save ghcr.io/haify-project/haify-csi:latest -o haify-csi.tar
    sudo k3s ctr images import haify-csi.tar      # or ctr -n k8s.io images import
    ```
    Where `registry.k8s.io` is unreachable, pull the sidecars from a mirror,

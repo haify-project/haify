@@ -19,7 +19,7 @@ job "haify-csi-controller" {
       driver = "docker"
 
       config {
-        image   = "haify-csi:latest"
+        image   = "ghcr.io/haify-project/haify-csi:latest"
         command = "/usr/local/bin/haify-csi"
         args = [
           "controller",

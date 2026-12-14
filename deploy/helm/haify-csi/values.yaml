@@ -12,7 +12,7 @@ token:
   value: ""
 
 image:
-  repository: haify-csi
+  repository: ghcr.io/haify-project/haify-csi
   tag: latest
   pullPolicy: IfNotPresent
 

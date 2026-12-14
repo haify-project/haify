@@ -353,12 +353,13 @@ curl -sfL https://get.k3s.io | K3S_URL=https://<server-ip>:6443 K3S_TOKEN=<token
 
 ### Images
 
-The `haify-csi` image must match the node architecture. `Dockerfile.csi`
-cross-compiles both plugins in its build stage:
+The published `ghcr.io/haify-project/haify-csi` image ships multi-arch
+(`linux/amd64` and `linux/arm64`). For offline clusters, `Dockerfile.csi`
+cross-compiles for `--platform`:
 
 ```bash
-docker build -f Dockerfile.csi --platform linux/<arch> -t haify-csi:latest .
-docker save haify-csi:latest -o haify-csi.tar
+docker build -f Dockerfile.csi --platform linux/<arch> -t ghcr.io/haify-project/haify-csi:latest .
+docker save ghcr.io/haify-project/haify-csi:latest -o haify-csi.tar
 sudo k3s ctr images import haify-csi.tar        # on every node
 ```
 

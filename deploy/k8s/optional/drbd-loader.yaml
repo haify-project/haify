@@ -38,7 +38,7 @@ spec:
         - operator: Exists
       initContainers:
         - name: prepare
-          image: haify-csi:latest
+          image: ghcr.io/haify-project/haify-csi:latest
           imagePullPolicy: IfNotPresent
           command:
             - /usr/local/bin/haify-csi
@@ -66,7 +66,7 @@ spec:
             - { name: usr-src, mountPath: /usr/src, readOnly: true }
             - { name: tmp, mountPath: /tmp }
         - name: bring-up
-          image: haify-csi:latest
+          image: ghcr.io/haify-project/haify-csi:latest
           imagePullPolicy: IfNotPresent
           command: [/usr/local/bin/haify-csi, drbd-module, bring-up, --state-dir=/run/haify-drbd-loader]
           securityContext: { privileged: true }
@@ -74,7 +74,7 @@ spec:
             - { name: state, mountPath: /run/haify-drbd-loader }
       containers:
         - name: drbd
-          image: haify-csi:latest
+          image: ghcr.io/haify-project/haify-csi:latest
           imagePullPolicy: IfNotPresent
           command: [/usr/local/bin/haify-csi, drbd-module, hold, --min-version=9.2.0]
           readinessProbe:

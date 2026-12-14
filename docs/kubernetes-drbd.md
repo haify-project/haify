@@ -259,6 +259,6 @@ the node plugin wait for DRBD, add this init container to the DaemonSet in
 ```yaml
       initContainers:
         - name: wait-for-drbd
-          image: haify-csi:latest
+          image: ghcr.io/haify-project/haify-csi:latest
           command: [/usr/local/bin/haify-csi, drbd-module, wait, --min-version=9.2.0]
 ```
