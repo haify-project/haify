@@ -1,206 +1,522 @@
-{% extends "main.html" %}
-
-{% block tabs %}
-{{ super() }}
-{% import "partials/cases.html" as cases %}
 {% import "partials/hero.html" as hero %}
-<div class="haify-home">
+{% import "partials/cases.html" as cases %}
+<!doctype html>
+<html lang="en" data-theme="light" data-lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Haify — Storage that keeps working when a server dies</title>
+<meta name="description" content="{{ config.site_description }}" />
+<link rel="icon" type="image/svg+xml" href="{{ 'assets/images/favicon.svg' | url }}" />
+<link rel="canonical" href="{{ config.site_url }}" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Haify" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Haify — Storage that keeps working when a server dies" />
+<meta property="og:description" content="{{ config.site_description }}" />
+<meta property="og:url" content="{{ config.site_url }}" />
+<meta property="og:image" content="{{ config.site_url }}assets/images/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Haify — Storage that keeps working when a server dies" />
+<meta name="twitter:description" content="{{ config.site_description }}" />
+<meta name="twitter:image" content="{{ config.site_url }}assets/images/og.png" />
+<script>
+(function () {
+  var r = document.documentElement;
+  try {
+    var sp = new URLSearchParams(location.search);
+    var qt = sp.get('theme');
+    var t = qt || localStorage.getItem('haify-theme') || 'light';
+    r.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+    var ql = sp.get('lang');
+    var l = ql || localStorage.getItem('haify-lang') || 'en';
+    l = l === 'zh' ? 'zh' : 'en';
+    r.setAttribute('data-lang', l);
+    r.setAttribute('lang', l === 'zh' ? 'zh-CN' : 'en');
+  } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="{{ 'assets/stylesheets/landing.css' | url }}" />
+</head>
+<body>
+<div class="page-backdrop" aria-hidden="true"></div>
 
-  <section class="haify-hero">
-    <div class="haify-wrap">
-      <p class="haify-eyebrow">Open-source shared storage · <b>Sync replication · Auto failover</b> · Apache 2.0</p>
-      <h1>Storage that keeps working<br>when a server <span class="em">dies</span>.</h1>
-      <p class="haify-lede">
-        Haify writes every block to more than one Linux server at the same time.
-        If a machine fails, another one takes over automatically — your
-        <b>VMs, containers, shared folders and databases</b> keep their data and carry on.
-      </p>
-      <div class="haify-actions">
-        <a class="haify-btn haify-btn--primary" href="#start">▸ Quick start</a>
-        <a class="haify-btn" href="{{ 'deployment-guide/' | url }}">Deployment guide</a>
-        <a class="haify-btn" href="https://github.com/haify-project/haify">GitHub</a>
+<nav class="nav" aria-label="Primary">
+  <div class="wrap nav-in">
+    <a class="brand" href="{{ '' | url }}">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="28" height="28" rx="7" stroke="var(--accent)" stroke-width="1.8"/>
+        <path d="M9 11.5h14M9 16h14M9 20.5h9" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="23" cy="20.5" r="1.8" fill="var(--amber)"/>
+      </svg>
+      <span>Haify</span>
+    </a>
+
+    <div class="nav-links">
+      <a href="#cases"><span data-l="en">Use cases</span><span data-l="zh">使用场景</span></a>
+      <a href="#why"><span data-l="en">Why Haify</span><span data-l="zh">为什么选它</span></a>
+      <a href="#compare"><span data-l="en">Compare</span><span data-l="zh">方案对比</span></a>
+      <a href="#start"><span data-l="en">Quick start</span><span data-l="zh">快速开始</span></a>
+      <a href="#faq"><span data-l="en">FAQ</span><span data-l="zh">常见问题</span></a>
+    </div>
+
+    <div class="nav-actions">
+      <button id="lang-btn" class="btn btn-sm" type="button" aria-label="Switch language">
+        <span data-l="en">中文</span><span data-l="zh">EN</span>
+      </button>
+      <button id="theme-btn" class="btn btn-sm btn-icon" type="button" aria-label="Toggle light or dark theme" title="Toggle theme">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+      <a class="btn btn-sm nav-gh" href="https://github.com/haify-project/haify">GitHub</a>
+      <a class="btn btn-sm" data-l="en" href="{{ 'user-guide/' | url }}">Docs</a>
+      <a class="btn btn-sm" data-l="zh" href="{{ 'zh/' | url }}">文档</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <!-- HERO: Asymmetric 2-col split -->
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">
+            <span class="dot" aria-hidden="true"></span>
+            <span data-l="en">Open-source shared storage · Apache 2.0</span>
+            <span data-l="zh">开源共享存储 · Apache 2.0</span>
+          </p>
+          <h1>
+            <span data-l="en">Storage that keeps working when a server <span class="em">dies</span>.</span>
+            <span data-l="zh">坏一台机器，<br>数据<span class="em">一点不丢</span>。</span>
+          </h1>
+          <p class="hero-sub">
+            <span data-l="en">Turn local disks inside ordinary Linux servers into shared storage. Lose a machine, and another takes over automatically.</span>
+            <span data-l="zh">把普通 Linux 服务器的本地硬盘变成共享存储。一台宕机，另一台自动接管，虚拟机、容器和文件继续照常跑。</span>
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#start">
+              <span data-l="en">Quick start</span>
+              <span data-l="zh">快速开始</span>
+            </a>
+            <a class="btn" href="{{ 'deployment-guide/' | url }}">
+              <span data-l="en">Deployment guide</span>
+              <span data-l="zh">部署指南</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="stage" aria-label="Interactive storage schematic">
+          <div class="stage-head">
+            <div class="stage-tabs" role="tablist" aria-label="Diagram view">
+              <button class="stage-tab" type="button" role="tab" id="tab-failover" aria-selected="true" aria-controls="panel-failover">
+                <span data-l="en">Live failover</span>
+                <span data-l="zh">实时故障接管</span>
+              </button>
+              <button class="stage-tab" type="button" role="tab" id="tab-topology" aria-selected="false" aria-controls="panel-topology">
+                <span data-l="en">Cluster topology</span>
+                <span data-l="zh">无代理架构</span>
+              </button>
+            </div>
+            <span class="stage-badge">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span data-l="en">DRBD 9 sync</span>
+              <span data-l="zh">DRBD 9 同步复制</span>
+            </span>
+          </div>
+
+          <div class="stage-body">
+            <div id="panel-failover" class="stage-panel" role="tabpanel" aria-labelledby="tab-failover">
+              {{ hero.scene() }}
+            </div>
+            <div id="panel-topology" class="stage-panel" role="tabpanel" aria-labelledby="tab-topology" hidden>
+              <svg class="topo-svg" viewBox="0 0 980 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One Self-HA Go controller managing three Linux nodes over SSH with cross-rack DRBD 9 synchronous replication.">
+                <defs>
+                  <marker id="topo-arw" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                    <path d="M0,0 L6,3 L0,6" class="t-arrow" stroke-width="1.2"/>
+                  </marker>
+                </defs>
+                <rect x="380" y="18" width="220" height="58" rx="10" class="t-box"/>
+                <text x="490" y="42" class="t-ink" font-size="14" text-anchor="middle" font-weight="600">Haify Controller</text>
+                <text x="490" y="61" class="t-accent" font-size="11.5" text-anchor="middle">VIP 192.168.1.250 · Self-HA</text>
+
+                <path d="M435 76 C 340 120, 210 132, 165 170" class="t-line"/>
+                <path d="M490 76 L 490 170" class="t-line"/>
+                <path d="M545 76 C 640 120, 770 132, 815 170" class="t-line"/>
+                <text x="295" y="124" class="t-mute" font-size="11.5">SSH · Agentless</text>
+
+                <g font-size="13">
+                  <rect x="75" y="172" width="180" height="118" rx="10" class="t-panel"/>
+                  <text x="94" y="198" class="t-ink" font-weight="600">node-1 · rack A</text>
+                  <rect x="94" y="212" width="142" height="28" rx="6" class="t-chip"/>
+                  <circle class="t-pulse t-accent" cx="107" cy="226" r="3.5"/>
+                  <text x="118" y="230" class="t-accent" font-size="12">data · UpToDate</text>
+                  <text x="94" y="268" class="t-mute" font-size="11.5">/dev/drbd0 · vg0</text>
+
+                  <rect x="400" y="172" width="180" height="118" rx="10" class="t-panel"/>
+                  <text x="419" y="198" class="t-ink" font-weight="600">node-2 · rack A</text>
+                  <rect x="419" y="212" width="142" height="28" rx="6" class="t-chip"/>
+                  <circle class="t-pulse t-accent" cx="432" cy="226" r="3.5"/>
+                  <text x="443" y="230" class="t-accent" font-size="12">data · UpToDate</text>
+                  <text x="419" y="268" class="t-mute" font-size="11.5">/dev/drbd0 · vg0</text>
+
+                  <rect x="725" y="172" width="180" height="118" rx="10" class="t-panel"/>
+                  <text x="744" y="198" class="t-ink" font-weight="600">node-3 · rack B</text>
+                  <rect x="744" y="212" width="142" height="28" rx="6" class="t-chip"/>
+                  <circle class="t-pulse t-accent" cx="757" cy="226" r="3.5"/>
+                  <text x="768" y="230" class="t-accent" font-size="12">data · UpToDate</text>
+                  <text x="744" y="268" class="t-mute" font-size="11.5">/dev/drbd0 · vg0</text>
+                </g>
+
+                <path class="t-flow" d="M255 230 L 400 230" marker-end="url(#topo-arw)"/>
+                <path class="t-flow" d="M580 230 L 725 230" marker-end="url(#topo-arw)"/>
+                <path class="t-flow2" d="M255 280 C 430 338, 550 338, 725 280" marker-end="url(#topo-arw)"/>
+                <text x="328" y="220" class="t-dim" font-size="11" text-anchor="middle">DRBD 9 Sync</text>
+                <text x="652" y="220" class="t-dim" font-size="11" text-anchor="middle">DRBD 9 Sync</text>
+                <text x="490" y="334" class="t-mute" font-size="11" text-anchor="middle">Fault-domain aware · cross-rack placement</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="stage-foot" id="stage-foot-failover">
+            <span id="haify-hero-caption">Apps use one address. Every write is kept on more than one server.</span>
+            <button id="haify-replay" class="stage-replay" type="button">
+              <span data-l="en">Replay</span>
+              <span data-l="zh">重播</span>
+            </button>
+          </div>
+          <div class="stage-foot" id="stage-foot-topology" hidden>
+            <span data-l="en">One Go binary connects over SSH. Storage keeps replicating even if the controller restarts.</span>
+            <span data-l="zh">单个 Go 控制器通过 SSH 编排，节点不装代理；控制器重启时底层数据依然正常读写同步。</span>
+          </div>
+        </div>
       </div>
 
-      <div class="haify-facts">
-        <div><div class="n"><b>&lt;0.1</b>s</div><div class="l">VM live migration pause</div></div>
-        <div><div class="n"><b>~30</b>s</div><div class="l">Kubernetes Pod failover</div></div>
-        <div><div class="n"><b>0</b></div><div class="l">Data loss on failover</div></div>
-        <div><div class="n"><b>5</b></div><div class="l">Gateways: NFS · SMB · iSCSI · NVMe · Sync</div></div>
+      <div class="metrics" aria-label="Key numbers">
+        <div class="metric">
+          <div class="metric-val"><b>&lt;0.1</b>s</div>
+          <div class="metric-lbl"><span data-l="en">VM live migration pause</span><span data-l="zh">虚拟机热迁移停顿</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-val"><b>~30</b>s</div>
+          <div class="metric-lbl"><span data-l="en">Kubernetes failover</span><span data-l="zh">K8s 故障接管</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-val"><b>0</b></div>
+          <div class="metric-lbl"><span data-l="en">Data loss on failover</span><span data-l="zh">故障切换数据丢失</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-val"><b>5</b></div>
+          <div class="metric-lbl"><span data-l="en">Built-in gateways (NFS · SMB · iSCSI · NVMe · Sync)</span><span data-l="zh">内置网关（NFS / SMB / iSCSI / NVMe / Sync）</span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 1: Use cases (6 illustrated cards) -->
+  <section id="cases" class="sec haify-cases">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>
+          <span data-l="en">What people use it for</span>
+          <span data-l="zh">大家拿它做什么</span>
+        </h2>
+        <p>
+          <span data-l="en">One pool of ordinary server disks, serving files, VMs, containers, databases and backups.</span>
+          <span data-l="zh">把普通服务器的本地盘聚成一份共享存储，覆盖日常几乎所有基础设施场景。</span>
+        </p>
       </div>
 
-      <figure class="haify-stage">
-        <div class="haify-stage-cap"><b>Live failover</b> / Every write lands on multiple servers · clients keep one address</div>
-        {{ hero.scene() }}
-        <figcaption>
-          <span id="haify-hero-caption" aria-live="polite"></span>
-          <button type="button" class="haify-replay" id="haify-replay">Replay</button>
-        </figcaption>
-      </figure>
+      <div class="cases-grid">
+        <article class="case-card">
+          <div class="case-art">{{ cases.share() }}</div>
+          <div class="case-body">
+            <h3>
+              <span data-l="en">Shared &amp; offline-synced folders</span>
+              <span data-l="zh">不断线的共享与离线同步目录</span>
+            </h3>
+            <p>
+              <span data-l="en">Serve NFS or SMB shares behind one floating IP, or keep local folders synced two-way across Mac, Windows and Linux even offline.</span>
+              <span data-l="zh">用同一个固定 IP 对外提供高可用 NFS / SMB 共享，或用 haify-sync 在 Mac、Windows、Linux 上离线读写并自动双向同步。</span>
+            </p>
+            <div class="case-links">
+              <a class="pill-link" href="{{ 'user-guide/' | url }}#10-gateways--exporting-to-clients">
+                <span data-l="en">Gateways guide</span><span data-l="zh">设置共享</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-art">{{ cases.vm() }}</div>
+          <div class="case-body">
+            <h3>
+              <span data-l="en">VMs that outlive their host</span>
+              <span data-l="zh">虚拟机，换台机器接着跑</span>
+            </h3>
+            <p>
+              <span data-l="en">Every VM disk lives on two servers. Live-migrate without copying gigabytes, or restart on a healthy host after hardware failure.</span>
+              <span data-l="zh">每块虚拟机磁盘同时存在两台宿主机上：运行中毫秒级热迁移，宿主机坏了带着最新数据在另一台直接拉起。</span>
+            </p>
+            <div class="case-links">
+              <a class="pill-link" href="{{ 'proxmox/' | url }}">Proxmox VE</a>
+              <a class="pill-link" href="{{ 'xcp-ng/' | url }}">XCP-ng</a>
+              <a class="pill-link" href="{{ 'libvirt/' | url }}">KVM</a>
+              <a class="pill-link" href="{{ 'openstack/' | url }}">OpenStack</a>
+              <a class="pill-link" href="{{ 'opennebula/' | url }}">OpenNebula</a>
+              <a class="pill-link" href="{{ 'harvester/' | url }}">Harvester</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-art">{{ cases.k8s() }}</div>
+          <div class="case-body">
+            <h3>
+              <span data-l="en">Kubernetes &amp; container volumes</span>
+              <span data-l="zh">Kubernetes 与容器持久卷</span>
+            </h3>
+            <p>
+              <span data-l="en">Official CSI driver and Helm chart with snapshots, clones, RWX and encryption. Dead-node Pods recover in ~30 seconds.</span>
+              <span data-l="zh">提供 CSI 驱动与 Helm Chart，支持快照、克隆、扩容、RWX 与加密。节点掉电约 30 秒重新拉起 Pod。</span>
+            </p>
+            <div class="case-links">
+              <a class="pill-link" href="{{ 'kubernetes/' | url }}">Kubernetes</a>
+              <a class="pill-link" href="{{ 'helm/' | url }}">Helm</a>
+              <a class="pill-link" href="{{ 'nomad/' | url }}">Nomad</a>
+              <a class="pill-link" href="{{ 'docker/' | url }}">Docker</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-art">{{ cases.db() }}</div>
+          <div class="case-body">
+            <h3>
+              <span data-l="en">Self-healing databases</span>
+              <span data-l="zh">自己会切换的数据库</span>
+            </h3>
+            <p>
+              <span data-l="en">Run PostgreSQL, MySQL, Redis or S3 (RustFS) on a replicated volume. Data, service and address move together with zero app changes.</span>
+              <span data-l="zh">PostgreSQL、MySQL、Redis 或 S3（RustFS）直接跑在复制卷上：数据、服务和访问地址自动一起切到健康节点。</span>
+            </p>
+            <div class="case-links">
+              <a class="pill-link" href="{{ 'user-guide/' | url }}#12-database-and-object-store-applications">
+                <span data-l="en">HA apps guide</span><span data-l="zh">高可用应用</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-art">{{ cases.backup() }}</div>
+          <div class="case-body">
+            <h3>
+              <span data-l="en">Backups &amp; a second site</span>
+              <span data-l="zh">异地备份与跨机房容灾</span>
+            </h3>
+            <p>
+              <span data-l="en">Scheduled incremental backups to S3, SMB or WebDAV, plus live async replication to another site over a NAT-friendly tunnel.</span>
+              <span data-l="zh">定时增量备份到 S3、SMB 或 WebDAV，并在异地机房保留实时异步副本（支持穿透 NAT），整座机房断电也能恢复。</span>
+            </p>
+            <div class="case-links">
+              <a class="pill-link" href="{{ 'user-guide/' | url }}#9-backups--the-only-copy-that-survives-losing-the-cluster">
+                <span data-l="en">Backups &amp; DR</span><span data-l="zh">备份与容灾</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-art">{{ cases.array() }}</div>
+          <div class="case-body">
+            <h3>
+              <span data-l="en">Replacing a SAN or VMware vSAN</span>
+              <span data-l="zh">替代传统存储阵列或 vSAN</span>
+            </h3>
+            <p>
+              <span data-l="en">Start with 2 or 3 standard servers you already own. Scale capacity by adding ordinary disks with zero vendor lock-in.</span>
+              <span data-l="zh">从手头 2～3 台普通服务器起步，需要空间就加盘加机器，彻底摆脱专有存储阵列高昂的维保与续费。</span>
+            </p>
+            <div class="case-links">
+              <a class="pill-link" href="{{ 'vsan-evacuation/' | url }}">
+                <span data-l="en">Leaving vSAN</span><span data-l="zh">迁移 vSAN</span>
+              </a>
+              <a class="pill-link" href="{{ 'node-prerequisites/' | url }}">
+                <span data-l="en">Node requirements</span><span data-l="zh">节点要求</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
-  <section class="haify-section" id="scenes">
-    <div class="haify-wrap">
-      <div class="haify-sec-head">
-        <span class="haify-sec-no">01</span>
-        <h2>What people use it for</h2>
-        <p>One pool of ordinary server disks, serving every workload you already run.</p>
+  <!-- SECTION 2: Why Haify (Asymmetric 2 + 3 Bento) -->
+  <section id="why" class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>
+          <span data-l="en">Why engineers pick Haify</span>
+          <span data-l="zh">为什么选择 Haify</span>
+        </h2>
+        <p>
+          <span data-l="en">Built to stay simple at 3 a.m. when a disk or server actually fails.</span>
+          <span data-l="zh">设计目标很简单：半夜三点服务器真坏了，不用翻文档也能稳稳撑住。</span>
+        </p>
       </div>
-      <div class="haify-grid">
-        <article class="haify-card">
-          <div class="no">/01</div>
-          {{ cases.share() }}
-          <h3>Shared &amp; offline-synced folders</h3>
-          <p>Team files over NFS or SMB, or full local copies synced both ways across Mac, Windows and Linux — readable and writable offline. Clients keep one address across failover.</p>
-          <a href="{{ 'user-guide/' | url }}#10-gateways--exporting-to-clients">Set up a share ›</a>
-        </article>
-        <article class="haify-card">
-          <div class="no">/02</div>
-          {{ cases.vm() }}
-          <h3>VMs that outlive their host</h3>
-          <p>Every VM disk lives on two servers. Live-migrate running VMs without copying disks, and restart them on a healthy host if one dies.</p>
-          <span class="haify-case-links">
-            <a href="{{ 'proxmox/' | url }}">Proxmox VE ›</a>
-            <a href="{{ 'xcp-ng/' | url }}">XCP-ng ›</a>
-            <a href="{{ 'libvirt/' | url }}">KVM ›</a>
-            <a href="{{ 'openstack/' | url }}">OpenStack ›</a>
-            <a href="{{ 'opennebula/' | url }}">OpenNebula ›</a>
-            <a href="{{ 'harvester/' | url }}">Harvester ›</a>
-          </span>
-        </article>
-        <article class="haify-card">
-          <div class="no">/03</div>
-          {{ cases.k8s() }}
-          <h3>Volumes for Kubernetes &amp; containers</h3>
-          <p>Persistent volumes that follow Pods and containers between nodes. Dead-node Pods recover in ~30 seconds instead of Kubernetes’ five minutes.</p>
-          <span class="haify-case-links">
-            <a href="{{ 'kubernetes/' | url }}">Kubernetes ›</a>
-            <a href="{{ 'helm/' | url }}">Helm chart ›</a>
-            <a href="{{ 'nomad/' | url }}">Nomad ›</a>
-            <a href="{{ 'docker/' | url }}">Docker ›</a>
-          </span>
-        </article>
-        <article class="haify-card">
-          <div class="no">/04</div>
-          {{ cases.db() }}
-          <h3>Databases that fail over on their own</h3>
-          <p>Run PostgreSQL, MySQL/MariaDB, Redis or S3 (RustFS) on a replicated volume. The data, IP and service move together — no app changes.</p>
-          <a href="{{ 'user-guide/' | url }}#12-database-and-object-store-applications">Run an HA app ›</a>
-        </article>
-        <article class="haify-card">
-          <div class="no">/05</div>
-          {{ cases.backup() }}
-          <h3>Backups &amp; a second site</h3>
-          <p>Scheduled incremental backups to S3, SMB or WebDAV, plus an async DR replica in another location over a NAT-friendly tunnel.</p>
-          <a href="{{ 'user-guide/' | url }}#9-backups--the-only-copy-that-survives-losing-the-cluster">Protect your data ›</a>
-        </article>
-        <article class="haify-card">
-          <div class="no">/06</div>
-          {{ cases.array() }}
-          <h3>Ditch the storage array</h3>
-          <p>Get array-grade uptime from ordinary Linux servers and local disks, exported over iSCSI or NVMe-oF to hosts you already have.</p>
-          <a href="{{ 'vsan-evacuation/' | url }}">Leaving VMware vSAN ›</a>
-        </article>
+
+      <div class="bento">
+        <div class="bento-tile bento-wide-1">
+          <div>
+            <span class="bento-tag"><span data-l="en">Agentless control plane</span><span data-l="zh">节点零常驻代理</span></span>
+            <h3>
+              <span data-l="en">One Go binary over SSH. Nothing extra on storage nodes.</span>
+              <span data-l="zh">一个 Go 程序通过 SSH 管理，节点不装任何常驻服务。</span>
+            </h3>
+            <p>
+              <span data-l="en">No Java runtimes, no per-node satellite daemons to upgrade, and no external database to babysit. If the controller ever stops or restarts, your volumes stay mounted and DRBD keeps replicating untouched.</span>
+              <span data-l="zh">不依赖 Java，不需要在每台节点部署和维护代理进程，也不用外接数据库。就算控制器重启甚至暂时停机，所有存储卷照样正常读写和同步。</span>
+            </p>
+          </div>
+          <div class="bento-meta">
+            <span data-l="en">Single binary · BoltDB state · SSH transport</span>
+            <span data-l="zh">单二进制 · 内置 BoltDB · SSH 直连编排</span>
+          </div>
+        </div>
+
+        <div class="bento-tile bento-wide-2">
+          <div>
+            <span class="bento-tag"><span data-l="en">Standard Linux stack</span><span data-l="zh">成熟 Linux 底座</span></span>
+            <h3>
+              <span data-l="en">Built on DRBD 9 and LVM/ZFS, not a new experimental filesystem.</span>
+              <span data-l="zh">站在 DRBD 9 与 LVM / ZFS 肩膀上，数据永远归你掌控。</span>
+            </h3>
+            <p>
+              <span data-l="en">Kernel-level synchronous block replication with near-local NVMe speed. Because everything underneath is standard LVM or ZFS, you can inspect or recover your disks with ordinary Linux tools at any time.</span>
+              <span data-l="zh">Linux 内核级同步复制，性能接近本地 NVMe。底层全是标准 LVM 或 ZFS 卷，任何时候都能用普通 Linux 工具直接查看和恢复。</span>
+            </p>
+          </div>
+          <div class="bento-meta">
+            <span data-l="en">DRBD 9 · LVM Thin / ZFS · Optional TLS &amp; LUKS</span>
+            <span data-l="zh">DRBD 9 · LVM Thin / ZFS · 可选 TLS 传输与静态加密</span>
+          </div>
+        </div>
+
+        <div class="bento-tile bento-third">
+          <div>
+            <span class="bento-tag"><span data-l="en">Batteries included</span><span data-l="zh">全套开箱即用</span></span>
+            <h3>
+              <span data-l="en">Storage, gateways &amp; backups in one tool</span>
+              <span data-l="zh">存储、网关、备份一套搞定</span>
+            </h3>
+            <p>
+              <span data-l="en">NFS, SMB, iSCSI, NVMe-oF, offline directory sync, snapshots, S3 backups, WAN DR and HA databases all live under one roof.</span>
+              <span data-l="zh">5 种网关、快照、异地备份、跨机房容灾和高可用数据库全内置，不用自己拼七八个开源软件。</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="bento-tile bento-third">
+          <div>
+            <span class="bento-tag"><span data-l="en">Self-HA</span><span data-l="zh">控制器自高可用</span></span>
+            <h3>
+              <span data-l="en">No Pacemaker, etcd or ZooKeeper</span>
+              <span data-l="zh">告别 Pacemaker 与外置集群</span>
+            </h3>
+            <p>
+              <span data-l="en">Haify replicates its own state across the cluster and moves a floating VIP automatically if the controller node goes down.</span>
+              <span data-l="zh">控制器自身状态也在集群内同步并带浮动 VIP，坏了自动切换，不依赖 etcd 或 ZooKeeper。</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="bento-tile bento-third">
+          <div>
+            <span class="bento-tag"><span data-l="en">Web UI · CLI · MCP</span><span data-l="zh">网页 · 命令行 · AI 运维</span></span>
+            <h3>
+              <span data-l="en">Built for humans and AI assistants</span>
+              <span data-l="zh">给工程师和 AI 助手都顺手</span>
+            </h3>
+            <p>
+              <span data-l="en">Manage clusters from the built-in web UI, scriptable CLI, Prometheus/Grafana metrics, or an audited MCP server with role approvals.</span>
+              <span data-l="zh">自带中文/英文 Web 控制台、简洁 CLI、Prometheus 监控，以及带权限审批的原生 MCP 运维工具。</span>
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="haify-section" id="why">
-    <div class="haify-wrap">
-      <div class="haify-sec-head">
-        <span class="haify-sec-no">02</span>
-        <h2>Why Haify</h2>
-        <p>Built to be easy to understand at 3 a.m. when something breaks.</p>
+  <!-- SECTION 3: Comparison Table -->
+  <section id="compare" class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>
+          <span data-l="en">How it compares</span>
+          <span data-l="zh">和常见方案怎么选</span>
+        </h2>
+        <p>
+          <span data-l="en">Honest trade-offs against Ceph, LINSTOR and hardware SAN arrays.</span>
+          <span data-l="zh">不吹不黑，帮你一眼判断 Haify 适不适合你的环境。</span>
+        </p>
       </div>
-      <div class="haify-grid">
-        <article class="haify-card">
-          <h3>No agent on every node</h3>
-          <p>One small Go controller drives storage nodes over SSH, keeps its state in BoltDB, and fails over to another node on its own.</p>
-        </article>
-        <article class="haify-card">
-          <h3>Your own hardware</h3>
-          <p>Plain Linux servers and their local disks (amd64 &amp; arm64). No storage array and no special network required.</p>
-        </article>
-        <article class="haify-card">
-          <h3>No single point of failure</h3>
-          <p>Synchronous DRBD 9 replication keeps data identical across nodes, with quorum tiebreakers to prevent split brain.</p>
-        </article>
-        <article class="haify-card">
-          <h3>Manage it your way</h3>
-          <p>Built-in web UI, clean CLI, role-scoped MCP server for AI assistants, plus an optional Copilot sidebar.</p>
-        </article>
-        <article class="haify-card">
-          <h3>Problems caught early</h3>
-          <p>Alerts to Slack, Feishu, WeCom, DingTalk or webhooks, plus daily cluster inspections that tell you how to fix findings.</p>
-        </article>
-        <article class="haify-card">
-          <h3>Open source</h3>
-          <p>Apache 2.0. Free to run, audit and modify in production, with no vendor lock-in.</p>
-        </article>
-      </div>
-    </div>
-  </section>
 
-  <section class="haify-section" id="compare">
-    <div class="haify-wrap">
-      <div class="haify-sec-head">
-        <span class="haify-sec-no">03</span>
-        <h2>How it compares</h2>
-        <p>A direct look at day-two complexity, platform support and architecture.</p>
-      </div>
-      <div class="haify-cmp-scroll">
-        <table class="haify-cmp">
+      <div class="cmp-wrap">
+        <table class="cmp">
           <thead>
             <tr>
-              <th></th>
-              <th class="us">Haify</th>
+              <th><span data-l="en">Dimension</span><span data-l="zh">对比维度</span></th>
+              <th class="col-hi">Haify</th>
               <th>Ceph</th>
-              <th>LINSTOR</th>
-              <th>SAN / Arrays</th>
+              <th><span data-l="en">LINSTOR (Austria)</span><span data-l="zh">LINSTOR（奥地利）</span></th>
+              <th><span data-l="en">SAN / Storage Array</span><span data-l="zh">传统存储阵列</span></th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td class="feat">Node footprint</td>
-              <td class="us">No agent · SSH from one Go controller</td>
-              <td>MON / OSD / MGR daemons</td>
-              <td>Java satellite on every node</td>
-              <td>Dedicated appliance</td>
+              <td><span data-l="en">Minimum cluster</span><span data-l="zh">起步规模</span></td>
+              <td class="col-hi"><span data-l="en">2 nodes + tiny witness (or 3 nodes)</span><span data-l="zh">2 台 + 轻量仲裁（或 3 台起步）</span></td>
+              <td><span data-l="en">3+ dedicated nodes recommended</span><span data-l="zh">通常建议 3～5 台以上专用节点</span></td>
+              <td><span data-l="en">2–3 nodes</span><span data-l="zh">2～3 台起步</span></td>
+              <td><span data-l="en">Dedicated dual-controller chassis</span><span data-l="zh">专用双控硬件设备</span></td>
             </tr>
             <tr>
-              <td class="feat">Replication</td>
-              <td class="us">DRBD 9 sync + WAN async DR</td>
-              <td>RADOS / RBD</td>
-              <td>DRBD 9 sync</td>
-              <td>Vendor proprietary</td>
+              <td><span data-l="en">Per-node footprint</span><span data-l="zh">节点组件负担</span></td>
+              <td class="col-hi"><span data-l="en">None (controller connects over SSH)</span><span data-l="zh">零常驻代理（控制器 SSH 编排）</span></td>
+              <td><span data-l="en">MON / MGR / OSD daemons, heavy RAM</span><span data-l="zh">多套后台守护进程，吃内存与 CPU</span></td>
+              <td><span data-l="en">Java controller + satellite per node</span><span data-l="zh">Java 控制器 + 每节点 Satellite</span></td>
+              <td><span data-l="en">Proprietary firmware</span><span data-l="zh">封闭专有固件</span></td>
             </tr>
             <tr>
-              <td class="feat">Virtualization</td>
-              <td class="us">Proxmox, XCP-ng, KVM, OpenStack, OpenNebula, Harvester</td>
-              <td>Proxmox, KVM, OpenStack</td>
-              <td>Proxmox, OpenStack, OpenNebula</td>
-              <td>Depends on vendor</td>
+              <td><span data-l="en">Setup &amp; ops</span><span data-l="zh">部署与上手</span></td>
+              <td class="col-hi"><span data-l="en">1 command + Web Wizard (~5 min)</span><span data-l="zh">一条命令 + 网页向导（约 5 分钟）</span></td>
+              <td><span data-l="en">Steep tuning (CRUSH, PGs, recovery)</span><span data-l="zh">概念多，调优和排障门槛高</span></td>
+              <td><span data-l="en">Medium (CLI + separate Reactor/GUI)</span><span data-l="zh">中等（需另配 Gateway 与商业 GUI）</span></td>
+              <td><span data-l="en">Vendor deployment &amp; FC/iSCSI zoning</span><span data-l="zh">厂商实施 + 光纤/网络规划</span></td>
             </tr>
             <tr>
-              <td class="feat">Containers</td>
-              <td class="us">K8s CSI + Helm, Nomad, Docker/Podman</td>
-              <td>Rook / Ceph-CSI</td>
-              <td>Piraeus Operator</td>
-              <td>Vendor CSI</td>
+              <td><span data-l="en">Replication &amp; speed</span><span data-l="zh">底层性能</span></td>
+              <td class="col-hi"><span data-l="en">DRBD 9 kernel sync, near-local NVMe</span><span data-l="zh">DRBD 9 内核同步，接近本地 NVMe</span></td>
+              <td><span data-l="en">Great at petabyte scale; higher latency on small clusters</span><span data-l="zh">大规模扩展强，小集群延迟偏高</span></td>
+              <td><span data-l="en">DRBD 9 kernel sync, near-local NVMe</span><span data-l="zh">DRBD 9 内核同步，接近本地 NVMe</span></td>
+              <td><span data-l="en">Fast, bounded by controller hardware</span><span data-l="zh">性能稳定，受硬件规格限制</span></td>
             </tr>
             <tr>
-              <td class="feat">Gateways &amp; apps</td>
-              <td class="us">NFS, SMB, iSCSI, NVMe-oF, Sync + HA DB apps</td>
-              <td>CephFS / RGW / iSCSI</td>
-              <td>LINSTOR Gateway</td>
-              <td>License add-ons</td>
+              <td><span data-l="en">Gateways &amp; backups</span><span data-l="zh">生态与周边</span></td>
+              <td class="col-hi"><span data-l="en">NFS, SMB, iSCSI, NVMe-oF, Sync, S3 backup, Web UI all built in</span><span data-l="zh">5 种网关、S3 备份、Web UI、AI/MCP 全内置</span></td>
+              <td><span data-l="en">RBD, CephFS, RGW</span><span data-l="zh">RBD、CephFS、RGW 对象存储</span></td>
+              <td><span data-l="en">Separate linstor-gateway; Web GUI is commercial</span><span data-l="zh">网关需另装；Web UI 为商业授权</span></td>
+              <td><span data-l="en">Licensed per protocol / feature</span><span data-l="zh">按协议和功能模块单独付费</span></td>
             </tr>
             <tr>
-              <td class="feat">Source &amp; vendor</td>
-              <td class="us">Apache 2.0 · auditable Go</td>
-              <td>Community (LGPL/GPL)</td>
-              <td>LINBIT (Austria)</td>
-              <td>Closed / locked in</td>
+              <td><span data-l="en">License &amp; cost</span><span data-l="zh">开源与成本</span></td>
+              <td class="col-hi"><span data-l="en">100% Apache 2.0, ordinary x86/ARM servers</span><span data-l="zh">全功能 Apache 2.0 开源，普通服务器即可</span></td>
+              <td><span data-l="en">LGPL / GPL open source</span><span data-l="zh">开源（硬件与运维人力成本高）</span></td>
+              <td><span data-l="en">GPL core; enterprise features commercial</span><span data-l="zh">核心开源，企业版及 GUI 收费</span></td>
+              <td><span data-l="en">High upfront hardware + annual renewals</span><span data-l="zh">高昂采购费 + 逐年续保费</span></td>
             </tr>
           </tbody>
         </table>
@@ -208,67 +524,425 @@
     </div>
   </section>
 
-  <section class="haify-section" id="start">
-    <div class="haify-wrap">
-      <div class="haify-sec-head">
-        <span class="haify-sec-no">04</span>
-        <h2>Up and running in minutes</h2>
-        <p>One command opens a web wizard that discovers your nodes, installs DRBD and connects your platform.</p>
+  <!-- SECTION 4: Quick Start (Split Steps + Terminal) -->
+  <section id="start" class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>
+          <span data-l="en">Up and running in 5 minutes</span>
+          <span data-l="zh">5 分钟跑起你的第一个集群</span>
+        </h2>
+        <p>
+          <span data-l="en">Install Haify on one Linux machine, open the web wizard, and add your storage nodes.</span>
+          <span data-l="zh">在任意一台 Linux 上装好控制器，打开网页向导，跟着点几步就能用上高可用共享存储。</span>
+        </p>
       </div>
-      <div class="haify-code">
-        <div class="haify-code-bar">
-          <i class="haify-code-dot"></i><i class="haify-code-dot"></i><i class="haify-code-dot"></i>
-          <span>root@node1 — haify</span>
+
+      <div class="qs-grid">
+        <div class="qs-steps">
+          <div class="qs-step">
+            <span class="qs-num">1</span>
+            <div>
+              <h3><span data-l="en">Install the controller</span><span data-l="zh">一键安装控制器</span></h3>
+              <p><span data-l="en">Run one script on your first server. It opens the setup wizard and installs the controller, CLI and Web UI on port 3376.</span><span data-l="zh">执行一行安装脚本，自动弹出安装向导，装好控制器、命令行工具和 3376 端口 Web 控制台。</span></p>
+            </div>
+          </div>
+          <div class="qs-step">
+            <span class="qs-num">2</span>
+            <div>
+              <h3><span data-l="en">Connect nodes &amp; create a pool</span><span data-l="zh">添加节点并建存储池</span></h3>
+              <p><span data-l="en">In the browser wizard (or CLI), point Haify at 2–3 Linux servers over SSH and pick the disks to pool.</span><span data-l="zh">在网页向导里填入 2～3 台服务器的 SSH 信息，勾选要贡献的硬盘，自动初始化存储池。</span></p>
+            </div>
+          </div>
+          <div class="qs-step">
+            <span class="qs-num">3</span>
+            <div>
+              <h3><span data-l="en">Create a volume or share</span><span data-l="zh">创建复制卷或共享网关</span></h3>
+              <p><span data-l="en">Hand out a replicated volume to Proxmox, Kubernetes, or export an HA NFS/SMB/iSCSI/NVMe-oF endpoint.</span><span data-l="zh">直接给 Proxmox / K8s 挂载，或一键暴露高可用 NFS / SMB / iSCSI / NVMe-oF 共享。</span></p>
+            </div>
+          </div>
         </div>
-<pre><span class="c"># 1. Install Haify (Linux amd64 or arm64 — shows the full plan before changing anything)</span>
-curl -fsSL https://github.com/haify-project/haify/releases/latest/download/install.sh | sudo bash
 
-<span class="c"># 2. Create a 100 GiB replicated volume across two servers</span>
-haify <span class="p">resource create</span> <span class="f">--name</span> data <span class="f">--port</span> 7001 <span class="f">--size</span> 100G <span class="f">--nodes</span> node1,node2 <span class="f">--pool</span> vg0
+        <div class="term" aria-label="Quick start commands">
+          <div class="term-head">
+            <div class="term-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="term-tabs" role="tablist" aria-label="Install mode">
+              <button class="term-tab" type="button" role="tab" id="t-tab-web" aria-selected="true" aria-controls="t-panel-web">
+                <span data-l="en">Web wizard (1 command)</span>
+                <span data-l="zh">网页向导（推荐）</span>
+              </button>
+              <button class="term-tab" type="button" role="tab" id="t-tab-cli" aria-selected="false" aria-controls="t-panel-cli">
+                <span data-l="en">CLI workflow</span>
+                <span data-l="zh">命令行用法</span>
+              </button>
+            </div>
+            <button id="copy-cmd" class="term-copy" type="button">
+              <span data-l="en">Copy</span>
+              <span data-l="zh">复制</span>
+            </button>
+          </div>
 
-<span class="c"># 3. Export it as an HA shared folder over NFS</span>
-haify <span class="p">gateway nfs create</span> <span class="f">--resource</span> data <span class="f">--service-ip</span> 192.0.2.200/24 <span class="f">--export-path</span> /data
+          <pre id="t-panel-web" class="term-body" role="tabpanel" aria-labelledby="t-tab-web"><code><span class="t-c"># 1. Run the installer (launches a guided web wizard)</span>
+<span class="t-p">$ </span>curl -fsSL \
+    <span class="t-s">https://github.com/haify-project/haify/releases/latest/download/install.sh</span> \
+    | sudo bash
 
-<span class="c"># Ready — open the web UI at http://node1:3376 or mount from any client:</span>
-<span class="p">mount</span> -t nfs 192.0.2.200:/data /mnt</pre>
+<span class="t-c"># 2. Open the Haify Web UI once installed</span>
+<span class="t-s">http://&lt;your-controller-ip&gt;:3376</span>
+
+<span class="t-c"># 3. Check cluster health anytime from the terminal</span>
+<span class="t-p">$ </span>haify inspect</code></pre>
+
+          <pre id="t-panel-cli" class="term-body" role="tabpanel" aria-labelledby="t-tab-cli" hidden><code><span class="t-c"># 1. Pool the empty /dev/sdb across three servers</span>
+<span class="t-p">$ </span>haify pool create --name pool0 --nodes node1,node2,node3 --devices /dev/sdb
+
+<span class="t-c"># 2. Create a 10 GiB replicated volume (data lives on two servers)</span>
+<span class="t-p">$ </span>haify resource create --name data --port 7001 --size 10G \
+    --nodes node1,node2 --pool pool0
+
+<span class="t-c"># 3. Export it as a highly available NFS share on a floating IP</span>
+<span class="t-p">$ </span>haify gateway nfs create --resource data \
+    --service-ip <span class="t-s">10.0.0.200/24</span> --export-path /data</code></pre>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="haify-section" id="docs">
-    <div class="haify-wrap">
-      <div class="haify-sec-head">
-        <span class="haify-sec-no">05</span>
-        <h2>Documentation</h2>
-        <p>Guides for every platform and day-two task.</p>
+  <!-- SECTION 5: FAQ Accordion -->
+  <section id="faq" class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>
+          <span data-l="en">Common questions</span>
+          <span data-l="zh">常见问题</span>
+        </h2>
+        <p>
+          <span data-l="en">Quick answers to what people ask before trying Haify.</span>
+          <span data-l="zh">动手部署之前，大家最常问的 6 个问题。</span>
+        </p>
       </div>
-      <nav class="haify-links" aria-label="Documentation">
-        <a href="{{ 'deployment-guide/' | url }}"><strong>Getting started</strong><span>Install Haify and set up a cluster.</span></a>
-        <a href="{{ 'user-guide/' | url }}"><strong>User guide</strong><span>Everyday tasks and troubleshooting.</span></a>
-        <a href="{{ 'node-prerequisites/' | url }}"><strong>Server requirements</strong><span>What each Linux node needs.</span></a>
-        <a href="{{ 'kubernetes/' | url }}"><strong>Kubernetes</strong><span>CSI driver, Helm chart and RWX volumes.</span></a>
-        <a href="{{ 'harvester/' | url }}"><strong>Harvester</strong><span>VM disks, images and snapshots.</span></a>
-        <a href="{{ 'nomad/' | url }}"><strong>Nomad</strong><span>CSI plugin jobs for Nomad.</span></a>
-        <a href="{{ 'docker/' | url }}"><strong>Docker &amp; Podman</strong><span>Volumes that follow containers.</span></a>
-        <a href="{{ 'proxmox/' | url }}"><strong>Proxmox VE</strong><span>Storage plugin, web panel and bootstrap.</span></a>
-        <a href="{{ 'xcp-ng/' | url }}"><strong>XCP-ng</strong><span>Replicated storage repository driver.</span></a>
-        <a href="{{ 'libvirt/' | url }}"><strong>KVM</strong><span>VM disks under libvirt with live migration.</span></a>
-        <a href="{{ 'openstack/' | url }}"><strong>OpenStack</strong><span>Cinder volumes and Horizon panel.</span></a>
-        <a href="{{ 'opennebula/' | url }}"><strong>OpenNebula</strong><span>Datastore and transfer drivers.</span></a>
-        <a href="{{ 'vsan-evacuation/' | url }}"><strong>Leaving vSAN</strong><span>Move VMware VMs to Proxmox VE.</span></a>
-        <a href="{{ 'monitoring/' | url }}"><strong>Monitoring</strong><span>Prometheus metrics and Grafana dashboards.</span></a>
-        <a href="{{ 'mcp/' | url }}"><strong>AI assistants</strong><span>Operate Haify over MCP with roles and approvals.</span></a>
-      </nav>
+
+      <div class="faq-grid">
+        <details class="faq-item" open>
+          <summary>
+            <span data-l="en">How many servers do I need to start?</span>
+            <span data-l="zh">最少需要几台服务器？</span>
+          </summary>
+          <p>
+            <span data-l="en">Three servers is ideal for automatic failover. If you only have two servers with storage disks, add any tiny third machine (even a Raspberry Pi or small VM) as a diskless quorum witness to prevent split-brain.</span>
+            <span data-l="zh">推荐 3 台。如果只有 2 台带数据盘的服务器，再加任意一台小机器（树莓派或轻量虚拟机都行）作为无盘仲裁节点即可防止脑裂、实现自动接管。</span>
+          </p>
+        </details>
+
+        <details class="faq-item" open>
+          <summary>
+            <span data-l="en">What happens if the Haify controller goes down?</span>
+            <span data-l="zh">如果 Haify 控制器挂了，数据会断吗？</span>
+          </summary>
+          <p>
+            <span data-l="en">Nothing stops. The controller is not in the data path: existing volumes keep serving I/O and DRBD keeps replicating. With Self-HA enabled, a standby node automatically promotes the controller and takes over its VIP.</span>
+            <span data-l="zh">完全不断。控制器不在数据读写的必经路径上，已挂载的卷和 DRBD 同步照常运行；开启 Self-HA 后，备用节点会自动接管控制器和浮动 IP。</span>
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span data-l="en">When should I pick Ceph instead of Haify?</span>
+            <span data-l="zh">什么情况该选 Ceph，什么情况选 Haify？</span>
+          </summary>
+          <p>
+            <span data-l="en">Pick Ceph when you run dozens of storage nodes and need petabyte-scale erasure coding or multi-site object stores. Pick Haify when you run 2 to ~30 servers and want local-NVMe latency, simple ops and zero agent overhead.</span>
+            <span data-l="zh">如果你有几十台存储服务器、PB 级海量存储或大规模对象存储需求，Ceph 更合适。如果你在 2～30 台规模下想要接近本地 NVMe 的低延迟和极简运维，Haify 更省心。</span>
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span data-l="en">How is Haify different from LINSTOR?</span>
+            <span data-l="zh">Haify 和奥地利 LINBIT 的 LINSTOR 有什么区别？</span>
+          </summary>
+          <p>
+            <span data-l="en">Both orchestrate DRBD 9. LINSTOR uses a Java controller plus per-node satellite daemons and sells its Web GUI commercially. Haify is a single Apache-2.0 Go binary over SSH with Web UI, 5 gateways, backups, WAN DR and AI/MCP all built in.</span>
+            <span data-l="zh">底层同样基于 DRBD 9。LINSTOR 采用 Java 控制器加每节点 Satellite 架构，Web UI 为商业授权；Haify 是单个 Go 程序通过 SSH 编排，并把 Web 控制台、5 种网关、异地备份和 AI/MCP 全部开源内置。</span>
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span data-l="en">Can I migrate off VMware vSAN?</span>
+            <span data-l="zh">能用来替代 VMware vSAN 吗？</span>
+          </summary>
+          <p>
+            <span data-l="en">Yes. Haify pairs directly with Proxmox VE (including a native storage plugin and web panel) and XCP-ng, and includes a step-by-step vSAN evacuation guide for rolling servers over one by one.</span>
+            <span data-l="zh">可以。Haify 原生提供 Proxmox VE（含存储插件和 Web 面板）与 XCP-ng 驱动，并配有逐台腾挪迁移的 vSAN 迁移指南。</span>
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span data-l="en">Is everything really free and Apache 2.0?</span>
+            <span data-l="zh">真的全功能开源免费吗？</span>
+          </summary>
+          <p>
+            <span data-l="en">Yes. The controller, Web UI, CLI, CSI driver, gateways, Self-HA, backups, WAN DR and MCP server are all open source under the Apache License 2.0 — no enterprise paywall or node limits.</span>
+            <span data-l="zh">是的。控制器、Web 控制台、CLI、CSI 驱动、5 种网关、Self-HA、异地容灾和 MCP 服务全部采用 Apache 2.0 协议开源，没有节点数限制或付费功能墙。</span>
+          </p>
+        </details>
+      </div>
     </div>
   </section>
 
-</div>
-{% endblock %}
+  <!-- DOCS DIRECTORY -->
+  <section class="docs-strip" aria-label="Documentation directory">
+    <div class="wrap">
+      <div class="docs-cols">
+        <div class="docs-col">
+          <h3><span data-l="en">Get started</span><span data-l="zh">入门文档</span></h3>
+          <ul>
+            <li><a href="{{ 'deployment-guide/' | url }}"><span data-l="en">Deployment guide</span><span data-l="zh">部署指南</span></a></li>
+            <li><a href="{{ 'user-guide/' | url }}"><span data-l="en">User guide</span><span data-l="zh">日常使用手册</span></a></li>
+            <li><a href="{{ 'node-prerequisites/' | url }}"><span data-l="en">Server requirements</span><span data-l="zh">节点前置要求</span></a></li>
+            <li><a href="{{ 'zh/' | url }}">中文总览</a></li>
+          </ul>
+        </div>
+        <div class="docs-col">
+          <h3><span data-l="en">Virtualization</span><span data-l="zh">虚拟化平台</span></h3>
+          <ul>
+            <li><a href="{{ 'proxmox/' | url }}">Proxmox VE</a></li>
+            <li><a href="{{ 'xcp-ng/' | url }}">XCP-ng</a></li>
+            <li><a href="{{ 'libvirt/' | url }}">KVM (libvirt)</a></li>
+            <li><a href="{{ 'openstack/' | url }}">OpenStack &amp; OpenNebula</a></li>
+            <li><a href="{{ 'vsan-evacuation/' | url }}"><span data-l="en">Leaving VMware vSAN</span><span data-l="zh">离开 VMware vSAN</span></a></li>
+          </ul>
+        </div>
+        <div class="docs-col">
+          <h3><span data-l="en">Containers</span><span data-l="zh">容器与编排</span></h3>
+          <ul>
+            <li><a href="{{ 'kubernetes/' | url }}">Kubernetes (CSI)</a></li>
+            <li><a href="{{ 'helm/' | url }}">Helm chart</a></li>
+            <li><a href="{{ 'kubernetes-drbd/' | url }}">DRBD on K8s nodes</a></li>
+            <li><a href="{{ 'harvester/' | url }}">Harvester</a></li>
+            <li><a href="{{ 'nomad/' | url }}">Nomad &amp; Docker</a></li>
+          </ul>
+        </div>
+        <div class="docs-col">
+          <h3><span data-l="en">Operations &amp; AI</span><span data-l="zh">运维与监控</span></h3>
+          <ul>
+            <li><a href="{{ 'monitoring/' | url }}">Prometheus &amp; Grafana</a></li>
+            <li><a href="{{ 'mcp/' | url }}"><span data-l="en">AI assistants (MCP)</span><span data-l="zh">AI 助手（MCP）</span></a></li>
+            <li><a href="https://github.com/haify-project/haify/releases"><span data-l="en">GitHub Releases</span><span data-l="zh">版本发布</span></a></li>
+            <li><a href="https://github.com/haify-project/haify/issues"><span data-l="en">Issues &amp; feedback</span><span data-l="zh">问题反馈</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
 
-{% block content %}{% endblock %}
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div>
+      <span data-l="en">Haify is open source under the Apache License 2.0. DRBD is a registered trademark of LINBIT.</span>
+      <span data-l="zh">Haify 基于 Apache License 2.0 开源。DRBD 为 LINBIT 注册商标。</span>
+    </div>
+    <div class="foot-links">
+      <a href="https://github.com/haify-project/haify">GitHub</a>
+      <a href="{{ 'user-guide/' | url }}">Docs</a>
+      <a href="{{ 'zh/' | url }}">中文</a>
+    </div>
+  </div>
+</footer>
 
-{% block scripts %}
-{{ super() }}
-<script src="{{ 'assets/javascripts/hero.js' | url }}"></script>
-<script src="{{ 'assets/javascripts/cases.js' | url }}"></script>
-{% endblock %}
+<script>
+(function () {
+  var root = document.documentElement;
+
+  /* Theme toggle */
+  var themeBtn = document.getElementById('theme-btn');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('haify-theme', next); } catch (e) {}
+    });
+  }
+
+  /* Language toggle */
+  var langBtn = document.getElementById('lang-btn');
+  var heroRender = null;
+  function applyLang(l) {
+    l = l === 'zh' ? 'zh' : 'en';
+    root.setAttribute('data-lang', l);
+    root.setAttribute('lang', l === 'zh' ? 'zh-CN' : 'en');
+    try { localStorage.setItem('haify-lang', l); } catch (e) {}
+    if (heroRender) heroRender(true);
+  }
+  if (langBtn) {
+    langBtn.addEventListener('click', function () {
+      applyLang(root.getAttribute('data-lang') === 'zh' ? 'en' : 'zh');
+    });
+  }
+
+  /* Hero stage tabs (Live failover / Cluster topology) */
+  var tabFail = document.getElementById('tab-failover');
+  var tabTopo = document.getElementById('tab-topology');
+  var panelFail = document.getElementById('panel-failover');
+  var panelTopo = document.getElementById('panel-topology');
+  var footFail = document.getElementById('stage-foot-failover');
+  var footTopo = document.getElementById('stage-foot-topology');
+  function setStageTab(mode) {
+    var isFail = mode === 'failover';
+    tabFail.setAttribute('aria-selected', isFail ? 'true' : 'false');
+    tabTopo.setAttribute('aria-selected', isFail ? 'false' : 'true');
+    panelFail.hidden = !isFail;
+    panelTopo.hidden = isFail;
+    footFail.hidden = !isFail;
+    footTopo.hidden = isFail;
+  }
+  tabFail.addEventListener('click', function () { setStageTab('failover'); });
+  tabTopo.addEventListener('click', function () { setStageTab('topology'); });
+
+  /* Bilingual live-failover SVG controller (in step with partials/hero.html 12s loop) */
+  var heroSvg = document.getElementById('haify-hero-scene');
+  if (heroSvg) {
+    var caption = document.getElementById('haify-hero-caption');
+    var labels = {};
+    heroSvg.querySelectorAll('.haify-hero-state').forEach(function (el) {
+      labels[el.dataset.node] = el;
+    });
+    var STEPS = [
+      [0,
+        'Apps use one address. Every write is kept on more than one server.',
+        '应用只连一个地址，每次写入同步保存到多台服务器。',
+        'serving', 'in sync', 'in sync'],
+      [4.5,
+        'server 1 fails. server 2 takes over automatically.',
+        'server 1 宕机，server 2 自动接管服务。',
+        'offline', 'taking over', 'in sync'],
+      [6,
+        'Apps carry on with every write they made.',
+        '应用继续照常读写，已写入的数据一点不丢。',
+        'offline', 'serving', 'in sync'],
+      [10,
+        'server 1 returns and catches up on its own.',
+        'server 1 恢复上线，后台自动追赶同步差异数据。',
+        'catching up', 'serving', 'in sync'],
+      [10.8,
+        'server 1 returns and catches up on its own.',
+        'server 1 恢复上线，所有副本重新保持完全同步。',
+        'in sync', 'serving', 'in sync']
+    ];
+    var STATE_ZH = {
+      'serving': '服务中',
+      'in sync': '已同步',
+      'offline': '已离线',
+      'taking over': '接管中',
+      'catching up': '追赶同步'
+    };
+    var shown = -1;
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    heroRender = function (force) {
+      var t = (typeof heroSvg.getCurrentTime === 'function' ? heroSvg.getCurrentTime() : 0) % 12;
+      var i = 0;
+      while (i + 1 < STEPS.length && t >= STEPS[i + 1][0]) i++;
+      if (!force && i === shown) return;
+      shown = i;
+      var zh = root.getAttribute('data-lang') === 'zh';
+      caption.textContent = zh ? STEPS[i][2] : STEPS[i][1];
+      ['1', '2', '3'].forEach(function (n, k) {
+        var st = STEPS[i][k + 3];
+        labels[n].textContent = zh ? (STATE_ZH[st] || st) : st;
+        labels[n].setAttribute('class', 'haify-hero-state is-' + st.replace(' ', '-'));
+      });
+    };
+
+    var replay = document.getElementById('haify-replay');
+    if (replay) {
+      replay.addEventListener('click', function () {
+        if (typeof heroSvg.setCurrentTime === 'function') {
+          heroSvg.setCurrentTime(still ? parseFloat(heroSvg.dataset.still) : 0);
+        }
+        heroRender(true);
+      });
+    }
+
+    if (still) {
+      if (typeof heroSvg.pauseAnimations === 'function') heroSvg.pauseAnimations();
+      if (typeof heroSvg.setCurrentTime === 'function') heroSvg.setCurrentTime(parseFloat(heroSvg.dataset.still));
+      heroRender(true);
+    } else {
+      if (typeof heroSvg.setCurrentTime === 'function') heroSvg.setCurrentTime(1.0);
+      if ('IntersectionObserver' in window && typeof heroSvg.pauseAnimations === 'function') {
+        new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            e.isIntersecting ? heroSvg.unpauseAnimations() : heroSvg.pauseAnimations();
+          });
+        }).observe(heroSvg);
+      }
+      (function tick() { heroRender(false); requestAnimationFrame(tick); })();
+    }
+  }
+
+  /* Use-case animated SVGs: animate only while on screen */
+  var caseSvgs = document.querySelectorAll('.haify-cases .haify-ill');
+  if (caseSvgs.length) {
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    caseSvgs.forEach(function (svg) {
+      if (typeof svg.pauseAnimations === 'function') svg.pauseAnimations();
+      if (reduced && typeof svg.setCurrentTime === 'function') {
+        svg.setCurrentTime(parseFloat(svg.dataset.still) || 0);
+      }
+    });
+    if (!reduced) {
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (typeof e.target.unpauseAnimations !== 'function') return;
+            e.isIntersecting ? e.target.unpauseAnimations() : e.target.pauseAnimations();
+          });
+        }, { threshold: 0.15 });
+        caseSvgs.forEach(function (svg) { io.observe(svg); });
+      } else {
+        caseSvgs.forEach(function (svg) {
+          if (typeof svg.unpauseAnimations === 'function') svg.unpauseAnimations();
+        });
+      }
+    }
+  }
+
+  /* Quick start terminal tabs & copy */
+  var tWeb = document.getElementById('t-tab-web');
+  var tCli = document.getElementById('t-tab-cli');
+  var pWeb = document.getElementById('t-panel-web');
+  var pCli = document.getElementById('t-panel-cli');
+  var copyBtn = document.getElementById('copy-cmd');
+  var copyText = {
+    web: 'curl -fsSL https://github.com/haify-project/haify/releases/latest/download/install.sh | sudo bash',
+    cli: 'haify pool create --name pool0 --nodes node1,node2,node3 --devices /dev/sdb\nhaify resource create --name data --port 7001 --size 10G --nodes node1,node2 --pool pool0\nhaify gateway nfs create --resource data --service-ip 10.0.0.200/24 --export-path /data'
+  };
+  var activeTerm = 'web';
+  function setTermTab(mode) {
+    activeTerm = mode;
+    var isWeb = mode === 'web';
+    tWeb.setAttribute('aria-selected', isWeb ? 'true' : 'false');
+    tCli.setAttribute('aria-selected', isWeb ? 'false' : 'true');
+    pWeb.hidden = !isWeb;
+    pCli.hidden = isWeb;
+  }
+  tWeb.addEventListener('click', function () { setTermTab('web'); });
+  tCli.addEventListener('click', function () { setTermTab('cli'); });
+  copyBtn.addEventListener('click', function () {
+    var txt = copyText[activeTerm];
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt);
+    }
+    var orig = copyBtn.innerHTML;
+    var zh = root.getAttribute('data-lang') === 'zh';
+    copyBtn.textContent = zh ? '已复制' : 'Copied';
+    setTimeout(function () { copyBtn.innerHTML = orig; }, 1400);
+  });
+})();
+</script>
+</body>
+</html>
