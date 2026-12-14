@@ -31,4 +31,27 @@
 <meta name="twitter:title" content="{{ og_title }}">
 <meta name="twitter:description" content="{{ og_desc }}">
 <meta name="twitter:image" content="{{ og_image }}">
+<script>
+(function () {
+  document.addEventListener('DOMContentLoaded', function () {
+    try {
+      var pref = localStorage.getItem('haify-theme');
+      if (pref === 'dark' || pref === 'light') {
+        var scheme = pref === 'dark' ? 'slate' : 'default';
+        if (document.body.getAttribute('data-md-color-scheme') !== scheme) {
+          document.body.setAttribute('data-md-color-scheme', scheme);
+        }
+      }
+      document.querySelectorAll('input[name="__palette"]').forEach(function (inp) {
+        inp.addEventListener('change', function () {
+          setTimeout(function () {
+            var s = document.body.getAttribute('data-md-color-scheme');
+            try { localStorage.setItem('haify-theme', s === 'slate' ? 'dark' : 'light'); } catch (e) {}
+          }, 0);
+        });
+      });
+    } catch (e) {}
+  });
+})();
+</script>
 {% endblock %}

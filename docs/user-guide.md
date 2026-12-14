@@ -9,34 +9,6 @@ Examples below use the `haify` CLI, which talks to the controller over gRPC on
 port 3374. You can perform the same operations from the web UI (`:3376`) or
 through an AI assistant connected to [`haify-mcp`](mcp.md).
 
----
-
-## Contents
-
-1. [The mental model](#1-the-mental-model)
-2. [Talking to the cluster](#2-talking-to-the-cluster)
-3. [Nodes](#3-nodes)
-4. [Pools](#4-pools)
-5. [Resources: your storage](#5-resources--your-storage)
-6. [Using a resource](#6-using-a-resource)
-7. [Changing a resource's shape](#7-changing-a-resources-shape)
-8. [Snapshots](#8-snapshots)
-9. [Backups: the only copy that survives losing the cluster](#9-backups--the-only-copy-that-survives-losing-the-cluster)
-10. [Gateways: exporting to clients](#10-gateways--exporting-to-clients)
-11. [High availability](#11-high-availability)
-12. [Database and object-store applications](#12-database-and-object-store-applications)
-13. [Cross-site replication (WAN DR)](#13-cross-site-replication-wan-dr)
-14. [Storage tiering](#14-storage-tiering)
-15. [Encryption](#15-encryption)
-16. [Alerts and notifications](#16-alerts-and-notifications)
-17. [Access control](#17-access-control)
-18. [Kubernetes and virtual machines](#18-kubernetes-and-virtual-machines)
-19. [The AI Copilot](#19-the-ai-copilot)
-20. [Routine operations](#20-routine-operations)
-21. [When something is wrong](#21-when-something-is-wrong)
-
----
-
 ## 1. The mental model
 
 Haify works with four layers, each inside the one above:

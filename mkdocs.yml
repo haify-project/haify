@@ -14,7 +14,7 @@ theme:
   custom_dir: docs-site/overrides
   font: false
   favicon: assets/images/favicon.svg
-  logo: assets/images/favicon.svg
+  logo: assets/images/logo.svg
   palette:
     - scheme: default
       primary: custom
@@ -29,7 +29,6 @@ theme:
         icon: material/weather-sunny
         name: Light
   features:
-    - navigation.tabs
     - navigation.sections
     - navigation.top
     - navigation.footer
