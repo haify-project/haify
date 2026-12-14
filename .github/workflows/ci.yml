@@ -154,8 +154,11 @@ jobs:
           cache: npm
           cache-dependency-path: web-ui/package-lock.json
 
-      - name: Install & build
+      - name: Install, typecheck, test & build
         working-directory: web-ui
         run: |
           npm ci
+          npm run typecheck
+          npm test
           npm run build
+          HAIFY_AI=1 npm run build

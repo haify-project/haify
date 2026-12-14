@@ -191,8 +191,11 @@ ci: ui-ensure
 	@# local Go when go.dev cannot be reached.
 	@latest=$$(curl -fsS -m 10 'https://go.dev/VERSION?m=text' 2>/dev/null | head -1); \
 		GOTOOLCHAIN=$${latest:-local} go run golang.org/x/vuln/cmd/govulncheck@v1.7.0 ./...
-	@echo "==> web-ui build"
+	@echo "==> web-ui typecheck, test & build"
+	@npm --prefix web-ui run typecheck --silent
+	@npm --prefix web-ui test --silent
 	@npm --prefix web-ui run build --silent >/dev/null
+	@HAIFY_AI=1 npm --prefix web-ui run build --silent >/dev/null
 	@echo "CI pipeline passed"
 
 # The release bundle the installer runs from: every linux/amd64 binary, the
