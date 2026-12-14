@@ -107,7 +107,7 @@ func main() {
 	if err != nil {
 		log.Fatalf("init agent: %v", err)
 	}
-	defer ag.Close()
+	defer func() { _ = ag.Close() }()
 
 	for _, s := range ag.MCPStatus() {
 		log.Printf("mcp %q connected=%v tools=%d skipped=%d err=%q",
