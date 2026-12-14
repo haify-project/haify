@@ -188,8 +188,8 @@
             </button>
           </div>
           <div class="stage-foot" id="stage-foot-topology" hidden>
-            <span data-l="en">One Go binary connects over SSH. Storage keeps replicating even if the controller restarts.</span>
-            <span data-l="zh">单个 Go 控制器通过 SSH 编排，节点不装代理；控制器重启时底层数据依然正常读写同步。</span>
+            <span data-l="en">One Go binary orchestrates storage nodes over SSH. Volumes keep replicating smoothly through controller restarts.</span>
+            <span data-l="zh">单个 Go 控制器通过 SSH 编排节点；控制器重启时底层数据依然持续读写同步。</span>
           </div>
         </div>
       </div>
@@ -337,8 +337,8 @@
               <span data-l="zh">替代传统存储阵列或 vSAN</span>
             </h3>
             <p>
-              <span data-l="en">Start with 2 or 3 standard servers you already own. Scale capacity by adding ordinary disks with zero vendor lock-in.</span>
-              <span data-l="zh">从手头 2～3 台普通服务器起步，需要空间就加盘加机器，彻底摆脱专有存储阵列高昂的维保与续费。</span>
+              <span data-l="en">Start with 2 or 3 standard servers you already own, and grow capacity anytime by adding ordinary Linux disks.</span>
+              <span data-l="zh">从手头 2～3 台普通服务器起步，需要空间就随时加盘加机器，完全掌控自己的硬件。</span>
             </p>
             <div class="case-links">
               <a class="pill-link" href="{{ 'vsan-evacuation/' | url }}">
@@ -364,21 +364,21 @@
         </h2>
         <p>
           <span data-l="en">Built to stay simple at 3 a.m. when a disk or server actually fails.</span>
-          <span data-l="zh">设计目标很简单：半夜三点服务器真坏了，不用翻文档也能稳稳撑住。</span>
+          <span data-l="zh">设计目标很简单：半夜三点服务器真坏了，系统自己稳稳接住。</span>
         </p>
       </div>
 
       <div class="bento">
         <div class="bento-tile bento-wide-1">
           <div>
-            <span class="bento-tag"><span data-l="en">Agentless control plane</span><span data-l="zh">节点零常驻代理</span></span>
+            <span class="bento-tag"><span data-l="en">SSH control plane</span><span data-l="zh">SSH 轻量编排</span></span>
             <h3>
-              <span data-l="en">One Go binary over SSH. Nothing extra on storage nodes.</span>
-              <span data-l="zh">一个 Go 程序通过 SSH 管理，节点不装任何常驻服务。</span>
+              <span data-l="en">One Go binary managing the whole cluster over SSH</span>
+              <span data-l="zh">一个 Go 控制器，通过 SSH 编排整个集群</span>
             </h3>
             <p>
-              <span data-l="en">No Java runtimes, no per-node satellite daemons to upgrade, and no external database to babysit. If the controller ever stops or restarts, your volumes stay mounted and DRBD keeps replicating untouched.</span>
-              <span data-l="zh">不依赖 Java，不需要在每台节点部署和维护代理进程，也不用外接数据库。就算控制器重启甚至暂时停机，所有存储卷照样正常读写和同步。</span>
+              <span data-l="en">The controller runs as a single self-contained Go binary with embedded BoltDB state and drives storage nodes directly over SSH. Volumes stay mounted and DRBD keeps replicating continuously even while the controller restarts.</span>
+              <span data-l="zh">控制器是单个内置 BoltDB 状态的 Go 程序，直接通过 SSH 管理各存储节点。即使控制器升级或重启，底层存储卷和 DRBD 同步依然持续运行。</span>
             </p>
           </div>
           <div class="bento-meta">
@@ -391,12 +391,12 @@
           <div>
             <span class="bento-tag"><span data-l="en">Standard Linux stack</span><span data-l="zh">成熟 Linux 底座</span></span>
             <h3>
-              <span data-l="en">Built on DRBD 9 and LVM/ZFS, not a new experimental filesystem.</span>
-              <span data-l="zh">站在 DRBD 9 与 LVM / ZFS 肩膀上，数据永远归你掌控。</span>
+              <span data-l="en">Built directly on DRBD 9 and standard LVM or ZFS</span>
+              <span data-l="zh">直接构建在 DRBD 9 与标准 LVM / ZFS 之上</span>
             </h3>
             <p>
-              <span data-l="en">Kernel-level synchronous block replication with near-local NVMe speed. Because everything underneath is standard LVM or ZFS, you can inspect or recover your disks with ordinary Linux tools at any time.</span>
-              <span data-l="zh">Linux 内核级同步复制，性能接近本地 NVMe。底层全是标准 LVM 或 ZFS 卷，任何时候都能用普通 Linux 工具直接查看和恢复。</span>
+              <span data-l="en">Kernel-level synchronous block replication delivers near-local NVMe speed. Every volume is a plain Linux LVM or ZFS block device that you can inspect, back up, or mount with standard system tools.</span>
+              <span data-l="zh">Linux 内核级同步复制带来接近本地 NVMe 的读写速度。每个存储卷都是标准 LVM 或 ZFS 块设备，随时可用系统自带工具直接查看、备份或挂载。</span>
             </p>
           </div>
           <div class="bento-meta">
@@ -414,21 +414,21 @@
             </h3>
             <p>
               <span data-l="en">NFS, SMB, iSCSI, NVMe-oF, offline directory sync, snapshots, S3 backups, WAN DR and HA databases all live under one roof.</span>
-              <span data-l="zh">5 种网关、快照、异地备份、跨机房容灾和高可用数据库全内置，不用自己拼七八个开源软件。</span>
+              <span data-l="zh">5 种网关、快照、S3 异地备份、跨机房容灾和高可用数据库全部原生内置，统一管理。</span>
             </p>
           </div>
         </div>
 
         <div class="bento-tile bento-third">
           <div>
-            <span class="bento-tag"><span data-l="en">Self-HA</span><span data-l="zh">控制器自高可用</span></span>
+            <span class="bento-tag"><span data-l="en">Built-in Self-HA</span><span data-l="zh">内置控制器高可用</span></span>
             <h3>
-              <span data-l="en">No Pacemaker, etcd or ZooKeeper</span>
-              <span data-l="zh">告别 Pacemaker 与外置集群</span>
+              <span data-l="en">Self-contained controller HA with floating VIP</span>
+              <span data-l="zh">自带浮动 VIP 的控制器高可用</span>
             </h3>
             <p>
-              <span data-l="en">Haify replicates its own state across the cluster and moves a floating VIP automatically if the controller node goes down.</span>
-              <span data-l="zh">控制器自身状态也在集群内同步并带浮动 VIP，坏了自动切换，不依赖 etcd 或 ZooKeeper。</span>
+              <span data-l="en">Haify replicates its own controller state across cluster nodes and promotes a standby with the same floating VIP automatically whenever the active host goes offline.</span>
+              <span data-l="zh">控制器自身状态在集群节点间实时同步；当前节点离线时，备用节点自动接管控制器与同一个浮动 VIP。</span>
             </p>
           </div>
         </div>
@@ -485,7 +485,7 @@
             </tr>
             <tr>
               <td><span data-l="en">Per-node footprint</span><span data-l="zh">节点组件负担</span></td>
-              <td class="col-hi"><span data-l="en">None (controller connects over SSH)</span><span data-l="zh">零常驻代理（控制器 SSH 编排）</span></td>
+              <td class="col-hi"><span data-l="en">SSH-managed (standard DRBD + LVM/ZFS only)</span><span data-l="zh">SSH 直连编排（仅需标准 DRBD + LVM/ZFS）</span></td>
               <td><span data-l="en">MON / MGR / OSD daemons, heavy RAM</span><span data-l="zh">多套后台守护进程，吃内存与 CPU</span></td>
               <td><span data-l="en">Java controller + satellite per node</span><span data-l="zh">Java 控制器 + 每节点 Satellite</span></td>
               <td><span data-l="en">Proprietary firmware</span><span data-l="zh">封闭专有固件</span></td>
@@ -684,8 +684,8 @@
             <span data-l="zh">真的全功能开源免费吗？</span>
           </summary>
           <p>
-            <span data-l="en">Yes. The controller, Web UI, CLI, CSI driver, gateways, Self-HA, backups, WAN DR and MCP server are all open source under the Apache License 2.0 — no enterprise paywall or node limits.</span>
-            <span data-l="zh">是的。控制器、Web 控制台、CLI、CSI 驱动、5 种网关、Self-HA、异地容灾和 MCP 服务全部采用 Apache 2.0 协议开源，没有节点数限制或付费功能墙。</span>
+            <span data-l="en">Yes. The controller, Web UI, CLI, CSI driver, gateways, Self-HA, backups, WAN DR and MCP server are all published under the Apache License 2.0 with full features unlocked for any cluster size.</span>
+            <span data-l="zh">是的。控制器、Web 控制台、CLI、CSI 驱动、5 种网关、Self-HA、异地容灾和 MCP 服务全部采用 Apache 2.0 协议完整开源，任意规模集群皆可直接商用。</span>
           </p>
         </details>
       </div>
