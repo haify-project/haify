@@ -1,6 +1,6 @@
 /* Haify site theme on top of MkDocs Material.
-   Colours follow DRBD's own vocabulary: teal is UpToDate, amber is the state
-   a failover passes through, grey is a node that is gone. */
+   Light-first editorial palette matching website/index.html, with full dark-mode
+   support under [data-md-color-scheme="slate"]. */
 
 @font-face { font-family: "Instrument Sans"; font-weight: 400; font-display: swap;
   src: url("../fonts/instrument-sans-latin-400-normal.woff2") format("woff2"); }
@@ -16,211 +16,480 @@
   --md-code-font-family: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
 }
 
+/* ---------- Light palette (default) ---------- */
 [data-md-color-scheme="default"] {
-  --haify-bg: #f4f6f5;
+  --haify-bg: #f5f7fb;
   --haify-surface: #ffffff;
-  --haify-ink: #17211e;
-  --haify-muted: #56635e;
-  --haify-line: #d6dcd9;
-  --haify-ok: #0b6e63;
-  --haify-ok-soft: #d7ebe7;
-  --haify-turn: #a86a12;
-  --haify-gone: #a3aca8;
+  --haify-surface-2: #eff3f9;
+  --haify-code-bg: #eef2f7;
+  --haify-ink: #111826;
+  --haify-muted: #46566d;
+  --haify-mute-2: #7a899e;
+  --haify-line: rgba(30, 64, 120, 0.11);
+  --haify-line-2: rgba(30, 64, 120, 0.20);
+  --haify-ok: #0c9b6e;
+  --haify-ok-2: #0a7d59;
+  --haify-ok-soft: rgba(12, 155, 110, 0.09);
+  --haify-on-ok: #ffffff;
+  --haify-turn: #b1791b;
+  --haify-gone: #9aa7b8;
+  --haify-glow: rgba(12, 155, 110, 0.08);
+  --haify-code-str: #2563c9;
 
   --md-default-bg-color: var(--haify-bg);
   --md-default-fg-color: var(--haify-ink);
   --md-default-fg-color--light: var(--haify-muted);
-  --md-default-fg-color--lighter: #8b9692;
+  --md-default-fg-color--lighter: var(--haify-mute-2);
   --md-default-fg-color--lightest: var(--haify-line);
-  --md-primary-fg-color: var(--haify-ink);
-  --md-primary-fg-color--dark: #0f1715;
-  --md-primary-bg-color: #eef3f1;
+  --md-primary-fg-color: #ffffff;
+  --md-primary-fg-color--light: #ffffff;
+  --md-primary-fg-color--dark: #eff3f9;
+  --md-primary-bg-color: var(--haify-ink);
+  --md-primary-bg-color--light: var(--haify-muted);
   --md-accent-fg-color: var(--haify-ok);
   --md-typeset-a-color: var(--haify-ok);
   --md-typeset-color: var(--haify-ink);
-  --md-code-bg-color: #e9edeb;
+  --md-code-bg-color: var(--haify-code-bg);
   --md-code-fg-color: var(--haify-ink);
-  --md-footer-bg-color: var(--haify-ink);
+  --md-footer-bg-color: #eff3f9;
+  --md-footer-bg-color--dark: #e7ecf4;
+  --md-footer-fg-color: var(--haify-ink);
+  --md-footer-fg-color--light: var(--haify-muted);
+  --md-footer-fg-color--lighter: var(--haify-mute-2);
 }
 
+/* ---------- Dark palette (slate) ---------- */
 [data-md-color-scheme="slate"] {
   color-scheme: dark;
-  --haify-bg: #101715;
-  --haify-surface: #172220;
-  --haify-ink: #e3eae7;
-  --haify-muted: #93a29c;
-  --haify-line: #2a3633;
-  --haify-ok: #3fb3a4;
-  --haify-ok-soft: #173b36;
-  --haify-turn: #d69a3c;
-  --haify-gone: #4d5a56;
+  --haify-bg: #0a0e15;
+  --haify-surface: #0f141d;
+  --haify-surface-2: #151c27;
+  --haify-code-bg: #070a0f;
+  --haify-ink: #e9eef6;
+  --haify-muted: #9aa7bb;
+  --haify-mute-2: #5e6a7e;
+  --haify-line: rgba(128, 162, 212, 0.11);
+  --haify-line-2: rgba(128, 162, 212, 0.22);
+  --haify-ok: #44e0ad;
+  --haify-ok-2: #1f9e78;
+  --haify-ok-soft: rgba(68, 224, 173, 0.09);
+  --haify-on-ok: #04120c;
+  --haify-turn: #f2b45b;
+  --haify-gone: #4d5a6e;
+  --haify-glow: rgba(68, 224, 173, 0.08);
+  --haify-code-str: #7fb0ff;
 
   --md-default-bg-color: var(--haify-bg);
   --md-default-fg-color: var(--haify-ink);
   --md-default-fg-color--light: var(--haify-muted);
-  --md-default-fg-color--lighter: #6f7d78;
+  --md-default-fg-color--lighter: var(--haify-mute-2);
   --md-default-fg-color--lightest: var(--haify-line);
-  --md-primary-fg-color: #0c1311;
-  --md-primary-fg-color--dark: #080d0c;
-  --md-primary-bg-color: #e3eae7;
+  --md-primary-fg-color: #0a0e15;
+  --md-primary-fg-color--light: #0f141d;
+  --md-primary-fg-color--dark: #070a0f;
+  --md-primary-bg-color: var(--haify-ink);
+  --md-primary-bg-color--light: var(--haify-muted);
   --md-accent-fg-color: var(--haify-ok);
   --md-typeset-a-color: var(--haify-ok);
   --md-typeset-color: var(--haify-ink);
-  --md-code-bg-color: #1b2725;
+  --md-code-bg-color: #131a25;
   --md-code-fg-color: var(--haify-ink);
-  --md-footer-bg-color: #0c1311;
-  --md-hue: 160;
+  --md-footer-bg-color: #070a0f;
+  --md-footer-bg-color--dark: #05070b;
+  --md-footer-fg-color: var(--haify-ink);
+  --md-footer-fg-color--light: var(--haify-muted);
+  --md-footer-fg-color--lighter: var(--haify-mute-2);
+  --md-hue: 215;
 }
 
-.md-typeset { font-size: 0.8rem; line-height: 1.65; }
-.md-typeset h1 { font-weight: 600; letter-spacing: -0.015em; color: var(--haify-ink); }
-.md-typeset h2 { font-weight: 600; letter-spacing: -0.01em; }
+/* ---------- Header, tabs & docs typography ---------- */
+.md-header { box-shadow: none; border-bottom: 1px solid var(--haify-line); }
+.md-tabs { box-shadow: none; border-bottom: 1px solid var(--haify-line); }
+.md-tabs__link--active { color: var(--haify-ok); font-weight: 600; opacity: 1; }
+.md-tabs__link:hover { color: var(--haify-ok); }
+[data-md-color-scheme="default"] .md-search__form {
+  background-color: var(--haify-surface-2);
+  border: 1px solid var(--haify-line);
+}
+[data-md-color-scheme="default"] .md-search__form:hover { background-color: #e6ecf5; }
+[data-md-color-scheme="default"] .md-search__input,
+[data-md-color-scheme="default"] .md-search__input::placeholder,
+[data-md-color-scheme="default"] .md-search__icon { color: var(--haify-muted); }
+.md-footer { border-top: 1px solid var(--haify-line); }
+
+.md-typeset { font-size: 0.82rem; line-height: 1.7; }
+.md-typeset h1 { font-weight: 600; letter-spacing: -0.02em; color: var(--haify-ink); }
+.md-typeset h2 { font-weight: 600; letter-spacing: -0.015em; }
 .md-typeset code { font-size: 0.82em; }
-.md-header, .md-tabs { box-shadow: none; }
+.md-typeset table:not([class]) { border: 1px solid var(--haify-line); }
+.md-typeset table:not([class]) th { background: var(--haify-surface-2); color: var(--haify-ink); }
 
-/* ---------- Home ---------- */
+/* ---------- Home layout (inspired by website/index.html) ---------- */
+body:has(.haify-home) .md-main__inner { display: none; }
 
-.haify-home { color: var(--haify-ink); }
-.haify-wrap { max-width: 61rem; margin: 0 auto; padding: 0 1.2rem; }
-
-/* The hero is always a dark stage, in both colour schemes: it redefines the
-   page tokens locally, so the buttons and the scene's drawing classes pick up
-   the dark values without rules of their own. */
-.haify-hero {
-  --haify-bg: #0c1412; --haify-surface: #121e1b; --haify-ink: #e6eeeb; --haify-muted: #8fa29b;
-  --haify-line: #24332f; --haify-ok: #3fd0bc; --haify-ok-soft: #10332e; --haify-turn: #e7a74e;
+.haify-home {
+  position: relative;
   color: var(--haify-ink);
-  background:
-    radial-gradient(ellipse 60% 70% at 75% 45%, rgba(63, 208, 188, 0.13), transparent 70%),
-    #0c1412;
-  padding: 3.4rem 0 3.2rem;
+  background: var(--haify-bg);
+  background-image:
+    linear-gradient(var(--haify-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--haify-line) 1px, transparent 1px);
+  background-size: 34px 34px;
 }
-.haify-hero .haify-wrap {
-  display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  gap: 2.8rem; align-items: center;
+.haify-wrap { max-width: 62rem; margin: 0 auto; padding: 0 1.4rem; }
+
+/* Hero */
+.haify-hero { padding: 3.4rem 0 2.6rem; }
+.haify-eyebrow {
+  font-family: var(--md-code-font-family);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--haify-muted);
+  margin: 0 0 1.1rem;
 }
+.haify-eyebrow b { color: var(--haify-ok); font-weight: 600; }
 .haify-hero h1 {
-  font-size: 2.2rem; line-height: 1.1; font-weight: 600; letter-spacing: -0.025em;
-  margin: 0 0 1rem; color: var(--haify-ink);
+  font-size: clamp(2rem, 4.4vw, 3.3rem);
+  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  margin: 0 0 1rem;
+  color: var(--haify-ink);
 }
-.haify-lede { font-size: 0.92rem; line-height: 1.6; color: var(--haify-muted); max-width: 32em; margin: 0 0 1.6rem; }
-.haify-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.haify-hero h1 .em { color: var(--haify-ok); }
+.haify-lede {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--haify-muted);
+  max-width: 38em;
+  margin: 0 0 1.6rem;
+}
+.haify-lede b { color: var(--haify-ink); font-weight: 600; }
+.haify-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
 .haify-btn {
-  display: inline-block; padding: 0.55rem 1rem; border-radius: 0.3rem;
-  font-weight: 600; font-size: 0.78rem; text-decoration: none;
-  border: 1px solid var(--haify-ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.56rem 1.05rem;
+  border-radius: 3px;
+  font-family: var(--md-code-font-family);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--haify-line-2);
+  color: var(--haify-ink);
+  background: var(--haify-surface);
+  transition: border-color 0.18s, color 0.18s, filter 0.18s;
 }
-.haify-btn--primary { background: var(--haify-ink); color: var(--haify-bg); }
-.haify-btn--primary:hover { background: var(--haify-ok); border-color: var(--haify-ok); color: #fff; }
-.haify-btn--plain { color: var(--haify-ink); }
-.haify-btn--plain:hover { border-color: var(--haify-ok); color: var(--haify-ok); }
+.haify-btn:hover { border-color: var(--haify-ok); color: var(--haify-ok); }
+.haify-btn--primary {
+  background: var(--haify-ok);
+  border-color: var(--haify-ok);
+  color: var(--haify-on-ok);
+}
+.haify-btn--primary:hover { filter: brightness(1.07); color: var(--haify-on-ok); }
 .haify-btn:focus-visible, .haify-home a:focus-visible { outline: 2px solid var(--haify-ok); outline-offset: 2px; }
 
-.haify-stage { margin: 0; }
-.haify-hero-scene {
-  margin: 0; background-color: rgba(18, 30, 27, 0.6);
-  background-image: radial-gradient(var(--haify-line) 1px, transparent 1px);
-  background-size: 16px 16px; border-color: var(--haify-line);
+/* Facts strip */
+.haify-facts {
+  margin-top: 2.2rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--haify-line);
+  border: 1px solid var(--haify-line);
+  border-radius: 4px;
+  overflow: hidden;
 }
-.haify-hero-scene .wire--on, .haify-hero-scene .ring, .haify-hero-scene .pkt { filter: drop-shadow(0 0 3px var(--haify-ok)); }
+.haify-facts > div { background: var(--haify-surface); padding: 1rem 1.05rem; }
+.haify-facts .n { font-size: 1.35rem; font-weight: 600; letter-spacing: -0.02em; color: var(--haify-ink); }
+.haify-facts .n b { color: var(--haify-ok); }
+.haify-facts .l {
+  font-family: var(--md-code-font-family);
+  font-size: 0.66rem;
+  color: var(--haify-mute-2);
+  margin-top: 0.25rem;
+}
+
+/* Interactive hero schematic */
+.haify-stage {
+  margin: 1.8rem 0 0;
+  padding: 1rem 1.1rem 0.9rem;
+  border: 1px solid var(--haify-line-2);
+  border-radius: 4px;
+  background:
+    radial-gradient(100% 100% at 85% 0%, var(--haify-glow), transparent 65%),
+    var(--haify-surface);
+}
+.haify-stage-cap {
+  font-family: var(--md-code-font-family);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--haify-mute-2);
+  margin-bottom: 0.6rem;
+}
+.haify-stage-cap b { color: var(--haify-ok); }
+.haify-ill.haify-hero-scene {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  height: auto;
+  margin: 0 auto;
+  background: transparent;
+  border: 0;
+}
+.haify-hero-scene .wire--on, .haify-hero-scene .ring, .haify-hero-scene .pkt {
+  filter: drop-shadow(0 0 2px var(--haify-ok));
+}
 .haify-hero-scene .ring { fill: none; stroke: var(--haify-ok); stroke-width: 2; }
 .haify-hero-state { font-size: 11px; }
 .haify-ill text.haify-hero-state { fill: var(--haify-muted); }
 .haify-ill text.is-serving { fill: var(--haify-ok); font-weight: 600; }
 .haify-ill text.is-taking-over, .haify-ill text.is-catching-up { fill: var(--haify-turn); font-weight: 600; }
 .haify-stage figcaption {
-  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
-  margin-top: 0.7rem; font-size: 0.76rem; color: var(--haify-muted); min-height: 2.6em;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-top: 0.65rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--haify-line);
+  font-size: 0.76rem;
+  color: var(--haify-muted);
+  min-height: 2.2em;
 }
 .haify-replay {
-  flex: none; background: none; border: 0; padding: 0; color: var(--haify-ok); cursor: pointer;
-  font: inherit; font-size: 0.72rem; text-decoration: underline;
+  flex: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--haify-ok);
+  cursor: pointer;
+  font-family: var(--md-code-font-family);
+  font-size: 0.7rem;
+  text-decoration: underline;
 }
 
-.haify-section { padding: 3rem 0; border-bottom: 1px solid var(--haify-line); }
-.haify-section h2 { font-size: 1.3rem; font-weight: 600; letter-spacing: -0.015em; margin: 0 0 0.4rem; }
-.haify-section > .haify-wrap > p.haify-intro { color: var(--haify-muted); max-width: 38em; margin: 0 0 1.8rem; font-size: 0.85rem; }
-
-.haify-scope { display: grid; grid-template-columns: 13rem 1fr; gap: 0; margin: 0; }
-.haify-scope dt { font-weight: 600; font-size: 0.82rem; padding: 0.85rem 0; border-top: 1px solid var(--haify-line); }
-.haify-scope dd { margin: 0; padding: 0.85rem 0; border-top: 1px solid var(--haify-line);
-  font-size: 0.82rem; color: var(--haify-muted); max-width: 44em; }
-.haify-scope dd strong { color: var(--haify-ink); font-weight: 600; }
-
-.haify-steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
-.haify-steps li { counter-increment: step; display: grid; grid-template-columns: 2rem 1fr; gap: 0.2rem 0.8rem; margin: 0 0 1.2rem; }
-.haify-steps li::before {
-  content: counter(step); grid-row: span 2; font-weight: 600; font-size: 0.8rem;
-  width: 1.6rem; height: 1.6rem; border-radius: 50%; border: 1px solid var(--haify-ink);
-  display: flex; align-items: center; justify-content: center;
+/* Numbered sections */
+.haify-section { padding: 3.1rem 0; }
+.haify-sec-head {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  border-top: 1px solid var(--haify-line);
+  padding-top: 1.2rem;
+  margin-bottom: 1.8rem;
 }
-.haify-steps p { margin: 0.15rem 0 0.35rem; font-size: 0.82rem; }
-.haify-steps pre { margin: 0; }
-.haify-steps code {
-  display: block; padding: 0.6rem 0.8rem; border-radius: 0.3rem; background: var(--md-code-bg-color);
-  font-size: 0.7rem; white-space: pre; overflow-x: auto;
+.haify-sec-no {
+  font-family: var(--md-code-font-family);
+  font-size: 0.72rem;
+  color: var(--haify-ok);
+  letter-spacing: 0.1em;
+}
+.haify-sec-head h2 {
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0;
+  flex: 1;
+}
+.haify-sec-head p {
+  max-width: 24em;
+  color: var(--haify-muted);
+  font-size: 0.8rem;
+  margin: 0;
 }
 
-/* The home page is all hero and sections; Material's empty article would only add a gap. */
-body:has(.haify-home) .md-main__inner { display: none; }
+/* Gapless card grids */
+.haify-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--haify-line);
+  border: 1px solid var(--haify-line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.haify-card {
+  background: var(--haify-surface);
+  padding: 1.35rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+  transition: background 0.18s;
+}
+.haify-card:hover { background: var(--haify-surface-2); }
+.haify-card .no {
+  font-family: var(--md-code-font-family);
+  font-size: 0.66rem;
+  color: var(--haify-mute-2);
+  margin-bottom: 0.65rem;
+}
+.haify-card h3 {
+  margin: 0 0 0.45rem;
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--haify-ink);
+}
+.haify-card p {
+  margin: 0 0 0.85rem;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--haify-muted);
+  flex: 1;
+}
+.haify-card a {
+  font-family: var(--md-code-font-family);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--haify-ok);
+  text-decoration: none;
+  align-self: flex-start;
+}
+.haify-card a:hover { text-decoration: underline; }
+.haify-case-links { display: flex; flex-wrap: wrap; gap: 0.35rem 0.9rem; }
 
-/* Use cases: the main section, so it gets the most room. */
-.haify-cases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2rem; margin-top: 1.4rem; }
-.haify-cases article { padding: 0 0 2rem; display: flex; flex-direction: column; }
-.haify-cases h3 { margin: 0 0 0.45rem; font-size: 0.95rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.005em; }
-.haify-cases p { margin: 0 0 0.8rem; font-size: 0.8rem; color: var(--haify-muted); flex: 1; }
-.haify-cases a { font-size: 0.78rem; font-weight: 600; color: var(--haify-ok); text-decoration: none; align-self: flex-start; }
-.haify-cases a:hover { text-decoration: underline; }
-.haify-case-links { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; }
-
-/* Use-case illustrations: drawn in the page's own colours, so they follow the theme. */
-.haify-ill { display: block; width: 100%; height: auto; margin: 0 0 0.9rem; background: var(--haify-surface);
-  border: 1px solid var(--haify-line); border-radius: 0.5rem; }
-.haify-ill .box { fill: var(--haify-surface); stroke: var(--haify-ink); stroke-width: 1.5; }
+/* Illustrations inside cards & hero */
+.haify-ill {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 0.85rem;
+  background: var(--haify-bg);
+  border: 1px solid var(--haify-line);
+  border-radius: 4px;
+}
+.haify-ill .box { fill: var(--haify-surface); stroke: var(--haify-ink); stroke-width: 1.4; }
 .haify-ill .box--app { fill: var(--haify-ok-soft); stroke: var(--haify-ok); }
-.haify-ill .bay { fill: var(--haify-line); }
+.haify-ill .bay { fill: var(--haify-line-2); }
 .haify-ill .led, .haify-ill .pkt { fill: var(--haify-ok); }
-.haify-ill .disk { fill: var(--haify-ok-soft); stroke: var(--haify-ok); stroke-width: 1.5; }
+.haify-ill .disk { fill: var(--haify-ok-soft); stroke: var(--haify-ok); stroke-width: 1.4; }
 .haify-ill .icon { fill: none; stroke: var(--haify-ink); stroke-width: 1.5; stroke-linejoin: round; }
 .haify-ill .wire { fill: none; stroke: var(--haify-muted); stroke-width: 1.5; }
-.haify-ill .wire--idle { stroke: var(--haify-line); stroke-dasharray: 3 4; }
+.haify-ill .wire--idle { stroke: var(--haify-line-2); stroke-dasharray: 3 4; }
 .haify-ill .wire--on { stroke: var(--haify-ok); stroke-width: 2; }
-.haify-ill .veil { fill: var(--haify-bg); opacity: 0.78; }
+.haify-ill .veil { fill: var(--haify-bg); opacity: 0.8; }
 .haify-ill .cross { fill: none; stroke: var(--haify-turn); stroke-width: 3; stroke-linecap: round; }
 .haify-ill text { font-family: var(--md-text-font-family); font-size: 11px; fill: var(--haify-muted); }
 .haify-ill text.lbl { fill: var(--haify-ink); font-weight: 600; font-size: 12px; }
 
-.haify-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2rem; }
-.haify-links a { display: block; padding: 0.8rem 0; border-top: 1px solid var(--haify-line); text-decoration: none; color: var(--haify-ink); }
-.haify-links a span { display: block; font-size: 0.74rem; color: var(--haify-muted); margin-top: 0.15rem; }
-.haify-links a:hover strong { color: var(--haify-ok); }
-.haify-links strong { font-weight: 600; font-size: 0.85rem; }
+/* Comparison table */
+.haify-cmp-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.haify-cmp {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+  border: 1px solid var(--haify-line);
+  background: var(--haify-surface);
+}
+.haify-cmp th, .haify-cmp td {
+  padding: 0.78rem 0.9rem;
+  text-align: left;
+  border-bottom: 1px solid var(--haify-line);
+  border-right: 1px solid var(--haify-line);
+  vertical-align: top;
+}
+.haify-cmp thead th {
+  font-family: var(--md-code-font-family);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--haify-muted);
+  background: var(--haify-surface-2);
+}
+.haify-cmp thead th.us { color: var(--haify-ok); }
+.haify-cmp td.us { background: var(--haify-ok-soft); color: var(--haify-ink); font-weight: 500; }
+.haify-cmp td.feat {
+  font-family: var(--md-code-font-family);
+  font-size: 0.72rem;
+  color: var(--haify-muted);
+  white-space: nowrap;
+}
+.haify-cmp tr:last-child td { border-bottom: 0; }
 
-@media (max-width: 60em) {
-  .haify-hero .haify-wrap { grid-template-columns: minmax(0, 1fr); }
-  .haify-cases, .haify-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* Terminal code window */
+.haify-code {
+  border: 1px solid var(--haify-line-2);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--haify-code-bg);
+}
+.haify-code-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid var(--haify-line);
+  background: var(--haify-surface-2);
+}
+.haify-code-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--haify-mute-2);
+  opacity: 0.45;
+}
+.haify-code-bar span {
+  margin-left: 0.4rem;
+  font-family: var(--md-code-font-family);
+  font-size: 0.68rem;
+  color: var(--haify-mute-2);
+}
+.haify-code pre {
+  margin: 0;
+  padding: 1.15rem 1.25rem;
+  overflow-x: auto;
+  font-family: var(--md-code-font-family);
+  font-size: 0.74rem;
+  line-height: 1.85;
+  color: var(--haify-ink);
+}
+.haify-code .c { color: var(--haify-mute-2); }
+.haify-code .p { color: var(--haify-ok); font-weight: 600; }
+.haify-code .f { color: var(--haify-turn); }
+
+/* Docs link grid */
+.haify-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--haify-line);
+  border: 1px solid var(--haify-line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.haify-links a {
+  display: block;
+  padding: 0.9rem 1rem;
+  background: var(--haify-surface);
+  text-decoration: none;
+  color: var(--haify-ink);
+  transition: background 0.16s;
+}
+.haify-links a:hover { background: var(--haify-surface-2); }
+.haify-links a:hover strong { color: var(--haify-ok); }
+.haify-links strong { font-weight: 600; font-size: 0.82rem; }
+.haify-links a span {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--haify-muted);
+  margin-top: 0.2rem;
+}
+
+/* Responsive */
+@media (max-width: 56em) {
+  .haify-grid, .haify-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .haify-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .haify-sec-head { flex-direction: column; gap: 0.35rem; }
+  .haify-sec-head p { max-width: none; }
 }
 @media (max-width: 36em) {
-  .haify-hero { padding: 2rem 0 2.4rem; }
-  .haify-hero h1 { font-size: 1.6rem; }
+  .haify-hero { padding: 2.2rem 0 1.8rem; }
   .haify-section { padding: 2.2rem 0; }
-  .haify-actions .haify-btn { flex: 1 1 100%; text-align: center; padding: 0.75rem 1rem; }
-  .haify-stage figcaption { font-size: 0.72rem; }
-  /* The scene shrinks to about 0.65 on a phone: give it the full width and
-     larger type so the labels stay readable. */
-  .haify-stage { margin: 0 -1.2rem; }
-  .haify-stage figcaption { padding: 0 1.2rem; }
-  .haify-hero-scene { border-radius: 0; border-left: 0; border-right: 0; }
-  .haify-hero-scene text.lbl { font-size: 16px; }
-  .haify-hero-scene text.app-lbl { font-size: 13px; }
-  .haify-hero-scene text.haify-hero-state { font-size: 15px; }
-
-  .haify-scope { grid-template-columns: minmax(0, 1fr); }
-  .haify-scope dd { border-top: 0; padding-top: 0; }
-
-  .haify-steps li::before { grid-row: auto; }
-  .haify-steps code { grid-column: 1 / -1; white-space: pre-wrap; }
-  .haify-steps code span { white-space: nowrap; }
-
-  .haify-cases, .haify-links { grid-template-columns: minmax(0, 1fr); }
+  .haify-grid, .haify-links { grid-template-columns: 1fr; }
+  .haify-actions .haify-btn { flex: 1 1 100%; justify-content: center; }
+  .haify-stage { padding: 0.75rem; }
 }

@@ -1,5 +1,5 @@
 site_name: Haify
-site_description: Shared storage on your own Linux servers that keeps working when a server fails.
+site_description: Turn the disks inside your Linux servers into shared storage. Lose a server, and your VMs, containers, files and databases keep running.
 site_url: https://haify-project.github.io/haify/
 repo_url: https://github.com/haify-project/haify
 repo_name: haify-project/haify

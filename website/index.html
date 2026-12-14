@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Haify · 软件定义存储</title>
-<meta name="description" content="Haify 是一套软件定义存储：每份数据同时写在多台服务器上，坏一台机器不丢数据、一分钟左右自动接管；共享文件夹、虚拟机（Proxmox VE、KVM、OpenStack）、Kubernetes 和数据库都能用。" />
+<meta name="description" content="把你普通 Linux 服务器里的硬盘变成共享存储：坏一台机器不丢数据、自动接管，虚拟机、Kubernetes、共享文件夹、离线同步目录和数据库都能直接用。" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="mask-icon" href="/favicon.svg" color="#44e0ad" />
@@ -18,15 +18,15 @@
 <meta property="og:site_name" content="Haify 软件定义存储" />
 <meta property="og:locale" content="zh_CN" />
 <meta property="og:title" content="Haify · 坏一台机器，数据不丢" />
-<meta property="og:description" content="每份数据同时写在多台服务器上：坏一台机器不丢数据，一分钟左右自动接管。共享文件夹、虚拟机、Kubernetes 和数据库都能用。" />
+<meta property="og:description" content="把普通 Linux 服务器里的硬盘变成共享存储：坏一台机器不丢数据、自动接管，虚拟机、Kubernetes、共享/同步目录和数据库都能用。" />
 <meta property="og:url" content="https://sds.superleo.cn/" />
 <meta property="og:image" content="https://sds.superleo.cn/og.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Haify · 坏一台机器，数据不丢" />
-<meta name="twitter:description" content="每份数据同时写在多台服务器上：坏一台机器不丢数据，一分钟左右自动接管。共享文件夹、虚拟机、Kubernetes 和数据库都能用。" />
+<meta name="twitter:description" content="把普通 Linux 服务器里的硬盘变成共享存储：坏一台机器不丢数据、自动接管，虚拟机、Kubernetes、共享/同步目录和数据库都能用。" />
 <meta name="twitter:image" content="https://sds.superleo.cn/og.png" />
 <script>
-  (function(){try{var t=localStorage.getItem('haify-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();
+  (function(){try{var t=localStorage.getItem('haify-theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
 </script>
 <!--
   没有网络字体，故意的。这个页面的读者在国内，而 fonts.googleapis.com 那条
@@ -234,9 +234,9 @@
       "description": "Haify 是一套开源的软件定义存储：把你自己 Linux 服务器上的硬盘变成共享存储，给文件、虚拟机、容器和数据库用。每份数据同时写在多台服务器上，坏一台机器不丢数据，一分钟左右自动接管。",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY", "description": "私有化 · 源码交付" },
       "featureList": [
-        "永不掉线的共享文件夹 (NFS / SMB)",
-        "虚拟机磁盘多机冗余与热迁移（Proxmox VE、KVM、OpenStack）",
-        "Kubernetes 持久卷 (CSI)，节点宕机半分钟内接管",
+        "永不掉线的共享文件夹与跨端离线同步目录 (NFS / SMB / Sync)",
+        "虚拟机磁盘多机冗余与热迁移（Proxmox VE、XCP-ng、KVM、OpenStack、OpenNebula、Harvester）",
+        "Kubernetes 持久卷 (CSI / Helm)，节点宕机半分钟内接管",
         "数据库与任意服务的自动故障切换",
         "定时备份到 S3 / SMB / WebDAV 与异地实时副本",
         "iSCSI / NVMe-oF 块共享，替代存储阵列"
@@ -306,7 +306,7 @@
       <div><div class="n"><b>&lt;0.1</b>s</div><div class="l">虚拟机热迁移停顿</div></div>
       <div><div class="n"><b>~70</b>s</div><div class="l">硬故障自动接管</div></div>
       <div><div class="n"><b>0</b></div><div class="l">故障切换数据丢失</div></div>
-      <div><div class="n"><b>3</b></div><div class="l">网关协议 NFS/iSCSI/NVMe</div></div>
+      <div><div class="n"><b>5</b></div><div class="l">网关 NFS/SMB/iSCSI/NVMe/Sync</div></div>
     </div>
 
     <div class="schematic rv" style="transition-delay:.3s">
@@ -436,7 +436,7 @@
           <tr><td class="feat">块存储强一致</td><td class="us yes">DRBD 同步</td><td class="yes">RBD</td><td class="yes">DRBD 同步</td><td class="yes">是</td></tr>
           <tr><td class="feat">源码可控 / 可审计</td><td class="us yes">是</td><td class="yes">是</td><td class="yes">是</td><td class="no">否</td></tr>
           <tr><td class="feat">Kubernetes CSI</td><td class="us yes">是</td><td class="yes">是</td><td class="yes">Piraeus</td><td class="no">看厂商</td></tr>
-          <tr><td class="feat">本地化交付与支持</td><td class="us yes">私有化 · 中文</td><td class="no">社区为主</td><td class="no">德国厂商</td><td class="us">是 · 但锁定</td></tr>
+          <tr><td class="feat">本地化交付与支持</td><td class="us yes">私有化 · 中文</td><td class="no">社区为主</td><td class="no">奥地利厂商</td><td class="us">是 · 但锁定</td></tr>
         </tbody>
       </table>
     </div>

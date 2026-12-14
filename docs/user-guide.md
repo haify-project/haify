@@ -1,14 +1,13 @@
 # Haify user guide
 
-This guide explains how Haify is organised and how to do the day-to-day work
-with it. It assumes a cluster that is already up. See
-[deployment-guide.md](deployment-guide.md) to build one and
-[node-prerequisites.md](node-prerequisites.md) for what each node needs
-installed.
+This guide walks through how Haify works and how to handle everyday storage and
+HA operations. It assumes you already have a running cluster — if not, run the
+one-command installer or follow the [deployment guide](deployment-guide.md) and
+[node prerequisites](node-prerequisites.md).
 
-Every command here is `haify`, which talks to the controller over gRPC on
-port 3374. The same operations are available in the web UI and, for AI
-assistants, through [`haify-mcp`](mcp.md).
+Examples below use the `haify` CLI, which talks to the controller over gRPC on
+port 3374. You can perform the same operations from the web UI (`:3376`) or
+through an AI assistant connected to [`haify-mcp`](mcp.md).
 
 ---
 
@@ -49,32 +48,32 @@ node          a Linux machine Haify reaches over SSH
          └─ volume     one block device inside the resource (usually just one)
 ```
 
-The **resource** is the unit you work with. It is a DRBD device: you write to it on
-one node and the bytes land on every replica synchronously. One replica is
-**Primary** (mounted, writable); the others are **Secondary** (receiving, not
-mountable). Only one node may be Primary at a time, which stops two machines
-from writing to the same filesystem and destroying it.
+The **resource** is the main unit you work with. Under the hood it is a DRBD 9
+device: writes on one node are replicated synchronously to every other copy.
+One replica is **Primary** (mounted and writable); the others are **Secondary**
+(receiving writes, not mountable). Only one node is Primary at a time, which
+prevents two servers from writing to the same filesystem and corrupting it.
 
-Three ideas explain most of Haify's behaviour:
+Three concepts explain most of Haify's behaviour:
 
-**Quorum.** A replica set decides by majority who is allowed to serve I/O. Two
-diskful replicas cannot form a majority when one is lost, so Haify adds a third
-member with no disk, a **tiebreaker**, that votes but stores nothing. Without
-it, losing either node suspends I/O on both.
+**Quorum.** A replica set uses majority voting to decide whether I/O can
+continue. Two diskful replicas cannot form a majority if one goes down, so
+Haify adds a third diskless member — a **tiebreaker** — that votes without
+storing data. Without a tiebreaker, losing either node suspends I/O on both.
 
-**Promotion is automatic, by drbd-reactor.** You do not usually run `primary`
-yourself. You declare what should run with the resource (a mount, a virtual IP,
-some services) and drbd-reactor promotes a node and starts them, moving the
-whole set elsewhere if that node dies. See [High availability](#11-high-availability).
+**Automatic failover via drbd-reactor.** In normal use you do not promote
+resources manually. Instead, you declare what should run alongside the resource
+(a mount, a floating IP, systemd services or OCF agents), and `drbd-reactor`
+promotes a healthy node, starts the stack, and moves everything automatically if
+that node fails. See [High availability](#11-high-availability).
 
-**Snapshots, replicas and backups** protect against different failures, and only
-one of them is a backup:
+**Replicas, snapshots and backups** protect against different kinds of failure:
 
-| | Protects against | Does not protect against |
+| Mechanism | Protects against | Does not protect against |
 | --- | --- | --- |
-| Replica | Losing a machine | `rm -rf` (it replicates) |
-| Snapshot | `rm -rf` | Losing the pool it lives in |
-| Backup | Losing the whole cluster | Nothing else, if it is verified |
+| Replica | Losing a server | Accidental `rm -rf` (deletes replicate too) |
+| Snapshot | Accidental `rm -rf` or bad updates | Losing the underlying pool |
+| Backup | Losing the entire cluster | Unverified or stale backups |
 
 ---
 
@@ -103,16 +102,17 @@ certificate is not signed by a CA in the system trust store, and
 environment variable (`HAIFY_TLS`, `HAIFY_TLS_CA`, `HAIFY_TLS_CERT`, `HAIFY_TLS_KEY`,
 `HAIFY_TLS_SERVER_NAME`, `HAIFY_TLS_INSECURE`).
 
-Most commands that change something on the nodes wait up to 10 minutes for
-the controller; backups and pool rebuilds wait longer. Most listings and status
-commands give up after 30 seconds. When a command gives up, the controller may still finish the
-work, so check with the matching `list` or `status` before you run it again.
+Commands that modify storage on the nodes wait up to 10 minutes (backups and
+pool rebuilds wait longer), while read-only `list` and `status` commands time
+out after 30 seconds. If a command times out, the controller may still finish
+the operation in the background — check with `list` or `status` before retrying.
 
-Two commands to learn first:
+Start with these three commands to check cluster health:
 
 ```bash
-haify health-check          # can the controller reach every node, and is the stack installed
-haify resource status <name>  # everything about one resource: roles, disks, replication
+haify health-check             # verify SSH reachability and node prerequisites
+haify inspect run              # run a full cluster health inspection
+haify resource status <name>   # roles, disk states and replication for one resource
 ```
 
 ---
@@ -1457,9 +1457,11 @@ fails, the copy on the other cluster is deleted. The resource here keeps serving
 
 ## 10. Gateways — exporting to clients
 
-A gateway turns a resource into something a non-Haify machine can mount: NFS,
-SMB, iSCSI or NVMe-oF. It is a drbd-reactor promoter config, so it fails over with
-the resource while clients keep talking to a floating service IP.
+A gateway exposes a replicated resource to machines outside the cluster over
+**NFS**, **SMB**, **iSCSI**, **NVMe-oF**, or a two-way offline-capable **Sync**
+directory (`haify-sync`). Each gateway is managed by a `drbd-reactor` promoter
+configuration, so it fails over automatically with the resource while clients
+keep connecting to the same floating service IP.
 
 ```bash
 # NFS
@@ -1488,7 +1490,7 @@ auto_state_volume`, default on, `state_volume_size_gb` default 1).
 Managing a live gateway:
 
 ```bash
-haify gateway list                       # or: gateway nfs|iscsi|nvme list; read from the nodes
+haify gateway list                       # or: gateway nfs|smb|iscsi|nvme|sync list; read from the nodes
 haify gateway get --resource data
 haify gateway status --resource data
 haify gateway stop  --resource data      # demote and stop, config kept
@@ -2863,66 +2865,81 @@ A database on Kubernetes with its data on a Haify volume, the counterpart of
 password secret unless `delete_data` is set, and creating the app again with
 the same name and template runs it on them.
 
-**Proxmox VE** has its own integration: a storage plugin (type `haify`) that backs VM
-disks with Haify resources over the controller's REST API. It is in
-`deploy/proxmox`, with its requirements and install steps in that README.
-`deploy/proxmox/bootstrap.sh`, run on one PVE node, does those steps for an
-existing PVE cluster: DRBD from LINBIT's repository on every node, the
-controller, node registration, the pool, Self-HA, the plugin and the
-`storage.cfg` entry.
+**Proxmox VE** ships with a dedicated storage plugin (type `haify`) and a
+Proxmox web UI panel that manage VM disks over the controller's REST API. Run
+`deploy/proxmox/bootstrap.sh` on one node to install DRBD, the controller,
+Self-HA, the plugin and `storage.cfg` across an existing PVE cluster in one
+step. See [deploy/proxmox/README.md](../deploy/proxmox/README.md).
 
-**KVM with libvirt** needs no plugin: a guest's disks are Haify devices
-(`/dev/drbd/by-res/<resource>/0`), and the qemu hook in `deploy/libvirt` makes
-them Primary when the guest starts and handles live migration.
-`haify ha create --vm <guest>` restarts the guest on another host when its host
-fails, and `haify ha evict <resource> --live` moves it to another host without
-stopping it ([High availability](#11-high-availability)). See
+**XCP-ng** uses the `HaifySR` storage repository driver in `deploy/xcp-ng`:
+every VDI is a replicated Haify resource with live migration, online grow,
+snapshots and clones. See [deploy/xcp-ng/README.md](../deploy/xcp-ng/README.md).
+
+**KVM with libvirt** uses the QEMU hook in `deploy/libvirt` to promote disks on
+guest start and coordinate live migration. Pair it with
+`haify ha create --vm <guest>` for automatic host-failure restarts and
+`haify ha evict <resource> --live` for zero-downtime guest moves
+([High availability](#11-high-availability)). See
 [deploy/libvirt/README.md](../deploy/libvirt/README.md).
 
-**OpenStack** uses the Cinder driver in `deploy/openstack`: each Cinder volume is
-a Haify resource, attached to the compute host as a local block device, or as a
-diskless client where the host holds no replica. The same package adds a Haify
-panel and a Replication tab to Horizon. See
+**OpenStack** uses the Cinder volume driver in `deploy/openstack` (attaching
+volumes locally or via diskless client) together with a Horizon management
+panel and Replication tab. See
 [deploy/openstack/README.md](../deploy/openstack/README.md).
+
+**OpenNebula** uses the `haify-opennebula` datastore and transfer drivers in
+`deploy/opennebula` for replicated VM images, live migration, snapshots and
+host-failure recovery. See
+[deploy/opennebula/README.md](../deploy/opennebula/README.md).
+
+**Harvester, Nomad, and Docker / Podman** are also supported out of the box:
+see [Harvester](harvester.md), [Nomad](../deploy/nomad/README.md), and
+[Docker & Podman](../deploy/docker/README.md).
 
 ---
 
 ## 19. The AI Copilot
 
-`haify-ai` is an optional service that answers questions about the cluster in the
-web UI's Copilot sidebar. It reaches the cluster through `haify-mcp`: every
-read-only tool, plus a fixed list of day-to-day writes. Each write waits in
-the chat panel until the operator approves that call, with its arguments
-shown. The writes are: registering nodes and setting node labels; creating
-pools, resources, profiles, NFS, iSCSI and NVMe-oF gateways, HA configs,
-snapshots, snapshot schedules, backups, ZFS datasets and volumes, ZFS
-snapshot clones and Kubernetes apps; adding disks, caches, volumes, replicas
-and DR; adopting a resource; attaching and detaching diskless clients;
-mounting; resizing volumes; setting resource options, profile options, a
-resource's profile and its tiebreaker; adjusting a profile; dual-primary;
-iSCSI CHAP; starting a gateway; undrain; verify; WAN repair and endpoint
-changes; and testing a notification channel. Deleting, restoring, unmounting,
-other role changes, evicting, draining and stopping are not available to it
-at all; it proposes them and the operator runs
-them from the UI. It listens on `127.0.0.1:7634` by default (`HAIFY_AI_ADDR`;
-any non-loopback address requires a token, taken from `HAIFY_AI_TOKEN`,
-`HAIFY_TOKEN`, `~/.haify/token` or `/etc/haify/token`, in that order); the web UI proxies `/ai/*` to port 7634 on its own node.
+`haify-ai` is an optional service that powers the Copilot sidebar in the web UI
+(open it with `⌘J` / `Ctrl+J`). It connects to the cluster through `haify-mcp`
+with two layers of safety:
 
-Two things determine how useful it is:
+- **Read-only tools run freely** so the Copilot can inspect nodes, pools,
+  resources, gateways, events, logs and health reports before answering.
+- **Non-destructive write tools wait for your approval.** Day-to-day actions
+  (creating pools, resources, profiles, NFS/SMB/iSCSI/NVMe-oF/Sync gateways,
+  HA configs, database apps, snapshots, backup schedules, ZFS datasets/volumes,
+  and Kubernetes apps; adding disks, caches, replicas or DR; resizing,
+  trimming, verifying, repairing, toggling replication TLS, tuning WAN or
+  syncing VM definitions) are paused in the chat panel with their exact
+  arguments until you click **Approve**.
+- **Destructive actions are never mounted.** Deletes, restores, evictions,
+  drains, stops and unmounts are blocked from direct execution; the Copilot can
+  only propose them as guarded action cards checked against a deterministic
+  red-line filter.
 
-- **Its knowledge base.** Check what it has: `GET /ai/kb/list`. A near-empty one
-  makes it fall back on the model's own memory, and for a specific question
-  about your cluster that produces confident wrong answers. Feed it with
-  `POST /ai/kb/ingest` (a directory on the node running `haify-ai`) or
-  `POST /ai/kb/doc` (one document). `GET /ai/kb/doctor` checks that retrieval
-  over the index still returns results.
-- **The embedder matching the index.** `HAIFY_AI_EMB_DIM` (default 768) must
-  equal the width the index was built at. If you switch to an embedder of a different width,
-  every search returns nothing and no error is reported. `/ai/kb/list`
-  reports the width read back from the index, so check it there.
+In the sidebar you can stop an in-flight response at any time (**Stop**) or
+reset the conversation (**New chat**). By default `haify-ai` listens on
+`127.0.0.1:7634` (`HAIFY_AI_ADDR`; any non-loopback address requires an API
+token), and the web UI proxies `/ai/*` to it on the same origin.
 
-Send the same `session_id` across turns and it follows a conversation; omit it
-and every question starts from nothing.
+From **Settings** in the web UI you can hot-swap the LLM model without
+restarting `haify-ai` (avoiding a Self-HA failover) and manage the
+**Knowledge graph & MCP** panel:
+
+- **MCP server status**: verify connected servers and loaded tool counts
+  (`GET /ai/health`).
+- **Knowledge graph & index stats**: inspect document count, chunks, graph
+  nodes/edges and embedding dimensions (`GET /ai/kb/list`). Keep
+  `HAIFY_AI_EMB_DIM` (default `768`) matched to the embedder that built the
+  index — a mismatch causes searches to return empty results.
+- **Health & maintenance**: run **Doctor** (`GET /ai/kb/doctor`) to verify
+  retrieval and check ontology drift, **Resolve aliases** (`GET /ai/kb/resolve`)
+  to merge duplicate entity spellings, or click **Add note** (`POST /ai/kb/doc`)
+  to record cluster-specific runbooks and incident notes.
+
+Pass the same `session_id` across API calls to continue a conversation; omit it
+for stateless one-shot queries.
 
 ---
 
@@ -3009,15 +3026,16 @@ Resources on thin pools resync with `rs-discard-granularity`, so a full resync
 block. Resources created before this was a default can get it with
 `haify resource set-options <name> --drbd-options disk/rs-discard-granularity=65536`.
 
-**Checking a cluster you have not looked at in a while**
+**Quick cluster check**
 
 ```bash
+haify inspect run                  # automated check across all cluster areas
 haify health-check
 haify resource list
 haify event list --min-severity warning
-haify backup schedule list # did the last scheduled backup fail?
-haify backup list          # when was the newest 'completed' one?
-haify channel test <each>  # would you actually be told?
+haify backup schedule list         # confirm scheduled backups succeeded
+haify backup list                  # check the most recent completed backup
+haify channel test <each>          # verify alert delivery still works
 ```
 
 ---
@@ -3079,15 +3097,17 @@ authoritative (Haify will not guess), then discard the other's changes and
 reconnect it. Anything written to the discarded side is lost, so look at both
 before choosing.
 
-**A gateway will not start.** Look at the OCF agent, not at drbd-reactor:
+**A gateway will not start.** Inspect the gateway's systemd or OCF agent logs
+rather than `drbd-reactor` alone:
 
 ```bash
 ssh <node> sudo drbd-reactorctl status
-ssh <node> sudo journalctl -u "ocf.rs@*<resource>*" -n 50
+ssh <node> sudo journalctl -u "ocf.rs@*<resource>*" -u "haify-smbd@<resource>" -u "haify-syncd@<resource>" -n 50
 ```
 
-The usual causes are a missing package (`nfs-kernel-server`, `targetcli-fb`, the
-`nvmet-tcp` module) and a service IP already in use.
+The most common causes are a missing package (`nfs-kernel-server`, `samba`,
+`targetcli-fb`, or the `nvmet-tcp` kernel module), the distribution's own
+`smbd` holding port 445, or a service IP already in use.
 
 **A node is unreachable but the machine is up.** Haify reaches nodes over SSH
 from the controller node. After a node is rebuilt its host key changes and

@@ -8,20 +8,28 @@
 
   <section class="haify-hero">
     <div class="haify-wrap">
-      <div>
-        <h1>Storage that keeps working when a server fails.</h1>
-        <p class="haify-lede">
-          Haify turns the disks in your own Linux servers into shared storage for files,
-          virtual machines, containers and databases. Lose a server and your applications
-          keep their data and carry on.
-        </p>
-        <div class="haify-actions">
-          <a class="haify-btn haify-btn--primary" href="{{ 'deployment-guide/' | url }}">Get started</a>
-          <a class="haify-btn haify-btn--plain" href="https://github.com/haify-project/haify">Source on GitHub</a>
-        </div>
+      <p class="haify-eyebrow">Open-source shared storage · <b>Sync replication · Auto failover</b> · Apache 2.0</p>
+      <h1>Storage that keeps working<br>when a server <span class="em">dies</span>.</h1>
+      <p class="haify-lede">
+        Haify writes every block to more than one Linux server at the same time.
+        If a machine fails, another one takes over automatically — your
+        <b>VMs, containers, shared folders and databases</b> keep their data and carry on.
+      </p>
+      <div class="haify-actions">
+        <a class="haify-btn haify-btn--primary" href="#start">▸ Quick start</a>
+        <a class="haify-btn" href="{{ 'deployment-guide/' | url }}">Deployment guide</a>
+        <a class="haify-btn" href="https://github.com/haify-project/haify">GitHub</a>
+      </div>
+
+      <div class="haify-facts">
+        <div><div class="n"><b>&lt;0.1</b>s</div><div class="l">VM live migration pause</div></div>
+        <div><div class="n"><b>~30</b>s</div><div class="l">Kubernetes Pod failover</div></div>
+        <div><div class="n"><b>0</b></div><div class="l">Data loss on failover</div></div>
+        <div><div class="n"><b>5</b></div><div class="l">Gateways: NFS · SMB · iSCSI · NVMe · Sync</div></div>
       </div>
 
       <figure class="haify-stage">
+        <div class="haify-stage-cap"><b>Live failover</b> / Every write lands on multiple servers · clients keep one address</div>
         {{ hero.scene() }}
         <figcaption>
           <span id="haify-hero-caption" aria-live="polite"></span>
@@ -31,110 +39,225 @@
     </div>
   </section>
 
-  <section class="haify-section">
+  <section class="haify-section" id="scenes">
     <div class="haify-wrap">
-      <h2>What people use it for</h2>
-      <div class="haify-cases">
-        <article>
+      <div class="haify-sec-head">
+        <span class="haify-sec-no">01</span>
+        <h2>What people use it for</h2>
+        <p>One pool of ordinary server disks, serving every workload you already run.</p>
+      </div>
+      <div class="haify-grid">
+        <article class="haify-card">
+          <div class="no">/01</div>
           {{ cases.share() }}
-          <h3>A shared folder that never goes down</h3>
-          <p>Team files, media libraries, build artifacts. Clients keep the same address, and a failed server no longer means an outage.</p>
-          <a href="{{ 'user-guide/' | url }}#10-gateways--exporting-to-clients">Set up a share</a>
+          <h3>Shared &amp; offline-synced folders</h3>
+          <p>Team files over NFS or SMB, or full local copies synced both ways across Mac, Windows and Linux — readable and writable offline. Clients keep one address across failover.</p>
+          <a href="{{ 'user-guide/' | url }}#10-gateways--exporting-to-clients">Set up a share ›</a>
         </article>
-        <article>
+        <article class="haify-card">
+          <div class="no">/02</div>
           {{ cases.vm() }}
-          <h3>Virtual machines that outlive their host</h3>
-          <p>VM disks kept on two servers, so you can move a running VM between them and restart it on the other one if its host dies. On Proxmox VE, XCP&#8209;ng, plain KVM or OpenStack.</p>
+          <h3>VMs that outlive their host</h3>
+          <p>Every VM disk lives on two servers. Live-migrate running VMs without copying disks, and restart them on a healthy host if one dies.</p>
           <span class="haify-case-links">
-            <a href="{{ 'proxmox/' | url }}">Proxmox VE</a>
-            <a href="{{ 'xcp-ng/' | url }}">XCP-ng</a>
-            <a href="{{ 'libvirt/' | url }}">KVM</a>
-            <a href="{{ 'openstack/' | url }}">OpenStack</a>
+            <a href="{{ 'proxmox/' | url }}">Proxmox VE ›</a>
+            <a href="{{ 'xcp-ng/' | url }}">XCP-ng ›</a>
+            <a href="{{ 'libvirt/' | url }}">KVM ›</a>
+            <a href="{{ 'openstack/' | url }}">OpenStack ›</a>
+            <a href="{{ 'opennebula/' | url }}">OpenNebula ›</a>
+            <a href="{{ 'harvester/' | url }}">Harvester ›</a>
           </span>
         </article>
-        <article>
+        <article class="haify-card">
+          <div class="no">/03</div>
           {{ cases.k8s() }}
-          <h3>Databases and apps in containers</h3>
-          <p>Persistent volumes that outlive the node they started on. A pod or container rescheduled elsewhere comes back with its data.</p>
+          <h3>Volumes for Kubernetes &amp; containers</h3>
+          <p>Persistent volumes that follow Pods and containers between nodes. Dead-node Pods recover in ~30 seconds instead of Kubernetes’ five minutes.</p>
           <span class="haify-case-links">
-            <a href="{{ 'kubernetes/' | url }}">Kubernetes</a>
-            <a href="{{ 'helm/' | url }}">Helm chart</a>
-            <a href="{{ 'docker/' | url }}">Docker</a>
+            <a href="{{ 'kubernetes/' | url }}">Kubernetes ›</a>
+            <a href="{{ 'helm/' | url }}">Helm chart ›</a>
+            <a href="{{ 'nomad/' | url }}">Nomad ›</a>
+            <a href="{{ 'docker/' | url }}">Docker ›</a>
           </span>
         </article>
-        <article>
+        <article class="haify-card">
+          <div class="no">/04</div>
           {{ cases.db() }}
-          <h3>A database that fails over on its own</h3>
-          <p>PostgreSQL, MySQL or any service gets its data, its address and itself moved to a healthy server, without changing the application.</p>
-          <a href="{{ 'user-guide/' | url }}#11-high-availability">Make a service highly available</a>
+          <h3>Databases that fail over on their own</h3>
+          <p>Run PostgreSQL, MySQL/MariaDB, Redis or S3 (RustFS) on a replicated volume. The data, IP and service move together — no app changes.</p>
+          <a href="{{ 'user-guide/' | url }}#12-database-and-object-store-applications">Run an HA app ›</a>
         </article>
-        <article>
+        <article class="haify-card">
+          <div class="no">/05</div>
           {{ cases.backup() }}
-          <h3>Backups and a second site</h3>
-          <p>Scheduled backups to S3, SMB or WebDAV, and a live copy in another location. Recover even if the whole cluster is lost.</p>
-          <a href="{{ 'user-guide/' | url }}#9-backups--the-only-copy-that-survives-losing-the-cluster">Protect your data</a>
+          <h3>Backups &amp; a second site</h3>
+          <p>Scheduled incremental backups to S3, SMB or WebDAV, plus an async DR replica in another location over a NAT-friendly tunnel.</p>
+          <a href="{{ 'user-guide/' | url }}#9-backups--the-only-copy-that-survives-losing-the-cluster">Protect your data ›</a>
         </article>
-        <article>
+        <article class="haify-card">
+          <div class="no">/06</div>
           {{ cases.array() }}
-          <h3>Leaving a storage array behind</h3>
-          <p>Get the availability you paid an array for from ordinary servers and disks, with block shares your existing hosts already understand.</p>
-          <a href="{{ 'deployment-guide/' | url }}">Plan a cluster</a>
+          <h3>Ditch the storage array</h3>
+          <p>Get array-grade uptime from ordinary Linux servers and local disks, exported over iSCSI or NVMe-oF to hosts you already have.</p>
+          <a href="{{ 'vsan-evacuation/' | url }}">Leaving VMware vSAN ›</a>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="haify-section">
+  <section class="haify-section" id="why">
     <div class="haify-wrap">
-      <h2>Why Haify</h2>
-      <dl class="haify-scope">
-        <dt>No single point of failure</dt>
-        <dd>Every write is on more than one server, and services move on their own when one fails.</dd>
-        <dt>Your hardware</dt>
-        <dd>Ordinary Linux servers and their local disks. No storage array, no special network.</dd>
-        <dt>Simple to run</dt>
-        <dd>Manage it from a web UI, the command line or an AI assistant.</dd>
-        <dt>Problems found early</dt>
-        <dd>Alerts in your chat when something degrades, and a daily check that says how to fix it.</dd>
-        <dt>Open source</dt>
-        <dd>Apache 2.0, free to use, change and run in production.</dd>
-      </dl>
+      <div class="haify-sec-head">
+        <span class="haify-sec-no">02</span>
+        <h2>Why Haify</h2>
+        <p>Built to be easy to understand at 3 a.m. when something breaks.</p>
+      </div>
+      <div class="haify-grid">
+        <article class="haify-card">
+          <h3>No agent on every node</h3>
+          <p>One small Go controller drives storage nodes over SSH, keeps its state in BoltDB, and fails over to another node on its own.</p>
+        </article>
+        <article class="haify-card">
+          <h3>Your own hardware</h3>
+          <p>Plain Linux servers and their local disks (amd64 &amp; arm64). No storage array and no special network required.</p>
+        </article>
+        <article class="haify-card">
+          <h3>No single point of failure</h3>
+          <p>Synchronous DRBD 9 replication keeps data identical across nodes, with quorum tiebreakers to prevent split brain.</p>
+        </article>
+        <article class="haify-card">
+          <h3>Manage it your way</h3>
+          <p>Built-in web UI, clean CLI, role-scoped MCP server for AI assistants, plus an optional Copilot sidebar.</p>
+        </article>
+        <article class="haify-card">
+          <h3>Problems caught early</h3>
+          <p>Alerts to Slack, Feishu, WeCom, DingTalk or webhooks, plus daily cluster inspections that tell you how to fix findings.</p>
+        </article>
+        <article class="haify-card">
+          <h3>Open source</h3>
+          <p>Apache 2.0. Free to run, audit and modify in production, with no vendor lock-in.</p>
+        </article>
+      </div>
     </div>
   </section>
 
-  <section class="haify-section">
+  <section class="haify-section" id="compare">
     <div class="haify-wrap">
-      <h2>From disks to a shared folder</h2>
-      <p class="haify-intro">Four commands, once Haify is installed.</p>
-      <ol class="haify-steps">
-        <li><p>Add your servers.</p>
-          <code>haify node register <span>--name node1</span> <span>--address 192.0.2.11</span>
-haify node register <span>--name node2</span> <span>--address 192.0.2.12</span></code></li>
-        <li><p>Give Haify a disk on each one.</p>
-          <code>haify pool create <span>--name pool0</span> <span>--type lvm-thin</span> <span>--nodes node1,node2</span> <span>--devices /dev/sdb</span></code></li>
-        <li><p>Create a 10 GiB volume kept on both.</p>
-          <code>haify resource create <span>--name data</span> <span>--port 7001</span> <span>--size 10G</span> <span>--nodes node1,node2</span> <span>--pool pool0</span></code></li>
-        <li><p>Share it over NFS.</p>
-          <code>haify gateway nfs create <span>--resource data</span> <span>--service-ip 192.0.2.200/24</span> <span>--export-path /data</span></code></li>
-      </ol>
+      <div class="haify-sec-head">
+        <span class="haify-sec-no">03</span>
+        <h2>How it compares</h2>
+        <p>A direct look at day-two complexity, platform support and architecture.</p>
+      </div>
+      <div class="haify-cmp-scroll">
+        <table class="haify-cmp">
+          <thead>
+            <tr>
+              <th></th>
+              <th class="us">Haify</th>
+              <th>Ceph</th>
+              <th>LINSTOR</th>
+              <th>SAN / Arrays</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="feat">Node footprint</td>
+              <td class="us">No agent · SSH from one Go controller</td>
+              <td>MON / OSD / MGR daemons</td>
+              <td>Java satellite on every node</td>
+              <td>Dedicated appliance</td>
+            </tr>
+            <tr>
+              <td class="feat">Replication</td>
+              <td class="us">DRBD 9 sync + WAN async DR</td>
+              <td>RADOS / RBD</td>
+              <td>DRBD 9 sync</td>
+              <td>Vendor proprietary</td>
+            </tr>
+            <tr>
+              <td class="feat">Virtualization</td>
+              <td class="us">Proxmox, XCP-ng, KVM, OpenStack, OpenNebula, Harvester</td>
+              <td>Proxmox, KVM, OpenStack</td>
+              <td>Proxmox, OpenStack, OpenNebula</td>
+              <td>Depends on vendor</td>
+            </tr>
+            <tr>
+              <td class="feat">Containers</td>
+              <td class="us">K8s CSI + Helm, Nomad, Docker/Podman</td>
+              <td>Rook / Ceph-CSI</td>
+              <td>Piraeus Operator</td>
+              <td>Vendor CSI</td>
+            </tr>
+            <tr>
+              <td class="feat">Gateways &amp; apps</td>
+              <td class="us">NFS, SMB, iSCSI, NVMe-oF, Sync + HA DB apps</td>
+              <td>CephFS / RGW / iSCSI</td>
+              <td>LINSTOR Gateway</td>
+              <td>License add-ons</td>
+            </tr>
+            <tr>
+              <td class="feat">Source &amp; vendor</td>
+              <td class="us">Apache 2.0 · auditable Go</td>
+              <td>Community (LGPL/GPL)</td>
+              <td>LINBIT (Austria)</td>
+              <td>Closed / locked in</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 
-  <section class="haify-section">
+  <section class="haify-section" id="start">
     <div class="haify-wrap">
-      <h2>Documentation</h2>
+      <div class="haify-sec-head">
+        <span class="haify-sec-no">04</span>
+        <h2>Up and running in minutes</h2>
+        <p>One command opens a web wizard that discovers your nodes, installs DRBD and connects your platform.</p>
+      </div>
+      <div class="haify-code">
+        <div class="haify-code-bar">
+          <i class="haify-code-dot"></i><i class="haify-code-dot"></i><i class="haify-code-dot"></i>
+          <span>root@node1 — haify</span>
+        </div>
+<pre><span class="c"># 1. Install Haify (Linux amd64 or arm64 — shows the full plan before changing anything)</span>
+curl -fsSL https://github.com/haify-project/haify/releases/latest/download/install.sh | sudo bash
+
+<span class="c"># 2. Create a 100 GiB replicated volume across two servers</span>
+haify <span class="p">resource create</span> <span class="f">--name</span> data <span class="f">--port</span> 7001 <span class="f">--size</span> 100G <span class="f">--nodes</span> node1,node2 <span class="f">--pool</span> vg0
+
+<span class="c"># 3. Export it as an HA shared folder over NFS</span>
+haify <span class="p">gateway nfs create</span> <span class="f">--resource</span> data <span class="f">--service-ip</span> 192.0.2.200/24 <span class="f">--export-path</span> /data
+
+<span class="c"># Ready — open the web UI at http://node1:3376 or mount from any client:</span>
+<span class="p">mount</span> -t nfs 192.0.2.200:/data /mnt</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="haify-section" id="docs">
+    <div class="haify-wrap">
+      <div class="haify-sec-head">
+        <span class="haify-sec-no">05</span>
+        <h2>Documentation</h2>
+        <p>Guides for every platform and day-two task.</p>
+      </div>
       <nav class="haify-links" aria-label="Documentation">
         <a href="{{ 'deployment-guide/' | url }}"><strong>Getting started</strong><span>Install Haify and set up a cluster.</span></a>
-        <a href="{{ 'user-guide/' | url }}"><strong>User guide</strong><span>Everyday tasks, step by step.</span></a>
-        <a href="{{ 'node-prerequisites/' | url }}"><strong>Server requirements</strong><span>What each server needs.</span></a>
-        <a href="{{ 'kubernetes/' | url }}"><strong>Kubernetes</strong><span>Volumes for containers, also as a Helm chart.</span></a>
-        <a href="{{ 'docker/' | url }}"><strong>Docker</strong><span>Volumes that follow containers between hosts.</span></a>
-        <a href="{{ 'proxmox/' | url }}"><strong>Proxmox VE</strong><span>Volumes for virtual machines.</span></a>
-        <a href="{{ 'xcp-ng/' | url }}"><strong>XCP-ng</strong><span>A storage repository whose every disk is replicated.</span></a>
-        <a href="{{ 'libvirt/' | url }}"><strong>KVM</strong><span>VM disks under libvirt, with failover.</span></a>
-        <a href="{{ 'openstack/' | url }}"><strong>OpenStack</strong><span>Cinder volumes, and a panel in Horizon.</span></a>
+        <a href="{{ 'user-guide/' | url }}"><strong>User guide</strong><span>Everyday tasks and troubleshooting.</span></a>
+        <a href="{{ 'node-prerequisites/' | url }}"><strong>Server requirements</strong><span>What each Linux node needs.</span></a>
+        <a href="{{ 'kubernetes/' | url }}"><strong>Kubernetes</strong><span>CSI driver, Helm chart and RWX volumes.</span></a>
+        <a href="{{ 'harvester/' | url }}"><strong>Harvester</strong><span>VM disks, images and snapshots.</span></a>
+        <a href="{{ 'nomad/' | url }}"><strong>Nomad</strong><span>CSI plugin jobs for Nomad.</span></a>
+        <a href="{{ 'docker/' | url }}"><strong>Docker &amp; Podman</strong><span>Volumes that follow containers.</span></a>
+        <a href="{{ 'proxmox/' | url }}"><strong>Proxmox VE</strong><span>Storage plugin, web panel and bootstrap.</span></a>
+        <a href="{{ 'xcp-ng/' | url }}"><strong>XCP-ng</strong><span>Replicated storage repository driver.</span></a>
+        <a href="{{ 'libvirt/' | url }}"><strong>KVM</strong><span>VM disks under libvirt with live migration.</span></a>
+        <a href="{{ 'openstack/' | url }}"><strong>OpenStack</strong><span>Cinder volumes and Horizon panel.</span></a>
+        <a href="{{ 'opennebula/' | url }}"><strong>OpenNebula</strong><span>Datastore and transfer drivers.</span></a>
         <a href="{{ 'vsan-evacuation/' | url }}"><strong>Leaving vSAN</strong><span>Move VMware VMs to Proxmox VE.</span></a>
-        <a href="{{ 'mcp/' | url }}"><strong>AI assistants</strong><span>Manage Haify by asking.</span></a>
+        <a href="{{ 'monitoring/' | url }}"><strong>Monitoring</strong><span>Prometheus metrics and Grafana dashboards.</span></a>
+        <a href="{{ 'mcp/' | url }}"><strong>AI assistants</strong><span>Operate Haify over MCP with roles and approvals.</span></a>
       </nav>
     </div>
   </section>
