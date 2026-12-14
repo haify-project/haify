@@ -163,13 +163,18 @@ ci: ui-ensure
 	@go build ./...
 	@echo "==> go test (race, uncached)"
 	@go test -race -count=1 ./...
+	@echo "==> haify-ai (vet, lint, build, race test)"
+	@(cd cmd/haify-ai && go vet ./... && golangci-lint run ./... --max-issues-per-linter=0 --max-same-issues=0 && go build -o /dev/null . && go test -race -count=1 ./...)
+	@echo "==> Proxmox VE plugin tests"
+	@prove -I deploy/proxmox/t/lib -I deploy/proxmox -I deploy/proxmox/PVE/Storage deploy/proxmox/t/*.t
 	@echo "==> installer and Proxmox bootstrap tests"
 	@# bash 4 or newer: macOS's /bin/bash is 3.2, Homebrew's is on PATH.
 	@for t in deploy/install/test.sh deploy/proxmox/bootstrap/test.sh; do \
 		out=$$(bash $$t 2>&1) || { echo "$$out"; exit 1; }; echo "$$out" | tail -1; \
 	done
-	@echo "==> python tests (libvirt hook)"
+	@echo "==> python tests (libvirt hook, XCP-ng SR driver)"
 	@python3 -m unittest discover -s deploy/libvirt -p 'test_*.py'
+	@python3 -m unittest discover -s deploy/xcp-ng -p 'test_*.py'
 	@echo "==> python tests (Cinder driver, Horizon plugin)"
 	@# With Django when uv can provide it, so the plugin's templates compile.
 	@if command -v uv >/dev/null; then \

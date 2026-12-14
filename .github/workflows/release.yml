@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  packages: write
 
 jobs:
   build-and-release:
@@ -38,30 +39,41 @@ jobs:
           rm -rf ui/dist
           cp -r web-ui/dist ui/
 
-      - name: Build binaries
+      - name: Build binary archives (amd64, arm64)
         env:
           GOOS: linux
-          GOARCH: amd64
           CGO_ENABLED: "0"
         run: |
           mkdir -p dist
           VERSION=${GITHUB_REF#refs/tags/}
-          go build -ldflags "-s -w -X main.version=${VERSION}" -o dist/haify-controller ./cmd/controller
-          go build -ldflags "-s -w" -o dist/haify ./cmd/cli
-          go build -ldflags "-s -w -X main.version=${VERSION}" -o dist/haify-mcp ./cmd/mcp
-          go build -ldflags "-s -w" -o dist/service-ip ./cmd/service-ip
-          cp configs/service-ip@.service configs/haify-controller.service configs/controller.toml.example dist/
-          chmod +x dist/haify-controller dist/haify dist/haify-mcp dist/service-ip
+          for arch in amd64 arm64; do
+            stage=$(mktemp -d)
+            GOARCH=$arch go build -trimpath -ldflags "-s -w -X main.version=${VERSION}" -o "$stage/haify-controller" ./cmd/controller
+            GOARCH=$arch go build -trimpath -ldflags "-s -w" -o "$stage/haify" ./cmd/cli
+            GOARCH=$arch go build -trimpath -ldflags "-s -w -X main.version=${VERSION}" -o "$stage/haify-mcp" ./cmd/mcp
+            GOARCH=$arch go build -trimpath -ldflags "-s -w" -o "$stage/service-ip" ./cmd/service-ip
+            cp configs/service-ip@.service configs/haify-controller.service configs/controller.toml.example "$stage/"
+            chmod +x "$stage/haify-controller" "$stage/haify" "$stage/haify-mcp" "$stage/service-ip"
+            tar -C "$stage" -czf "dist/haify-linux-${arch}.tar.gz" \
+              haify-controller haify haify-mcp service-ip \
+              service-ip@.service haify-controller.service controller.toml.example
+            (cd dist && sha256sum "haify-linux-${arch}.tar.gz" > "haify-linux-${arch}.tar.gz.sha256")
+            rm -rf "$stage"
+          done
 
-      - name: Create archive
+      - name: Installer bundles (amd64, arm64)
         run: |
-          cd dist
-          tar -czf haify-linux-amd64.tar.gz haify-controller haify haify-mcp service-ip \
-            service-ip@.service haify-controller.service controller.toml.example
-          sha256sum haify-linux-amd64.tar.gz > haify-linux-amd64.tar.gz.sha256
+          VERSION=${GITHUB_REF#refs/tags/}
+          ./scripts/build-bundle.sh dist "$VERSION" amd64
+          ./scripts/build-bundle.sh dist "$VERSION" arm64
 
-      - name: Installer bundle
-        run: ./scripts/build-bundle.sh dist "${GITHUB_REF#refs/tags/}"
+      - name: Debian packages (amd64, arm64, pve-plugin)
+        run: |
+          VERSION=${GITHUB_REF#refs/tags/}
+          VERSION="$VERSION" SKIP_UI_BUILD=1 OUT_DIR=dist \
+            MAINTAINER="Haify Project <noreply@github.com>" \
+            ./scripts/build-deb.sh
+          (cd dist && for f in *.deb; do sha256sum "$f" > "$f.sha256"; done)
 
       - name: haify-sync clients
         run: ./scripts/build-sync-clients.sh dist
@@ -72,7 +84,45 @@ jobs:
           files: |
             dist/haify-linux-amd64.tar.gz
             dist/haify-linux-amd64.tar.gz.sha256
+            dist/haify-linux-arm64.tar.gz
+            dist/haify-linux-arm64.tar.gz.sha256
             dist/haify-bundle-linux-amd64.tar.gz
             dist/haify-bundle-linux-amd64.tar.gz.sha256
+            dist/haify-bundle-linux-arm64.tar.gz
+            dist/haify-bundle-linux-arm64.tar.gz.sha256
+            dist/*.deb
+            dist/*.deb.sha256
             dist/install.sh
             dist/haify-sync-*
+
+  csi-image:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push haify-csi (amd64, arm64)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile.csi
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository_owner }}/haify-csi:${{ github.ref_name }}
+            ghcr.io/${{ github.repository_owner }}/haify-csi:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

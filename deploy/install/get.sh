@@ -20,8 +20,9 @@ case "$version" in
 esac
 base=${HAIFY_DOWNLOAD_BASE:-$base}
 case "$(uname -m)" in
-	x86_64 | amd64) ;;
-	*) echo "the installer bundle is built for x86_64; this machine is $(uname -m)" >&2; exit 1 ;;
+	x86_64 | amd64) arch=amd64 ;;
+	aarch64 | arm64) arch=arm64 ;;
+	*) echo "the installer bundle is built for amd64 and arm64; this machine is $(uname -m)" >&2; exit 1 ;;
 esac
 [ "$(id -u)" = 0 ] || { echo "run as root (sudo bash)" >&2; exit 1; }
 
@@ -31,12 +32,13 @@ cd "$dir"
 fetch() {
 	if command -v curl >/dev/null; then curl -fsSL -o "$2" "$1"; else wget -qO "$2" "$1"; fi
 }
-echo "Downloading the Haify installer ($version)..."
-fetch "$base/haify-bundle-linux-amd64.tar.gz" haify-bundle-linux-amd64.tar.gz
-fetch "$base/haify-bundle-linux-amd64.tar.gz.sha256" haify-bundle-linux-amd64.tar.gz.sha256
-sha256sum -c --quiet haify-bundle-linux-amd64.tar.gz.sha256
+archive="haify-bundle-linux-${arch}.tar.gz"
+echo "Downloading the Haify installer ($version, linux/$arch)..."
+fetch "$base/$archive" "$archive"
+fetch "$base/$archive.sha256" "$archive.sha256"
+sha256sum -c --quiet "$archive.sha256"
 rm -rf haify-bundle
-tar -xzf haify-bundle-linux-amd64.tar.gz
+tar -xzf "$archive"
 
 # With no options it opens the web wizard and prints its address; options,
 # or --cli, run the installer in this terminal instead.

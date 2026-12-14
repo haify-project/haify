@@ -72,8 +72,26 @@ jobs:
       - name: Test
         run: go test -race -count=1 ./...
 
+      - name: Lint haify-ai
+        uses: golangci/golangci-lint-action@v7
+        with:
+          version: v2.13.1
+          working-directory: cmd/haify-ai
+          args: --timeout=5m --max-issues-per-linter=0 --max-same-issues=0
+
+      - name: Vet, build & test haify-ai
+        working-directory: cmd/haify-ai
+        run: |
+          go vet ./...
+          go build -o /dev/null .
+          go test -race -count=1 ./...
+
       - name: Test the libvirt hook
         run: python3 -m unittest discover -s deploy/libvirt -p 'test_*.py'
+      - name: Test the XCP-ng SR driver
+        run: python3 -m unittest discover -s deploy/xcp-ng -p 'test_*.py'
+      - name: Test the Proxmox VE plugin
+        run: prove -I deploy/proxmox/t/lib -I deploy/proxmox -I deploy/proxmox/PVE/Storage deploy/proxmox/t/*.t
       - name: Test the installer and the Proxmox bootstrap
         run: |
           bash deploy/install/test.sh
