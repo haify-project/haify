@@ -2,6 +2,8 @@ package deployment
 
 import (
 	"context"
+	"os"
+	"path/filepath"
 	"testing"
 	"time"
 
@@ -12,17 +14,19 @@ import (
 
 // covLocalClient builds a real *Client with a nil dispatch backend and returns
 // a host string that classifies as "local" so that Client.Exec takes the
-// os/exec `sh -c` path (never touching the nil dispatch client). The commands
-// issued by the builder methods use fake resource/device names and, on this
-// platform, reference tools that either do not exist or require a tty for sudo,
-// so they fail fast without side effects. That is fine: we are exercising the
-// command-builder code paths for coverage, not asserting real storage effects.
+// os/exec `sh -c` path (never touching the nil dispatch client). A stub `sudo`
+// is prepended to PATH so builder commands fail fast without side effects and
+// never prompt for a password when tests run with a controlling TTY.
 func covLocalClient(t *testing.T) (*Client, string) {
 	t.Helper()
 	ips := getLocalIPs()
 	if len(ips) == 0 {
 		t.Skip("no local non-loopback IP available; cannot exercise local Exec path")
 	}
+	bin := t.TempDir()
+	stub := filepath.Join(bin, "sudo")
+	require.NoError(t, os.WriteFile(stub, []byte("#!/bin/sh\nexit 1\n"), 0o700))
+	t.Setenv("PATH", bin+string(os.PathListSeparator)+os.Getenv("PATH"))
 	return &Client{logger: zap.NewNop(), parallel: 1}, ips[0]
 }
 

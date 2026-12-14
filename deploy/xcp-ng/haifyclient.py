@@ -58,7 +58,10 @@ class HaifyClient(object):
             with urllib.request.urlopen(req, timeout=self.timeout) as resp:
                 raw = resp.read()
         except urllib.error.HTTPError as e:
-            raw = e.read()
+            try:
+                raw = e.read()
+            finally:
+                e.close()
             msg = _message(raw) or e.reason
             raise HaifyError("%s %s: %s" % (method, path, msg))
         except (urllib.error.URLError, OSError) as e:
