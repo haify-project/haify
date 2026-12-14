@@ -76,6 +76,13 @@ function StreamingMarkdown({ text }: { text: string }) {
   );
 }
 
+function newSessionId(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID();
+  }
+  return `ui-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
 export function AICopilot({
   open,
   onClose,
@@ -262,11 +269,23 @@ export function AICopilot({
 
     const controller = new AbortController();
     abortRef.current = controller;
+    if (!sessionRef.current) {
+      sessionRef.current = newSessionId();
+      try {
+        localStorage.setItem('haify.ai_session', sessionRef.current);
+      } catch {
+        /* ignore storage errors */
+      }
+    }
     try {
       const { sessionId } = await streamChat(q, sessionRef.current, onEvent, controller.signal, page);
       if (sessionId) {
         sessionRef.current = sessionId;
-        localStorage.setItem('haify.ai_session', sessionId);
+        try {
+          localStorage.setItem('haify.ai_session', sessionId);
+        } catch {
+          /* ignore storage errors */
+        }
       }
     } catch (e) {
       if (e instanceof Error && e.name === 'AbortError') return;
