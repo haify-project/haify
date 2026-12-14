@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Streamdown } from 'streamdown';
-import { Sparkles, ArrowRight, X, Check, Loader2, AlertTriangle } from 'lucide-react';
+import { Sparkles, ArrowRight, Square, RotateCcw, X, Check, Loader2, AlertTriangle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { usePageContext } from '@/lib/pageContext';
@@ -96,7 +96,24 @@ export function AICopilot({
       ? localStorage.getItem('haify.ai_session') ?? undefined
       : undefined,
   );
+  const abortRef = useRef<AbortController | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+
+  const stopStream = () => {
+    abortRef.current?.abort();
+    abortRef.current = null;
+  };
+
+  const resetChat = () => {
+    stopStream();
+    setMessages([]);
+    sessionRef.current = undefined;
+    try {
+      localStorage.removeItem('haify.ai_session');
+    } catch {
+      /* ignore storage errors */
+    }
+  };
 
   // Resizable split pane: drag the left edge to change the panel width.
   const [width, setWidth] = useState<number>(() => {
@@ -243,17 +260,21 @@ export function AICopilot({
       }
     };
 
+    const controller = new AbortController();
+    abortRef.current = controller;
     try {
-      const { sessionId } = await streamChat(q, sessionRef.current, onEvent, undefined, page);
+      const { sessionId } = await streamChat(q, sessionRef.current, onEvent, controller.signal, page);
       if (sessionId) {
         sessionRef.current = sessionId;
         localStorage.setItem('haify.ai_session', sessionId);
       }
     } catch (e) {
+      if (e instanceof Error && e.name === 'AbortError') return;
       patchLast((m) => {
         m.error = e instanceof Error ? e.message : 'connection failed';
       });
     } finally {
+      if (abortRef.current === controller) abortRef.current = null;
       setBusy(false);
     }
   };
@@ -303,16 +324,29 @@ export function AICopilot({
             </span>
             <span className="text-[14px] font-semibold tracking-tight">Copilot</span>
           </div>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="h-7 w-7"
-            onClick={onClose}
-            aria-label="Close Copilot"
-            title={docked ? 'Close' : 'Close (Esc)'}
-          >
-            <X className="h-4 w-4" />
-          </Button>
+          <div className="flex items-center gap-1">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="h-7 w-7"
+              disabled={busy || messages.length === 0}
+              onClick={resetChat}
+              aria-label="New chat"
+              title="New chat"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="h-7 w-7"
+              onClick={onClose}
+              aria-label="Close Copilot"
+              title={docked ? 'Close' : 'Close (Esc)'}
+            >
+              <X className="h-4 w-4" />
+            </Button>
+          </div>
         </header>
 
         <div ref={scrollRef} className="flex-1 space-y-4 overflow-auto p-4">
@@ -411,15 +445,29 @@ export function AICopilot({
               disabled={busy}
               className="min-w-0 flex-1 bg-transparent text-[13px] outline-none placeholder:text-muted-foreground"
             />
-            <Button
-              type="submit"
-              size="icon"
-              aria-label="Send"
-              className="size-7 rounded-lg"
-              disabled={busy || !input.trim()}
-            >
-              {busy ? <Loader2 className="size-3.5 animate-spin" /> : <ArrowRight className="size-3.5" />}
-            </Button>
+            {busy ? (
+              <Button
+                type="button"
+                size="icon"
+                variant="outline"
+                aria-label="Stop"
+                title="Stop"
+                onClick={stopStream}
+                className="size-7 rounded-lg"
+              >
+                <Square className="size-3 fill-current" />
+              </Button>
+            ) : (
+              <Button
+                type="submit"
+                size="icon"
+                aria-label="Send"
+                className="size-7 rounded-lg"
+                disabled={!input.trim()}
+              >
+                <ArrowRight className="size-3.5" />
+              </Button>
+            )}
           </form>
         </footer>
       </aside>

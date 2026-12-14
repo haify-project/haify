@@ -287,3 +287,90 @@ export async function saveAIConfig(patch: {
   if (!res.ok) throw new Error(text || `${res.status} ${res.statusText}`);
   return JSON.parse(text);
 }
+
+// ── Copilot health & knowledge base ─────────────────────────────────────
+
+export interface AIMCPStatus {
+  Name: string;
+  Connected: boolean;
+  Tools: number;
+  Skipped: number;
+  Err?: string;
+}
+
+export interface AIHealth {
+  ok: boolean;
+  mcp: AIMCPStatus[];
+}
+
+export interface AIKBSource {
+  document_id: string;
+  chunks: number;
+  bytes: number;
+}
+
+export interface AIKBInventory {
+  ok: boolean;
+  sources: AIKBSource[];
+  chunks: number;
+  graph_nodes: number;
+  graph_edges: number;
+  dim: number;
+}
+
+export interface AIKBDoctorCheck {
+  name: string;
+  status: 'pass' | 'warn' | 'fail' | string;
+  detail?: string;
+  hint?: string;
+}
+
+export interface AIKBDoctor {
+  ok: boolean;
+  checks: AIKBDoctorCheck[];
+}
+
+export interface AIKBResolve {
+  applied: boolean;
+  merged: number;
+  groups: { canonical: string; aliases: string[] }[];
+}
+
+async function aiJSON<T>(path: string, init?: RequestInit): Promise<T> {
+  const token = getApiToken();
+  const headers: Record<string, string> = {
+    ...(init?.body ? { 'Content-Type': 'application/json' } : {}),
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+  };
+  const res = await fetch(`${aiBase()}${path}`, { ...init, headers });
+  const text = await res.text();
+  if (!res.ok) throw new Error(text || `${res.status} ${res.statusText}`);
+  return JSON.parse(text) as T;
+}
+
+export function getAIHealth(): Promise<AIHealth> {
+  return aiJSON<AIHealth>('/ai/health');
+}
+
+export function getAIKBList(): Promise<AIKBInventory> {
+  return aiJSON<AIKBInventory>('/ai/kb/list');
+}
+
+export function runAIKBDoctor(): Promise<AIKBDoctor> {
+  return aiJSON<AIKBDoctor>('/ai/kb/doctor');
+}
+
+export function resolveAIKBSpellings(apply: boolean): Promise<AIKBResolve> {
+  return aiJSON<AIKBResolve>(`/ai/kb/resolve${apply ? '?apply=true' : ''}`);
+}
+
+export function addAIKBDoc(doc: {
+  id: string;
+  title: string;
+  content: string;
+}): Promise<{ ok: boolean; id: string }> {
+  return aiJSON<{ ok: boolean; id: string }>('/ai/kb/doc', {
+    method: 'POST',
+    body: JSON.stringify(doc),
+  });
+}

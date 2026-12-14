@@ -5,6 +5,7 @@ import { Loader2, Lock } from 'lucide-react';
 
 import { getAIConfig, saveAIConfig, type AIConfig } from '@/lib/aiClient';
 import { PageHeader } from '@/components/PageHeader';
+import { KnowledgeCard } from './settings/KnowledgeCard';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -51,10 +52,13 @@ export function SettingsPage() {
           </CardContent>
         </Card>
       ) : data ? (
-        <CopilotModelCard
-          config={data}
-          onSaved={() => queryClient.invalidateQueries({ queryKey: ['ai-config'] })}
-        />
+        <div className="space-y-6">
+          <CopilotModelCard
+            config={data}
+            onSaved={() => queryClient.invalidateQueries({ queryKey: ['ai-config'] })}
+          />
+          <KnowledgeCard editable={data.editable} />
+        </div>
       ) : null}
     </div>
   );
