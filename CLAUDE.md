@@ -415,7 +415,7 @@ the default level a trace costs one level check.
 **Every hand-written source file in the repo — Go, tests included, TypeScript,
 Perl, shell, Python — must stay under 600 lines.** `make ci` enforces it
 (`scripts/check-file-size.sh`, which checks git-tracked files); generated code
-(protobuf, swagger) and `third_party/`, `ui/`, `website/` are exempt. When a file you are
+(protobuf, swagger) and `third_party/`, `ui/` are exempt. When a file you are
 editing approaches the limit, split it by responsibility before adding to it —
 a name like `resource_part2.go` obeys the number and defeats the point.
 

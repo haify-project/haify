@@ -1,5 +1,5 @@
 /* Haify site theme on top of MkDocs Material.
-   Light-first editorial palette matching website/index.html, with full dark-mode
+   Light-first editorial palette matching landing.css, with full dark-mode
    support under [data-md-color-scheme="slate"]. */
 
 @font-face { font-family: "Instrument Sans"; font-weight: 400; font-display: swap;
@@ -124,7 +124,7 @@
 .md-typeset table:not([class]) { border: 1px solid var(--haify-line); }
 .md-typeset table:not([class]) th { background: var(--haify-surface-2); color: var(--haify-ink); }
 
-/* ---------- Home layout (inspired by website/index.html) ---------- */
+/* ---------- Home layout fallback ---------- */
 body:has(.haify-home) .md-main__inner { display: none; }
 
 .haify-home {
