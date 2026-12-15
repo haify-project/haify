@@ -12,6 +12,7 @@ hide:
 
 - [Getting started](deployment-guide.md): install Haify and set up a cluster
 - [User guide](user-guide.md): everyday tasks and troubleshooting
+- [Benchmarks](benchmarks.md): real FIO measurements and reproducible commands
 - [Server requirements](node-prerequisites.md): what each Linux node needs
 - [Kubernetes (CSI)](../deploy/k8s/README.md): volumes for containers, also as a [Helm chart](../deploy/helm/haify-csi/README.md); [DRBD on Kubernetes nodes](./kubernetes-drbd.md)
 - [Harvester](harvester.md): VM disks, images and snapshots

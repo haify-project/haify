@@ -1,8 +1,6 @@
 # Haify CSI driver
 
-The quickest way to install is the Helm chart in `deploy/helm/haify-csi` (see
-its README). The manifests here create the same objects, for clusters you
-manage without Helm.
+The quickest way to install is the published Helm chart (`oci://ghcr.io/haify-project/charts/haify-csi`, source in `deploy/helm/haify-csi`). The manifests here create the same objects, for clusters you manage without Helm.
 
 Driver name: `haify.csi.liliang-cn.com`. Everything is deployed into
 `kube-system` except the optional Copilot RBAC (`60-haify-ai-apps-rbac.yaml`,
@@ -13,8 +11,8 @@ namespace `haify-ai`).
 | `00-csidriver.yaml` | `CSIDriver` (`attachRequired: false`, `storageCapacity: true`, `fsGroupPolicy: File`) |
 | `00-haify-controller-endpoint.yaml` | Selectorless `Service` + manual `EndpointSlice` pointing at the external haify-controller |
 | `10-rbac.yaml` | ServiceAccounts `haify-csi-controller`, `haify-csi-node`; ClusterRoles for provisioner, snapshotter, resizer and the health reporter |
-| `20-controller.yaml` | Deployment `haify-csi-controller`: csi-provisioner, csi-resizer, csi-snapshotter, plugin (`csi-controller`), livenessprobe |
-| `30-node.yaml` | DaemonSet `haify-csi-node`: node-driver-registrar, plugin (`csi-node`, privileged) |
+| `20-controller.yaml` | Deployment `haify-csi-controller`: csi-provisioner, csi-resizer, csi-snapshotter, plugin (`haify-csi controller`), livenessprobe |
+| `30-node.yaml` | DaemonSet `haify-csi-node`: node-driver-registrar, plugin (`haify-csi node`, privileged) |
 | `40-storageclass.yaml` | StorageClass `haify-drbd` |
 | `50-volumesnapshotclass.yaml` | VolumeSnapshotClass `haify-drbd-snapshot` (needs the snapshot CRDs, see below) |
 | `examples/shared-filesystem.yaml` | StorageClass `haify-shared`, a `ReadWriteMany` PVC and a Deployment whose three Pods share it; not applied with the rest (set `nfsServiceIPs` first, see [Shared filesystems](#shared-filesystems-readwritemany)) |

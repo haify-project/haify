@@ -58,7 +58,7 @@ claude mcp add haify -- haify-mcp --controller <控制器地址>:3374
 | 场景 | 集成指南 |
 | ---- | -------- |
 | **虚拟化** | [Proxmox VE](deploy/proxmox/README.md)（带 PVE 网页管理面板与一键引导） · [XCP-ng](deploy/xcp-ng/README.md) · [KVM / libvirt](deploy/libvirt/README.md) · [OpenStack](deploy/openstack/README.md)（Cinder + Horizon） · [OpenNebula](deploy/opennebula/README.md) · [Harvester](docs/harvester.md) |
-| **容器平台** | [Kubernetes CSI](deploy/k8s/README.md) · [Helm Chart](deploy/helm/haify-csi/README.md) · [Nomad](deploy/nomad/README.md) · [Docker & Podman](deploy/docker/README.md) |
+| **容器平台** | [Kubernetes CSI](deploy/k8s/README.md)（`ghcr.io/haify-project/haify-csi`） · [Helm Chart](deploy/helm/haify-csi/README.md)（`oci://ghcr.io/haify-project/charts/haify-csi`） · [Nomad](deploy/nomad/README.md) · [Docker & Podman](deploy/docker/README.md) |
 | **监控与 AI** | [Prometheus & Grafana](deploy/monitoring/README.md) · [MCP 服务与 Copilot](docs/mcp.md) |
 
 ## 默认端口
@@ -77,6 +77,7 @@ claude mcp add haify -- haify-mcp --controller <控制器地址>:3374
 | 文档 | 内容 |
 | ---- | ---- |
 | [使用指南](docs/user-guide.md) | 日常操作和排障，推荐从这里开始。 |
+| [性能基准实测](docs/benchmarks.md) | 本地 LVM 与 DRBD 9 同步复制真实 FIO 对比数据及复现命令。 |
 | [部署指南](docs/deployment-guide.md) | 手动部署、控制器 Self-HA 和源码编译。 |
 | [节点环境要求](docs/node-prerequisites.md) | 存储节点需要哪些软件包和内核模块。 |
 | [MCP 与 AI 运维](docs/mcp.md) | 本地/远程 MCP、角色权限、令牌和运维手册。 |

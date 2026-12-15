@@ -63,6 +63,7 @@ nav:
       - Deployment: deployment-guide.md
       - Node prerequisites: node-prerequisites.md
   - User guide: user-guide.md
+  - Benchmarks: benchmarks.md
   - Integrations:
       - Kubernetes (CSI): kubernetes.md
       - Kubernetes (Helm chart): helm.md

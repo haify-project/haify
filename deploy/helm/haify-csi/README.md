@@ -36,8 +36,10 @@ storageClasses:
     replicas: 2
 VALUES
 
-helm install haify-csi deploy/helm/haify-csi -n kube-system -f haify-values.yaml
+helm install haify-csi oci://ghcr.io/haify-project/charts/haify-csi -n kube-system -f haify-values.yaml
 ```
+
+From a local checkout of the repository, replace the OCI URL with `deploy/helm/haify-csi`.
 
 If the controller has API authentication on, set `token.value` and the chart
 creates the Secret. Or create the Secret yourself (key `token`) and put its

@@ -58,7 +58,7 @@ claude mcp add haify -- haify-mcp --controller <controller>:3374
 | Area | Platforms |
 | ---- | --------- |
 | **Virtual machines** | [Proxmox VE](deploy/proxmox/README.md) (with PVE web panel & one-command bootstrap) · [XCP-ng](deploy/xcp-ng/README.md) · [KVM / libvirt](deploy/libvirt/README.md) · [OpenStack](deploy/openstack/README.md) (Cinder + Horizon) · [OpenNebula](deploy/opennebula/README.md) · [Harvester](docs/harvester.md) |
-| **Containers** | [Kubernetes CSI](deploy/k8s/README.md) · [Helm chart](deploy/helm/haify-csi/README.md) · [Nomad](deploy/nomad/README.md) · [Docker & Podman](deploy/docker/README.md) |
+| **Containers** | [Kubernetes CSI](deploy/k8s/README.md) (`ghcr.io/haify-project/haify-csi`) · [Helm chart](deploy/helm/haify-csi/README.md) (`oci://ghcr.io/haify-project/charts/haify-csi`) · [Nomad](deploy/nomad/README.md) · [Docker & Podman](deploy/docker/README.md) |
 | **Monitoring & AI** | [Prometheus & Grafana](deploy/monitoring/README.md) · [MCP server & Copilot](docs/mcp.md) |
 
 ## Ports
@@ -77,6 +77,7 @@ Config file: `/etc/haify/controller.toml` (defaults in [`configs/controller.toml
 | Guide | What it covers |
 | ----- | -------------- |
 | [User guide](docs/user-guide.md) | Day-to-day operations and troubleshooting. Start here. |
+| [Benchmarks](docs/benchmarks.md) | Real FIO numbers (local LVM vs. DRBD 9 Protocol C) and test commands. |
 | [Deployment guide](docs/deployment-guide.md) | Manual installation, Self-HA and building from source. |
 | [Node prerequisites](docs/node-prerequisites.md) | Packages and kernel requirements on storage nodes. |
 | [MCP & AI](docs/mcp.md) | Local/remote MCP, roles, tokens and runbooks. |

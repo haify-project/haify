@@ -79,7 +79,7 @@ git push origin "$tag"
 # knowledge base from the moment it appears; the workflow finds the release
 # by its tag and adds the binaries.
 if ! gh release view "$tag" >/dev/null 2>&1 &&
-	gh release create "$tag" --verify-tag --title "$tag" --notes "" "$assets"/*; then
+	gh release create "$tag" --verify-tag --title "$tag" --generate-notes "$assets"/*; then
 	:
 else
 	gh release upload "$tag" --clobber "$assets"/*
